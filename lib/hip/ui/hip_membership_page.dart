@@ -280,6 +280,11 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
         ? selected?.term.advertisedTrialDays
         : null;
     final price = selected == null ? null : _cyclePrice(selected);
+    final storefront = widget.membership.offlineStorefront;
+    final connectionNotice = disconnected && storefront != null
+        ? _StoreConnectionNotice(storefront: storefront, onRetry: _connectStore)
+        : null;
+    final showNoticeBeforePrices = storefront == MembershipStorefront.appStore;
     return _layout(
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -287,7 +292,12 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
           _MemberCard(text: text),
           const SizedBox(height: 18),
           _BenefitsCard(text: text),
-          const SizedBox(height: 26),
+          if (showNoticeBeforePrices && connectionNotice != null) ...[
+            const SizedBox(height: 12),
+            connectionNotice,
+            const SizedBox(height: 12),
+          ] else
+            const SizedBox(height: 26),
           for (final (term, offer) in [
             (MembershipTerm.annual, annual),
             (MembershipTerm.monthly, monthly),
@@ -323,12 +333,11 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
                   : () => setState(() => _selected = term),
             ),
           ],
-          if (disconnected) ...[
-            const SizedBox(height: 10),
-            _StoreConnectionNotice(
-              storefront: widget.membership.offlineStorefront!,
-              onRetry: _connectStore,
-            ),
+          if (connectionNotice != null) ...[
+            if (!showNoticeBeforePrices) ...[
+              const SizedBox(height: 10),
+              connectionNotice,
+            ],
           ] else if (loading)
             Padding(
               padding: const EdgeInsets.all(12),
@@ -586,7 +595,7 @@ class _StoreConnectionNotice extends StatelessWidget {
                   Expanded(
                     child: Text(switch (storefront) {
                       MembershipStorefront.appStore => text.pick(
-                        '暂未连上 App Store，参考价以商店为准',
+                        '暂未连上 App Store，仅显示参考价',
                         'App Store unavailable. Reference prices only.',
                       ),
                       MembershipStorefront.play => text.pick(

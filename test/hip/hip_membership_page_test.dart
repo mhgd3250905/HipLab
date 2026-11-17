@@ -279,11 +279,17 @@ void main() {
         store,
         offlineStorefront: MembershipStorefront.appStore,
       );
-      await mount(tester, membership, locale: const Locale('zh'));
+      await mount(
+        tester,
+        membership,
+        size: const Size(402, 874),
+        locale: const Locale('zh'),
+      );
       await tester.pumpAndSettle();
 
       final retry = find.byKey(const ValueKey('membership-retry'));
-      expect(find.text('暂未连上 App Store，参考价以商店为准'), findsOneWidget);
+      expect(find.text('暂未连上 App Store，仅显示参考价'), findsOneWidget);
+      expect(retry.hitTestable(), findsOneWidget);
       expect(find.text(r'US$19.99'), findsOneWidget);
       expect(find.text(r'US$2.99'), findsOneWidget);
       expect(find.text('符合资格可免费试用 7 天'), findsOneWidget);
