@@ -245,7 +245,10 @@ void main() {
       attempts++;
       throw Exception('Play disconnected');
     });
-    final membership = HipMembership(store, playOfflineQuotes: true);
+    final membership = HipMembership(
+      store,
+      offlineStorefront: MembershipStorefront.play,
+    );
     await mount(tester, membership, locale: const Locale('zh'));
     await tester.pumpAndSettle();
 
@@ -268,11 +271,46 @@ void main() {
     expect(tester.widget<TextButton>(subscribe).onPressed, isNotNull);
   });
 
+  testWidgets(
+    'iOS shows App Store reference pricing and reconnects before checkout',
+    (tester) async {
+      final store = _Store(() async => []);
+      final membership = HipMembership(
+        store,
+        offlineStorefront: MembershipStorefront.appStore,
+      );
+      await mount(tester, membership, locale: const Locale('zh'));
+      await tester.pumpAndSettle();
+
+      final retry = find.byKey(const ValueKey('membership-retry'));
+      expect(find.text('暂未连上 App Store，参考价以商店为准'), findsOneWidget);
+      expect(find.text(r'US$19.99'), findsOneWidget);
+      expect(find.text(r'US$2.99'), findsOneWidget);
+      expect(find.text('符合资格可免费试用 7 天'), findsOneWidget);
+      expect(tester.widget<TextButton>(subscribe).onPressed, isNotNull);
+      await tester.tap(subscribe);
+      await tester.pumpAndSettle();
+      expect(store.purchases, isEmpty);
+
+      store.load = () async => [_month, _year];
+      await tester.ensureVisible(retry);
+      await tester.tap(retry);
+      await tester.pumpAndSettle();
+      expect(retry, findsNothing);
+      expect(find.text(r'$30.00'), findsOneWidget);
+      expect(store.purchases, isEmpty);
+    },
+    variant: TargetPlatformVariant({TargetPlatform.iOS}),
+  );
+
   testWidgets('Play retry updates prices without starting a purchase', (
     tester,
   ) async {
     final store = _Store(() async => []);
-    await mount(tester, HipMembership(store, playOfflineQuotes: true));
+    await mount(
+      tester,
+      HipMembership(store, offlineStorefront: MembershipStorefront.play),
+    );
     await tester.pumpAndSettle();
     final retry = find.byKey(const ValueKey('membership-retry'));
     await tester.ensureVisible(retry);
@@ -290,13 +328,16 @@ void main() {
   ) async {
     final previous = HipMembership(
       _Store(() async => [_month, _year]),
-      playOfflineQuotes: true,
+      offlineStorefront: MembershipStorefront.play,
     );
     await previous.offers();
     previous.dispose();
 
     final store = _Store(() async => []);
-    await mount(tester, HipMembership(store, playOfflineQuotes: true));
+    await mount(
+      tester,
+      HipMembership(store, offlineStorefront: MembershipStorefront.play),
+    );
     await tester.pumpAndSettle();
     expect(find.text(r'$5.00'), findsOneWidget);
     expect(find.text(r'$30.00'), findsOneWidget);
@@ -313,7 +354,10 @@ void main() {
       attempts++;
       return [];
     });
-    await mount(tester, HipMembership(store, playOfflineQuotes: true));
+    await mount(
+      tester,
+      HipMembership(store, offlineStorefront: MembershipStorefront.play),
+    );
     await tester.pumpAndSettle();
     await tester.ensureVisible(monthly);
     await tester.tap(monthly);

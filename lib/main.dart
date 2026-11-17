@@ -26,10 +26,11 @@ Future<void> main() async {
   final membership = switch ((kIsWeb, defaultTargetPlatform)) {
     (false, TargetPlatform.android) => HipMembership(
       HipRevenueCatStore(),
-      playOfflineQuotes: true,
+      offlineStorefront: MembershipStorefront.play,
     ),
     (false, TargetPlatform.iOS) => HipMembership(
       HipRevenueCatStore(HipRevenueCatStore.iosPublicKey),
+      offlineStorefront: MembershipStorefront.appStore,
     ),
     _ => null,
   };

@@ -196,7 +196,7 @@ void main() {
       final online = HipMembership(
         store,
         now: () => now,
-        playOfflineQuotes: true,
+        offlineStorefront: MembershipStorefront.play,
       );
       addTearDown(online.dispose);
 
@@ -213,12 +213,11 @@ void main() {
       final offline = HipMembership(
         _Store()
           ..onOffers = () async => throw const MembershipStoreUnavailable(),
-        playOfflineQuotes: true,
+        offlineStorefront: MembershipStorefront.play,
       );
       addTearDown(offline.dispose);
       final prices = {
-        for (final offer in await offline.offlinePlayOffers())
-          offer.term: offer,
+        for (final offer in await offline.offlineOffers()) offer.term: offer,
       };
       final monthly = prices[MembershipTerm.monthly]!;
       expect(monthly.localizedPrice, '£4.99');
@@ -230,18 +229,51 @@ void main() {
     },
   );
 
+  test('App Store and Play use independent offline price caches', () async {
+    SharedPreferences.setMockInitialValues({});
+    final liveStore = _Store()..onOffers = () async => const [_localizedPrice];
+    final live = HipMembership(
+      liveStore,
+      offlineStorefront: MembershipStorefront.appStore,
+    );
+    final ios = HipMembership(
+      _Store(),
+      offlineStorefront: MembershipStorefront.appStore,
+    );
+    final android = HipMembership(
+      _Store(),
+      offlineStorefront: MembershipStorefront.play,
+    );
+    addTearDown(live.dispose);
+    addTearDown(ios.dispose);
+    addTearDown(android.dispose);
+
+    await live.offers();
+    final cachedIos = (await ios.offlineOffers()).last;
+    final androidReference = (await android.offlineOffers()).last;
+    expect(cachedIos.localizedPrice, _localizedPrice.localizedPrice);
+    expect(cachedIos.trialDays, isNull);
+    expect(androidReference.localizedPrice, r'US$2.99');
+  });
+
   test('an empty Play response preserves the last persisted price', () async {
     SharedPreferences.setMockInitialValues({});
     final store = _Store()..onOffers = () async => const [_localizedPrice];
-    final online = HipMembership(store, playOfflineQuotes: true);
+    final online = HipMembership(
+      store,
+      offlineStorefront: MembershipStorefront.play,
+    );
     addTearDown(online.dispose);
     await online.offers();
 
     store.onOffers = () async => const [];
     expect(await online.offers(), isEmpty);
-    final reopened = HipMembership(_Store(), playOfflineQuotes: true);
+    final reopened = HipMembership(
+      _Store(),
+      offlineStorefront: MembershipStorefront.play,
+    );
     addTearDown(reopened.dispose);
-    final prices = await reopened.offlinePlayOffers();
+    final prices = await reopened.offlineOffers();
     expect(
       prices
           .singleWhere((offer) => offer.term == MembershipTerm.monthly)
@@ -261,13 +293,13 @@ void main() {
       };
       final member = HipMembership(
         store,
-        playOfflineQuotes: true,
+        offlineStorefront: MembershipStorefront.play,
         offerStorage: _UnavailableSettings(),
       );
       addTearDown(member.dispose);
 
       expect(
-        (await member.offlinePlayOffers()).map((offer) => offer.localizedPrice),
+        (await member.offlineOffers()).map((offer) => offer.localizedPrice),
         [r'US$19.99', r'US$2.99'],
       );
       expect((await member.offers()).single, same(_localizedPrice));

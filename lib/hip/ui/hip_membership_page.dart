@@ -48,7 +48,7 @@ class HipMembershipPage extends StatefulWidget {
 class _HipMembershipPageState extends State<HipMembershipPage> {
   MembershipTerm _selected = MembershipTerm.annual;
   Future<List<MembershipOffer>>? _offers;
-  Future<List<MembershipOffer>>? _playConnection;
+  Future<List<MembershipOffer>>? _storeConnection;
   List<MembershipOffer> _offlineOffers = const [];
   List<MembershipOffer> _liveOffers = const [];
   bool _checkoutStarting = false;
@@ -66,13 +66,13 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
     final membership = widget.membership;
     _selected = MembershipTerm.annual;
     _checkoutStarting = false;
-    _playConnection = null;
+    _storeConnection = null;
     _liveOffers = const [];
-    if (membership.playOfflineQuotes) {
+    if (membership.supportsOfflineQuotes) {
       _offers = null;
-      _offlineOffers = membership.defaultPlayOffers;
+      _offlineOffers = membership.defaultOfflineOffers;
       _readOfflineOffers(membership);
-      _connectPlay();
+      _connectStore();
     } else {
       _offlineOffers = const [];
       _offers = _loadOffers();
@@ -80,17 +80,17 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
   }
 
   Future<void> _readOfflineOffers(HipMembership membership) async {
-    final offers = await membership.offlinePlayOffers();
+    final offers = await membership.offlineOffers();
     if (mounted && membership == widget.membership) {
       setState(() => _offlineOffers = offers);
     }
   }
 
-  Future<List<MembershipOffer>> _connectPlay() {
-    return _playConnection ??= _fetchPlayQuotes(widget.membership);
+  Future<List<MembershipOffer>> _connectStore() {
+    return _storeConnection ??= _fetchStoreQuotes(widget.membership);
   }
 
-  Future<List<MembershipOffer>> _fetchPlayQuotes(
+  Future<List<MembershipOffer>> _fetchStoreQuotes(
     HipMembership membership,
   ) async {
     List<MembershipOffer> live;
@@ -105,7 +105,7 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
         if (live.isNotEmpty && !live.any((offer) => offer.term == _selected)) {
           _selected = live.first.term;
         }
-        _playConnection = null;
+        _storeConnection = null;
       });
       if (live.isNotEmpty) _readOfflineOffers(membership);
     }
@@ -115,13 +115,13 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
   Future<void> _subscribe(MembershipTerm term) async {
     final membership = widget.membership;
     if (membership.busy || _checkoutStarting) return;
-    if (!membership.playOfflineQuotes || _liveOffers.isNotEmpty) {
+    if (!membership.supportsOfflineQuotes || _liveOffers.isNotEmpty) {
       await _transact(term: term);
       return;
     }
     _checkoutStarting = true;
     try {
-      final live = await _connectPlay();
+      final live = await _connectStore();
       if (mounted &&
           membership == widget.membership &&
           ModalRoute.of(context)?.isCurrent == true &&
@@ -181,7 +181,7 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
       if (mounted &&
           membership == widget.membership &&
           ModalRoute.of(context)?.isCurrent == true) {
-        if (term != null && membership.playOfflineQuotes) {
+        if (term != null && membership.supportsOfflineQuotes) {
           setState(() => _liveOffers = const []);
           _readOfflineOffers(membership);
           return;
@@ -241,7 +241,7 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
     builder: (context, _) {
       final active = widget.membership.activeSnapshot;
       if (active != null) return _subscribed(context, active);
-      if (widget.membership.playOfflineQuotes) {
+      if (widget.membership.supportsOfflineQuotes) {
         final disconnected = _liveOffers.isEmpty;
         return _unsubscribed(
           context,
@@ -277,7 +277,7 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
     final busy = widget.membership.busy;
     final trial = _trialDays(selected);
     final advertisedTrial = disconnected
-        ? selected?.term.playAdvertisedTrialDays
+        ? selected?.term.advertisedTrialDays
         : null;
     final price = selected == null ? null : _cyclePrice(selected);
     return _layout(
@@ -311,7 +311,7 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
                 _ => null,
               },
               trial: disconnected
-                  ? term.playAdvertisedTrialDays
+                  ? term.advertisedTrialDays
                   : _trialDays(offer),
               trialConditional: disconnected,
               savings: term == MembershipTerm.annual
@@ -325,7 +325,10 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
           ],
           if (disconnected) ...[
             const SizedBox(height: 10),
-            _PlayConnectionNotice(onRetry: _connectPlay),
+            _StoreConnectionNotice(
+              storefront: widget.membership.offlineStorefront!,
+              onRetry: _connectStore,
+            ),
           ] else if (loading)
             Padding(
               padding: const EdgeInsets.all(12),
@@ -549,8 +552,13 @@ String _termLabel(HipText text, MembershipTerm term) => switch (term) {
   MembershipTerm.monthly => text.pick('月付', 'Monthly'),
 };
 
-class _PlayConnectionNotice extends StatelessWidget {
-  const _PlayConnectionNotice({required this.onRetry});
+class _StoreConnectionNotice extends StatelessWidget {
+  const _StoreConnectionNotice({
+    required this.storefront,
+    required this.onRetry,
+  });
+
+  final MembershipStorefront storefront;
 
   final VoidCallback onRetry;
 
@@ -576,13 +584,16 @@ class _PlayConnectionNotice extends StatelessWidget {
                   Icon(Icons.refresh_rounded, size: 16, color: _p),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
-                      text.pick(
+                    child: Text(switch (storefront) {
+                      MembershipStorefront.appStore => text.pick(
+                        '暂未连上 App Store，参考价以商店为准',
+                        'App Store unavailable. Reference prices only.',
+                      ),
+                      MembershipStorefront.play => text.pick(
                         '暂未连上 Google Play，价格以商店显示为准',
                         'Google Play unavailable. Store prices apply.',
                       ),
-                      style: _style(12, _muted, height: 1.15),
-                    ),
+                    }, style: _style(12, _muted, height: 1.15)),
                   ),
                   const SizedBox(width: 8),
                   Text(

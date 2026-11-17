@@ -9,15 +9,24 @@ enum MembershipTerm {
   monthly,
   annual;
 
-  /// The published Google Play offer length. Eligibility is store-managed.
-  int get playAdvertisedTrialDays => switch (this) {
+  /// U.S. introductory offer length configured in both stores.
+  int get advertisedTrialDays => switch (this) {
     monthly => 3,
     annual => 7,
   };
 }
 
-// U.S. base plan prices recorded in docs/android-membership-2026-11-11.md.
-const _defaultPlayOffers = [
+enum MembershipStorefront {
+  play('hip_play_offer_prices_v1'),
+  appStore('hip_app_store_offer_prices_v1');
+
+  const MembershipStorefront(this._priceCacheKey);
+
+  final String _priceCacheKey;
+}
+
+// U.S. reference prices verified in Play Console and App Store Connect.
+const _defaultOfflineOffers = [
   MembershipOffer(
     term: MembershipTerm.annual,
     price: 19.99,
@@ -114,18 +123,17 @@ class HipMembership extends ChangeNotifier {
   HipMembership(
     this._store, {
     DateTime Function()? now,
-    this.playOfflineQuotes = false,
+    this.offlineStorefront,
     LocalStateStorage? offerStorage,
   }) : _now = now ?? DateTime.now,
        _offerStorage = offerStorage ?? SharedPreferencesLocalStateStorage();
 
-  static const _playPriceCacheKey = 'hip_play_offer_prices_v1';
   final MembershipStore _store;
   final DateTime Function() _now;
   final LocalStateStorage _offerStorage;
-  final bool playOfflineQuotes;
-  final Map<MembershipTerm, MembershipOffer> _cachedPlayPrices = {};
-  Future<void>? _readPlayPrices;
+  final MembershipStorefront? offlineStorefront;
+  final Map<MembershipTerm, MembershipOffer> _cachedPrices = {};
+  Future<void>? _readPrices;
   MembershipSnapshot? _snapshot;
   Future<bool>? _refresh;
   Timer? _expiryTimer;
@@ -138,56 +146,58 @@ class HipMembership extends ChangeNotifier {
   String? get activeAppUserId => isPremium ? _snapshot?.appUserId : null;
   MembershipSnapshot? get activeSnapshot => isPremium ? _snapshot : null;
 
-  List<MembershipOffer> get defaultPlayOffers =>
-      playOfflineQuotes ? _defaultPlayOffers : const [];
+  bool get supportsOfflineQuotes => offlineStorefront != null;
 
-  /// Prices that can be shown while the Play connection is unavailable.
+  List<MembershipOffer> get defaultOfflineOffers =>
+      supportsOfflineQuotes ? _defaultOfflineOffers : const [];
+
+  /// Prices that can be shown while the store connection is unavailable.
   /// These offers carry no trial eligibility or purchase authorization.
-  Future<List<MembershipOffer>> offlinePlayOffers() async {
-    if (!playOfflineQuotes) return const [];
-    await (_readPlayPrices ??= _loadPlayPrices());
+  Future<List<MembershipOffer>> offlineOffers() async {
+    if (!supportsOfflineQuotes) return const [];
+    await (_readPrices ??= _loadPrices());
     return [
-      for (final plan in _defaultPlayOffers)
-        _cachedPlayPrices[plan.term] ?? plan,
+      for (final plan in _defaultOfflineOffers)
+        _cachedPrices[plan.term] ?? plan,
     ];
   }
 
   Future<List<MembershipOffer>> offers() async {
     final live = await _store.offers();
-    if (playOfflineQuotes && live.isNotEmpty) await _savePlayPrices(live);
+    if (supportsOfflineQuotes && live.isNotEmpty) await _savePrices(live);
     return live;
   }
 
-  Future<void> _loadPlayPrices() async {
+  Future<void> _loadPrices() async {
     try {
-      final raw = await _offerStorage.read(_playPriceCacheKey);
+      final raw = await _offerStorage.read(offlineStorefront!._priceCacheKey);
       if (raw == null) return;
       final Object? decoded = jsonDecode(raw);
       if (decoded is! Map<String, Object?>) return;
       for (final term in MembershipTerm.values) {
         final price = MembershipOffer._priceFromJson(term, decoded[term.name]);
-        if (price != null) _cachedPlayPrices[term] = price;
+        if (price != null) _cachedPrices[term] = price;
       }
     } on Object {
       // The built-in reference prices still work if settings cannot be read.
     }
   }
 
-  Future<void> _savePlayPrices(List<MembershipOffer> live) async {
-    await (_readPlayPrices ??= _loadPlayPrices());
+  Future<void> _savePrices(List<MembershipOffer> live) async {
+    await (_readPrices ??= _loadPrices());
     try {
       for (final offer in live) {
         final price = MembershipOffer._priceFromJson(
           offer.term,
           offer._priceJson(),
         );
-        if (price != null) _cachedPlayPrices[offer.term] = price;
+        if (price != null) _cachedPrices[offer.term] = price;
       }
-      if (_cachedPlayPrices.isEmpty) return;
+      if (_cachedPrices.isEmpty) return;
       await _offerStorage.write(
-        _playPriceCacheKey,
+        offlineStorefront!._priceCacheKey,
         jsonEncode({
-          for (final price in _cachedPlayPrices.values)
+          for (final price in _cachedPrices.values)
             price.term.name: price._priceJson(),
         }),
       );
