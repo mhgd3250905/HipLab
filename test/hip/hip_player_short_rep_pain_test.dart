@@ -106,10 +106,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('discomfort')), findsNothing);
-      expect(
-        find.byKey(const ValueKey('player-v1-rest-comfortable')),
-        findsNothing,
-      );
+      for (final choice in ['comfortable', 'tight', 'pain']) {
+        expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
+      }
       expect(
         find.textContaining(RegExp(r'(^| · )(右侧|左侧)( · |$)')),
         findsNothing,
@@ -124,11 +123,10 @@ void main() {
       expect(after, inInclusiveRange(before - 3, before - 1));
       expect(find.byKey(const ValueKey('discomfort')), findsNothing);
 
-      // No feedback is collected for the skipped exercise.
-      expect(
-        find.byKey(const ValueKey('player-v1-rest-comfortable')),
-        findsNothing,
-      );
+      // Feedback remains available while resting after the skip.
+      for (final choice in ['comfortable', 'tight', 'pain']) {
+        expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
+      }
       await tester.pump(Duration(seconds: _secondsLeft(tester) + 1));
       await tester.pump(
         trainer.TrainerMotion.calm + const Duration(milliseconds: 20),
