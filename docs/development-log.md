@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-22 HipLab SDK 1.0.2 升级候选
+
+从 `origin/main@918c6d9` 建立 `codex/sdk-v1.0.2`，升级四个 SDK 包并同步设置页提交号。交付 Android **1.2.1+78 / 2078**，保留现有 248 项动作范围，经 stable 渠道实测 r2-v23 展示更新与按需播放。[版本台账](version-ledger.md#2026-11-22-android-2078-sdk-升级候选) · [验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
+
 ## 2026-11-19 Android 2077 文档收束
 
 对齐版本入口、台账和后续事项。保留 2077 已验收测试包的原构建源和哈希，另记 SDK 正式标签的复验源与主线集成记录。[当前状态](current-state.md) · [版本台账](version-ledger.md#2026-11-18-android-2077-展示素材候选) · [验证台账](verification.md#2026-11-18-android-2077-展示素材候选)

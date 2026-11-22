@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-11-22 Android 2078 SDK 升级候选
+
+HipLab **1.2.1+78**，Android arm64 release 测试包，版本码 **2078**，包名 com.ugk.hiplab，展示素材渠道 stable。构建源 `a118a9144c47f51dff535ddcb8285b975380a3c0`，四个 SDK 依赖通过正式标签 `ugk_trainer-v1.0.2` 解析到 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`。
+
+本机 APK 为 `E:/AII-3D/hiplab-releases/sdk-v1.0.2-20261122/device-2078/hiplab-1.2.1+78-arm64-device-test-signed.apk`，59,366,454 字节，SHA-256 `7a830e8056148deaa87f35f27f9007eabbceecbdeb8f87a7bdd3080a8805e01e`。与 2077 同测试签名，16 KB 对齐与重签载荷一致性通过。在 REDMI Turbo 5 Max 覆盖安装后回读 2078，安装后 APK 哈希一致，原始安装时间保持。[验证记录](verification.md#2026-11-22-android-2078-sdk-升级候选)
+
 ## 2026-11-18 Android 2077 展示素材候选
 
 HipLab **1.2.0+77** Android arm64 release 测试包，版本码 **2077**，包名 com.ugk.hiplab。构建源 0c53e0997c82c90870eeb7b756c39101e34d29c2，四个 SDK 依赖固定 85b57fda632f1f25eb94514d44e00e214cf9f7f5。与 2075 使用同一测试签名，16 KB 对齐和重签载荷一致性核验通过。
