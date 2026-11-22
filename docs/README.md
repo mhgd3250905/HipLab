@@ -18,7 +18,9 @@
 
 ## 新机器拉素材（Mac / Windows）
 
-从 Git 获取 `pubspec.yaml`、`pubspec.lock`、`assets/public_media/`、`assets/public_posters/r2-v11/` 和 `assets/coach/ai-tags/`。随包 `r2-v11` 目录包含 249 项，动作库开放 248 项，每项随包提供封面和缩略图。自测演示单列。校验通过的 stable 新目录在下次启动生效。视频由 SDK 按需下载并缓存，离线播放取决于已有缓存。
+从 Git 获取 `pubspec.lock`、随包目录 `assets/public_media/`、静态图 `assets/public_posters/` 和 AI 标签 `assets/coach/ai-tags/`。动作库开放 248 项，另有自测演示。素材版本、构建与验收对应同一份记录。[版本与素材身份](version-ledger.md#2026-11-18-android-2077-展示素材候选)
+
+App 启动后检查渠道指针。发现新版时，SDK 先校验目录和展示图，再激活整批素材并保存在应用支持目录。失败时继续使用现有素材，弹窗可重试。已有文件按 SHA-256 复用。打开动作后才准备其视频或动作语音，离线可用范围取决于本机已有素材。
 
 两端使用 Flutter **3.44.7 / Dart 3.12.2**。执行 `flutter pub get --enforce-lockfile`，保持锁文件的 `pub.dev` 源。已有依赖解析时可用 `--no-pub`。完整 SDK 固定版本和目录 SHA-256 见[版本管理](version-management.md#版本与来源身份)。
 
