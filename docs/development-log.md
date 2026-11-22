@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-22 iOS Build 77
+
+从 iOS Build 76 的 `codex/ios-align-2075@33f0220` 建立 `codex/ios-sdk-1.0.2`，合并 Android `codex/sdk-v1.0.2@1c54e9d`，保留 iOS 会员接入与工程配置。冲突解决同步了设置页 SDK 提交号，保留跳过后各项反馈的断言。四个 SDK 包统一到 `ugk_trainer-v1.0.2` 的 `e23f3ba`。共用源码版本沿用 `1.2.1+78`，iOS 归档指定 `--build-number=77`，延续 App Store Connect 中上一构建 76 的编号。[版本台账](version-ledger.md#2026-11-22-ios-build-77) · [验证台账](verification.md#2026-11-22-ios-build-77)
+
 ## 2026-11-22 HipLab SDK 1.0.2 升级候选
 
 从 `origin/main@918c6d9` 建立 `codex/sdk-v1.0.2`，升级四个 SDK 包并同步设置页提交号。交付 Android **1.2.1+78 / 2078**，保留现有 248 项动作范围，经 stable 渠道实测 r2-v23 展示更新与按需播放。[版本台账](version-ledger.md#2026-11-22-android-2078-sdk-升级候选) · [验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)

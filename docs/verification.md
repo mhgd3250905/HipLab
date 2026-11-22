@@ -2,6 +2,14 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-11-22 iOS Build 77
+
+构建及测试源 `f4d7a12885a05640d8e7b5146b329b898c0caa08`。Flutter 3.44.7 的 `pub get --offline --enforce-lockfile`、`analyze --no-pub` 和 iOS 工程静态检查通过。单并发全量测试 706 项通过、69 项条件跳过、0 失败，覆盖 iOS 会员断线报价与跳过训练后的休息反馈。
+
+Xcode 26.6 在 iPhone 17 Pro / iOS 26.5 模拟器上用 SPM 构建并运行 `RunnerTests`，1 项通过。另在隔离副本中通过 Flutter 项目配置关闭 SPM，以 CocoaPods 构建并运行同一测试，1 项通过。iOS 模拟器回读 `1.2.1 (77)`，在无既有展示更新缓存时从 stable 获取并持久化 `r2-v23`，目录 5,933,097 字节，SHA-256 为 `2d917caf4bdd4db33162ece69aceb238be311eaa27b851afba3b4a2e3db51b6d`，与线上指针一致。
+
+Release IPA 验证了 macOS `codesign --verify --deep --strict`、arm64、Bundle ID、版本、构建号、分发描述文件以及 9 份隐私清单。iPhone 真机安装与实际内购待验收。[包身份](version-ledger.md#2026-11-22-ios-build-77)
+
 ## 2026-11-22 Android 2078 SDK 升级候选
 
 构建及测试源 `a118a9144c47f51dff535ddcb8285b975380a3c0`。Flutter 3.44.7 严格离线锁文件恢复通过，静态分析 0 问题。单并发全量测试 704 项通过、0 失败、69 项条件跳过。

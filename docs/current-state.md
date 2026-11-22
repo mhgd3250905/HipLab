@@ -9,9 +9,9 @@ Git 与 PR 于 **2026-11-19（北京时间）** 核验。真机验收和商店�
 | Android Play 封闭测试 Alpha | PR #37 的目标为 **1.1.3+70 / 70**。渠道状态以 Play Console 为准 | [渠道记录](version-ledger.md#2026-11-15-至-17-商店渠道回执) |
 | Android Play 内部测试 | 2026-11-12 台账记载 **1.1.2+67 / 67** 对 wrist-test 发布 | [内部测试记录](version-ledger.md#2026-11-12-会员阶段收束-67) |
 | Android Play 正式版权限 | 2026-11-15 10:54 回执为申请已收件、审核中 | [渠道记录](version-ledger.md#2026-11-15-至-17-商店渠道回执) |
-| iOS TestFlight 内部测试 | 2026-11-12 回读 **1.1.2 (68)** 在内部组可用 | [内部测试记录](version-ledger.md#2026-11-12-首次-ai-数据共享同意-68-候选) |
+| iOS TestFlight 内部测试 | 2026-11-22 回读 **1.2.1 (77)** 在 `Internal Testing` 组可用，构建受众为 `INTERNAL_ONLY` | [内部测试记录](version-ledger.md#2026-11-22-ios-build-77) |
 | iOS App Store 审核 | iOS PR #38 以 **1.1.0 (61)** 的送审源码为基线，审核结果以 App Store Connect 为准 | [PR #38](https://github.com/mhgd3250905/HipLab/pull/38) |
-| iOS 开发候选 | 截至 2026-11-19，独立 PR #38 仍为 Draft，源码 d281695，版本 **1.1.3 (71)**，SDK 固定 63e2481 | [PR #38](https://github.com/mhgd3250905/HipLab/pull/38) |
+| iOS 开发候选 | `codex/ios-sdk-1.0.2` 的 **1.2.1 (77)**，归档源 `f4d7a12`，SDK 1.0.2 固定 `e23f3ba` | [验证台账](verification.md#2026-11-22-ios-build-77) |
 
 主线随包展示素材为 r2-v18。SDK 检测到新目录后会先持久化并校验展示文件，再切换当前目录。主动打开动作后才准备训练视频和语音。冷启动、失败重试及旧版本证据见[验证台账](verification.md#2026-11-18-android-2077-展示素材候选)。
 
