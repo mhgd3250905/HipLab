@@ -2,6 +2,14 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-11-22 iOS Build 78
+
+HipLab **1.2.1 (78)**，Bundle ID `com.ugk.hipinterlude`，arm64 App Store 分发签名。归档源 `codex/ios-sdk-1.0.2@a59f847eb120098828125357b6c49de3c45b3f38`，SDK `ugk_trainer-v1.0.2` 解析为 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`。构建号按补充指令与 Android 对齐。
+
+签名 IPA 为 46,151,174 字节，SHA-256 `57262e7f8fd694ac57eccc0a1113aea24b6cb2003a0c1249983869a789824a3f`。按 TestFlight 内部专用选项导出，IPA 与压缩归档保存在本机 `build/delivery/sdk-1.0.2-build78/`。[验证台账](verification.md#2026-11-22-ios-build-78)
+
+2026-11-22 23:32（北京时间）App Store Connect 登记构建 `e913b618-8a3a-451c-9755-2588827c6400`。处理状态为 `VALID`，构建受众为 `INTERNAL_ONLY`，回读仅关联 `Internal Testing`（`IN_BETA_TESTING`），外部测试状态为 `NOT_APPLICABLE`。上传回执 90725 提醒自 2027 年 4 月起上传需使用 iOS 27 SDK 或更新版本。
+
 ## 2026-11-22 iOS Build 77
 
 HipLab **1.2.1 (77)**，Bundle ID `com.ugk.hipinterlude`，arm64 App Store 分发签名。归档源 `codex/ios-sdk-1.0.2@f4d7a12885a05640d8e7b5146b329b898c0caa08`，SDK `ugk_trainer-v1.0.2` 解析为 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`。归档前从 App Store Connect 核实上一构建为 **1.1.4 (76)**。

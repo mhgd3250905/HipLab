@@ -7,7 +7,7 @@
 
 ## 继续跟踪
 
-- iOS **1.2.1 (77)** 可从 TestFlight 的 `Internal Testing` 安装，待 iPhone 真机验收。[渠道回执](version-ledger.md#2026-11-22-ios-build-77)
+- iOS **1.2.1 (78)** 可从 TestFlight 的 `Internal Testing` 安装，待 iPhone 真机验收。[渠道回执](version-ledger.md#2026-11-22-ios-build-78)
 - Android **1.2.1+78 / 2078** 的 SDK 1.0.2 升级候选已完成软件和真机检查，等待 Draft PR 审阅与用户验收。[验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
 
 - Android Play Alpha 目标包、正式版权限申请，以及 iOS 审核与 TestFlight 各自按控制台的最新证据登记。[渠道回执](version-ledger.md#2026-11-15-至-17-商店渠道回执)

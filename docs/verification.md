@@ -2,6 +2,12 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-11-22 iOS Build 78
+
+归档源 `a59f847eb120098828125357b6c49de3c45b3f38` 与 Build 77 的测试源相比仅有文档差异，应用源码、依赖锁和素材相同。该基线已有 Flutter 全量 706 项通过、69 项条件跳过，以及 SPM 和 CocoaPods 的 iOS 26.5 原生测试各 1 项通过。`r2-v23` 的 iOS 冷启动持久化证据见 [Build 77 验证](#2026-11-22-ios-build-77)。
+
+针对 Build 78 重新归档并校验 Release IPA 的 arm64、Bundle ID、`1.2.1 (78)`、分发描述文件、签名和 9 份隐私清单。iPhone 真机安装与实际内购待验收。[包身份](version-ledger.md#2026-11-22-ios-build-78)
+
 ## 2026-11-22 iOS Build 77
 
 构建及测试源 `f4d7a12885a05640d8e7b5146b329b898c0caa08`。Flutter 3.44.7 的 `pub get --offline --enforce-lockfile`、`analyze --no-pub` 和 iOS 工程静态检查通过。单并发全量测试 706 项通过、69 项条件跳过、0 失败，覆盖 iOS 会员断线报价与跳过训练后的休息反馈。
