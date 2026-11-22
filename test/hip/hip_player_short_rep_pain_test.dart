@@ -106,6 +106,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('discomfort')), findsNothing);
+      final feedback = find.byKey(const ValueKey('player-v1-rest-comfortable'));
+      await pumpTrainerControl(tester, feedback);
       for (final choice in ['comfortable', 'tight', 'pain']) {
         expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
       }
@@ -127,14 +129,12 @@ void main() {
       for (final choice in ['comfortable', 'tight', 'pain']) {
         expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
       }
+      expect(feedback.hitTestable(), findsOneWidget);
       await tester.pump(Duration(seconds: _secondsLeft(tester) + 1));
       await tester.pump(
         trainer.TrainerMotion.calm + const Duration(milliseconds: 20),
       );
-      expect(
-        find.byKey(const ValueKey('player-v1-rest-comfortable')),
-        findsNothing,
-      );
+      expect(feedback, findsNothing);
       expect(find.byKey(const ValueKey('discomfort')), findsOneWidget);
       expect(find.text(next.drill.name), findsOneWidget);
       expect(

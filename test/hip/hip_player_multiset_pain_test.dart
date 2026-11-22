@@ -83,7 +83,7 @@ Future<void> _dispose(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// A skip still rests before [next], with feedback about the skipped set.
+/// A skip still offers feedback during the rest before [next].
 Future<void> _restThenNext(
   WidgetTester tester,
   TrainingPlan plan,
@@ -95,6 +95,8 @@ Future<void> _restThenNext(
     findsOneWidget,
   );
   expect(find.byKey(const ValueKey('discomfort')), findsNothing);
+  final feedback = find.byKey(const ValueKey('player-v1-rest-comfortable'));
+  await pumpTrainerControl(tester, feedback);
   for (final choice in ['comfortable', 'tight', 'pain']) {
     expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
   }
@@ -108,14 +110,12 @@ Future<void> _restThenNext(
   for (final choice in ['comfortable', 'tight', 'pain']) {
     expect(find.byKey(ValueKey('player-v1-rest-$choice')), findsOneWidget);
   }
+  expect(feedback.hitTestable(), findsOneWidget);
   await tester.pump(Duration(seconds: _secondsLeft(tester) + 1));
   await tester.pump(
     trainer.TrainerMotion.calm + const Duration(milliseconds: 20),
   );
-  expect(
-    find.byKey(const ValueKey('player-v1-rest-comfortable')),
-    findsNothing,
-  );
+  expect(feedback, findsNothing);
   expect(find.byKey(const ValueKey('discomfort')), findsOneWidget);
   expect(find.text(next), findsOneWidget);
   expect(
