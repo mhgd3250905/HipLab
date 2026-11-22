@@ -1189,7 +1189,7 @@ class _HipHomeState extends State<HipHome> {
 enum HipProgressSection { all, records, settings }
 
 // Keep this Settings label in sync with the trainer package in pubspec.lock.
-const _hipSdkRevision = '85b57fd';
+const _hipSdkRevision = 'e23f3ba';
 
 class HipProgressPage extends StatelessWidget {
   const HipProgressPage({
