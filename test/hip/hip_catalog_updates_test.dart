@@ -41,12 +41,9 @@ void main() {
     );
     const pack = 'r2-v18';
     expect(trainer.poseHubPackVersionOf(published), pack);
-    expect(hipBundledPoseHubPack, trainer.PoseHubActionLibrary.packVersion);
+    // HipLab ships its own offline catalog independently of the SDK baseline.
+    expect(hipBundledPoseHubPack, pack);
     expect(coach.sha256Hex(catalogBytes), hipBundledPoseHubCatalogSha256);
-    expect(
-      hipBundledPoseHubCatalogSha256,
-      trainer.PoseHubActionLibrary.catalogSha256,
-    );
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
     final catalog = pointer.resolve('../$pack/catalog.json');
     final mediaBase = trainer.PoseHubActionLibrary.mediaBaseUriFor(published);
