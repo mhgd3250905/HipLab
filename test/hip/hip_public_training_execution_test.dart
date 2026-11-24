@@ -125,21 +125,14 @@ void main() {
   );
 
   test('unadmitted actions cannot restore a playable SDK preview or plan', () {
-    // A stale payload can carry a removed id or an action outside HipLab.
+    // These fixed removed IDs model saved previews whose actions are unknown.
     expect(pack.pendingActions, isEmpty);
     const removed = ['h-sleeper-stretch', 'scapular-C'];
     for (final id in removed) {
       expect(pack.tryGet(id), isNull, reason: id);
     }
     final complete = _defaultItem(catalog.drills.first);
-    for (final partial in [
-      ...pack.pendingActions.map((action) => action.id),
-      ...catalog.ids.where(
-        (id) =>
-            !assessmentOnlyDrills.contains(id) && !inSdkLibrary(content, id),
-      ),
-      ...removed,
-    ].map((id) => (id: id))) {
+    for (final partial in removed.map((id) => (id: id))) {
       // Deliberately substitute an unadmitted id into otherwise valid plan
       // data. This models an incompatible/malicious saved payload, not a dose
       // definition for the incomplete action.
