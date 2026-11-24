@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-24 HipLab r2-v24 dev 候选
+
+从 `9357246` 建立 `codex/sdk-v1.0.3`，固定 SDK Draft PR #36 的 `c97e01b`，将随包目录和 HipLab 展示素材对齐到 r2-v24。修正英语详情下载夹具和旧训练组的固定样本，交付 2079 dev 签名包。[版本台账](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+
 ## 2026-11-22 HipLab SDK 1.0.2 升级候选
 
 从 `origin/main@918c6d9` 建立 `codex/sdk-v1.0.2`，升级四个 SDK 包并同步设置页提交号。交付 Android **1.2.1+78 / 2078**，保留现有 248 项动作范围，经 stable 渠道实测 r2-v23 展示更新与按需播放。[版本台账](version-ledger.md#2026-11-22-android-2078-sdk-升级候选) · [验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
