@@ -309,6 +309,9 @@ void main() {
     const nextPack = 'r2-v25';
     final revision = RegExp(r'/r2-v[0-9]+/');
     final coverPath = action.cover.path.replaceFirst(revision, '/$nextPack/');
+    final coverUrl = trainer.PoseHubActionLibrary.mediaBaseUriFor(
+      initial.catalog,
+    ).resolve(coverPath);
     expect(coverPath, isNot(action.cover.path));
     final replacement = PublicMediaFixture(
       catalog: coach.PoseHubAppTestCatalog.fromJson({
@@ -324,9 +327,7 @@ void main() {
                   'cover': {
                     ...entry.cover.raw,
                     'path': coverPath,
-                    'downloadUrl': entry.cover.downloadUri
-                        .toString()
-                        .replaceFirst(revision, '/$nextPack/'),
+                    'downloadUrl': coverUrl.toString(),
                   },
                 },
               }
