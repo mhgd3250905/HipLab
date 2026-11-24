@@ -3,10 +3,10 @@ import 'dart:ui' show Rect;
 
 const homeContactShadowBounds = <String, Rect>{
   'assets/public_posters/adductors-A.webp': Rect.fromLTRB(
-    0.235937,
-    0.065625,
-    0.770312,
-    0.879687,
+    0.276562,
+    0.103125,
+    0.725000,
+    0.845313,
   ),
   'assets/public_posters/h-bear-plank.webp': Rect.fromLTRB(
     0.065625,
@@ -15,21 +15,21 @@ const homeContactShadowBounds = <String, Rect>{
     0.729688,
   ),
   'assets/public_posters/h-bent-knee-calf-raise.webp': Rect.fromLTRB(
-    0.304688,
-    0.081250,
-    0.695312,
-    0.932813,
+    0.307812,
+    0.079687,
+    0.692187,
+    0.931250,
   ),
   'assets/public_posters/h-biceps-self.webp': Rect.fromLTRB(
-    0.351562,
+    0.356250,
     0.065625,
     0.651563,
     0.934375,
   ),
   'assets/public_posters/h-bilateral-upper-back-hug.webp': Rect.fromLTRB(
-    0.375000,
+    0.381250,
     0.065625,
-    0.628125,
+    0.621875,
     0.935937,
   ),
   'assets/public_posters/h-bridge-overhead.webp': Rect.fromLTRB(
@@ -39,7 +39,7 @@ const homeContactShadowBounds = <String, Rect>{
     0.659375,
   ),
   'assets/public_posters/h-close-stance-forward-fold-native.webp':
-      Rect.fromLTRB(0.431250, 0.065625, 0.681250, 0.925000),
+      Rect.fromLTRB(0.431250, 0.065625, 0.682813, 0.921875),
   'assets/public_posters/h-crossbody.webp': Rect.fromLTRB(
     0.284375,
     0.065625,
@@ -55,13 +55,13 @@ const homeContactShadowBounds = <String, Rect>{
   'assets/public_posters/h-good-morning.webp': Rect.fromLTRB(
     0.368750,
     0.065625,
-    0.715625,
+    0.718750,
     0.935937,
   ),
   'assets/public_posters/h-half-kneeling-quad-stretch.webp': Rect.fromLTRB(
-    0.150000,
+    0.114062,
     0.070312,
-    0.850000,
+    0.845313,
     0.934375,
   ),
   'assets/public_posters/h-inner-thigh.webp': Rect.fromLTRB(
@@ -73,7 +73,7 @@ const homeContactShadowBounds = <String, Rect>{
   'assets/public_posters/h-lateral-step-lunge.webp': Rect.fromLTRB(
     0.300000,
     0.065625,
-    0.650000,
+    0.651563,
     0.912500,
   ),
   'assets/public_posters/h-mountain-climber.webp': Rect.fromLTRB(
@@ -83,16 +83,16 @@ const homeContactShadowBounds = <String, Rect>{
     0.675000,
   ),
   'assets/public_posters/h-overhead-triceps-stretch.webp': Rect.fromLTRB(
-    0.301563,
-    0.067187,
-    0.704688,
+    0.300000,
+    0.068750,
+    0.701562,
     0.934375,
   ),
   'assets/public_posters/h-pike-pushup.webp': Rect.fromLTRB(
     0.154688,
-    0.209375,
-    0.935937,
-    0.785937,
+    0.210938,
+    0.934375,
+    0.782813,
   ),
   'assets/public_posters/h-reverse-lunge.webp': Rect.fromLTRB(
     0.260937,
@@ -101,16 +101,16 @@ const homeContactShadowBounds = <String, Rect>{
     0.934375,
   ),
   'assets/public_posters/h-side-leg-raise.webp': Rect.fromLTRB(
-    0.367188,
+    0.331250,
     0.065625,
-    0.735938,
-    0.934375,
+    0.696875,
+    0.935937,
   ),
   'assets/public_posters/h-squat.webp': Rect.fromLTRB(
-    0.462500,
+    0.460938,
     0.065625,
-    0.734375,
-    0.914062,
+    0.739062,
+    0.918750,
   ),
   'assets/public_posters/h-standing-arm-extension-stretch.webp': Rect.fromLTRB(
     0.378125,
@@ -143,10 +143,10 @@ const homeContactShadowBounds = <String, Rect>{
     0.931250,
   ),
   'assets/public_posters/h-sumo-pry.webp': Rect.fromLTRB(
-    0.242188,
+    0.243750,
     0.065625,
     0.756250,
-    0.935937,
+    0.934375,
   ),
   'assets/public_posters/h-supine-cactus-chest.webp': Rect.fromLTRB(
     0.137500,
@@ -162,20 +162,20 @@ const homeContactShadowBounds = <String, Rect>{
   ),
   'assets/public_posters/hamstrings-A.webp': Rect.fromLTRB(
     0.364063,
-    0.065625,
-    0.685937,
-    0.923438,
+    0.064062,
+    0.684375,
+    0.925000,
   ),
   'assets/public_posters/n-pelvis-circle.webp': Rect.fromLTRB(
-    0.321875,
-    0.064062,
-    0.653125,
+    0.326562,
+    0.065625,
+    0.645312,
     0.934375,
   ),
   'assets/public_posters/n-squat-shift.webp': Rect.fromLTRB(
-    0.171875,
+    0.187500,
     0.064062,
-    0.826562,
+    0.840625,
     0.934375,
   ),
   'assets/public_posters/t-flare-side-hold.webp': Rect.fromLTRB(
@@ -187,38 +187,38 @@ const homeContactShadowBounds = <String, Rect>{
   'assets/public_posters/t-lsit-open-close.webp': Rect.fromLTRB(
     0.276562,
     0.065625,
-    0.718750,
-    0.931250,
+    0.712500,
+    0.934375,
   ),
   'assets/public_posters/t-lsit-tuck.webp': Rect.fromLTRB(
     0.300000,
-    0.140625,
-    0.931250,
-    0.821875,
+    0.137500,
+    0.932813,
+    0.828125,
   ),
   'assets/public_posters/t-lsit-vsit-circles.webp': Rect.fromLTRB(
-    0.285938,
-    0.276562,
+    0.287500,
+    0.275000,
     0.710938,
-    0.798438,
+    0.800000,
   ),
   'assets/public_posters/t-lsit-wide.webp': Rect.fromLTRB(
     0.064062,
-    0.089063,
+    0.087500,
     0.931250,
     0.909375,
   ),
   'assets/public_posters/t-seated-straddle-ext.webp': Rect.fromLTRB(
-    0.209375,
+    0.210938,
     0.298438,
     0.723437,
     0.701562,
   ),
   'assets/public_posters/t-seated-straddle-lifts.webp': Rect.fromLTRB(
     0.081250,
-    0.242188,
-    0.931250,
-    0.768750,
+    0.240625,
+    0.932813,
+    0.767188,
   ),
   'assets/public_posters/t-straddle-hold.webp': Rect.fromLTRB(
     0.125000,
@@ -229,13 +229,13 @@ const homeContactShadowBounds = <String, Rect>{
   'assets/public_posters/t-tuck-planche.webp': Rect.fromLTRB(
     0.065625,
     0.201563,
-    0.929688,
+    0.931250,
     0.800000,
   ),
   'assets/public_posters/t-vsit.webp': Rect.fromLTRB(
-    0.065625,
-    0.125000,
-    0.931250,
-    0.871875,
+    0.064062,
+    0.123438,
+    0.932813,
+    0.876563,
   ),
 };

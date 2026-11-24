@@ -21,9 +21,9 @@ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart'
         createPoseHubCatalogHttpClient,
         poseHubPackVersionOf;
 
-const hipBundledPoseHubPack = 'r2-v18';
+const hipBundledPoseHubPack = 'r2-v24';
 const hipBundledPoseHubCatalogSha256 =
-    '1de7303f94fe0441ed4d006d4a4aa7ceac0e160b1c2527ae0f875b112bb52203';
+    '71d0ba0ce429ee90dcbdc329758da3bf1345b012637b84f2f3bc07adbf4a8f4f';
 
 /// Action-library hot update (SDK `PoseHubCatalogUpdater`).
 ///
