@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-25 iOS Build 79
+
+从 `codex/ios-align-2075@fba8a611` 建立 `codex/ios-sdk-1.0.3`，合并 `main@6922421c`。本次冲突仅在四份台账，合并保留两边记录。iOS 工程和 iOS 会员配置沿用原基线，四个 SDK 包随主线固定到 `ugk_trainer-v1.0.3@5570c93b`。已签名归档并验包。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+
 ## 2026-11-24 HipLab r2-v24 dev 候选
 
 从 `9357246` 建立 `codex/sdk-v1.0.3`，固定 SDK Draft PR #36 的 `c97e01b`，将随包目录和 HipLab 展示素材对齐到 r2-v24。修正英语详情下载夹具和旧训练组的固定样本，交付 2079 dev 签名包。[版本台账](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)

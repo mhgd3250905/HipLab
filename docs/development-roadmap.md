@@ -7,7 +7,8 @@
 
 ## 继续跟踪
 
-- Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。HipLab 候选已切到 SDK 正式标签 `ugk_trainer-v1.0.3`，等待 PR #43 审阅。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+- iOS **1.2.1 (79)** 已签名归档并完成验包，等待恢复 Xcode 账号认证后上传 App Store Connect。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+- Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。`ugk_trainer-v1.0.3` 随 PR #43 合入 main。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
 
 - iOS **1.2.1 (78)** 可从 TestFlight 的 `Internal Testing` 安装，待 iPhone 真机验收。[渠道回执](version-ledger.md#2026-11-22-ios-build-78)
 - Android **1.2.1+78 / 2078** 的 SDK 1.0.2 升级候选已完成软件和真机检查，等待 Draft PR 审阅与用户验收。[验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)

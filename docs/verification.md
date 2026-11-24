@@ -2,6 +2,12 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-11-25 iOS Build 79
+
+归档源 `dfae02bc96319ec8d60b815bac0262e6bb0edb36`。Flutter 3.44.7 的 `pub get --enforce-lockfile` 与 `analyze --no-pub` 通过，锁文件和实际加载的四个 SDK 包均为 `5570c93b1fd1573f59a18611ae2ffee3b482e860`。Flutter 全量 706 项通过、69 项条件跳过、0 失败。iOS 工程静态检查通过。
+
+Xcode 26.6 的 Release IPA 校验了 arm64、Bundle ID、`1.2.1 (79)`、分发描述文件、签名和 9 份隐私清单。归档前可用空间 38.53 GiB。真机安装与实际内购待验证。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 Flutter 3.44.7 锁文件严格离线恢复通过。构建源 `23e5335` 静态分析 0 问题，单并发全量测试 704 通过、69 条件跳过、0 失败。干净的主线 `9357246` 与候选各单跑训练恢复文件，均为 4 项通过。

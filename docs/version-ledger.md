@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-11-25 iOS Build 79
+
+HipLab **1.2.1 (79)**，Bundle ID `com.ugk.hipinterlude`，arm64 App Store 分发签名。归档源 `codex/ios-sdk-1.0.3@dfae02bc96319ec8d60b815bac0262e6bb0edb36`，iOS 基线 `fba8a611`，Android 合并基线 `6922421c`。四个 SDK 包为 `ugk_trainer-v1.0.3@5570c93b1fd1573f59a18611ae2ffee3b482e860`。
+
+签名 IPA 为 46,251,866 字节，SHA-256 `70946ba6b710c6f6fa04dd4c00e6f57f75f5bdb6ba3bba4756bb63ec02211d4b`。按可供 App Store 分发的选项导出，归档和 IPA 保存在 `build/delivery/79/`。本次 Xcode 上传返回 `Failed to Use Accounts`，App Store Connect 回读无 Build 79。[验证台账](verification.md#2026-11-25-ios-build-79)
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 HipLab **1.2.1+79 / 2079**，Android arm64 release 测试 APK，包名 com.ugk.hiplab，构建源 `23e53359c33a585d00c69811c90b5b11e36c0319`。四个 SDK 依赖解析为 `1.0.3`，固定到 SDK Draft PR #36 的 `c97e01b66c4faec4b61507fd2c439b29c495bf51`。APK 采用 dev 通道和与 2078 相同的测试签名。
