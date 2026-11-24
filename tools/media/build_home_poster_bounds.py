@@ -58,9 +58,11 @@ def generate():
         ):
             continue
         standing = POSTERS / f"{name}.webp"
-        cover = POSTERS / "r2-v18/cover" / standing.name
+        cover = POSTERS / "r2-v24/cover" / standing.name
         # Use the same poster priority as HipPublicMedia.current.
         path = standing if standing.is_file() else cover
+        if not path.is_file():
+            continue
         with Image.open(path) as image:
             if image.mode != "RGBA":
                 raise ValueError(f"Expected a transparent poster: {path.name}")

@@ -7,6 +7,8 @@
 
 ## 继续跟踪
 
+- Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。HipLab 候选已切到 SDK 正式标签 `ugk_trainer-v1.0.3`，等待 PR #43 审阅。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+
 - Android **1.2.1+78 / 2078** 的 SDK 1.0.2 升级候选已完成软件和真机检查，等待 Draft PR 审阅与用户验收。[验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
 
 - Android Play Alpha 目标包、正式版权限申请，以及 iOS 审核与 TestFlight 各自按控制台的最新证据登记。[渠道回执](version-ledger.md#2026-11-15-至-17-商店渠道回执)

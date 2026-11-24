@@ -76,7 +76,7 @@ void main() {
   tearDownAll(() => HipPublicMedia.current?.repository.dispose());
 
   test('one fixed list admits the 248 training actions to Coach', () {
-    expect(pack.allActions, hasLength(249));
+    expect(pack.allActions, hasLength(285));
     expect(pack.pendingActions, isEmpty);
     expect(hiplabCoachAuthorizedActionIds, hasLength(248));
     expect(
@@ -88,7 +88,8 @@ void main() {
         .toSet();
     expect(complete.containsAll(hiplabCoachAuthorizedActionIds), isTrue);
     final outside = complete.difference(hiplabCoachAuthorizedActionIds);
-    expect(outside, {'n-thomas-test'});
+    expect(outside, hasLength(37));
+    expect(outside, contains('n-thomas-test'));
     expect(catalog.ids.toSet(), complete);
     expect(catalog.problems, isEmpty);
     expect(hiplabCoachProfile.select.ids, hiplabCoachAuthorizedActionIds);
@@ -201,8 +202,7 @@ void main() {
         );
       }
     }
-    // The bundled r2-v18 pack authors an execution rhythm for every action.
-    expect(authored, 249);
+    expect(authored, pack.allActions.length);
     // With no defaultDose hold override, use the signed execution phase.
     double holdPhase(String id) =>
         rhythms[id]!.phases.firstWhere((p) => p.id == 'hold').seconds;

@@ -53,32 +53,26 @@ void main() {
     expect(pubspec, isNot(contains('- assets/drill_media/')));
     expect(pubspec, contains('- assets/public_media/'));
     expect(pubspec, contains('- assets/public_posters/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v18/cover/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v18/thumbnail/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v24/cover/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v24/thumbnail/'));
   });
 
-  test('r2-v18 artwork covers the 248-action library and assessment demo', () {
-    final expected = {
-      for (final entry in actions.entries)
-        if (entry.value['trainingDefinitionComplete'] == true &&
-            entry.key != 'n-thomas-test')
-          entry.key,
-    };
-    expect(publicCatalog['pack'], 'r2-v18');
-    expect(actions, hasLength(249));
-    expect(expected, hasLength(248));
-    expect(hiplabCoachAuthorizedActionIds, expected);
-    expect(actions, contains('n-thomas-test'));
+  test('r2-v24 artwork covers the 248-action library and assessment demo', () {
+    final expected = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
+    expect(publicCatalog['pack'], 'r2-v24');
+    expect(actions, hasLength(285));
+    expect(hiplabCoachAuthorizedActionIds, hasLength(248));
+    for (final id in expected) {
+      expect(actions[id]?['trainingDefinitionComplete'], isTrue, reason: id);
+    }
     expect(hiplabCoachAuthorizedActionIds, isNot(contains('n-thomas-test')));
     for (final kind in ['cover', 'thumbnail']) {
-      final bundled = Directory('assets/public_posters/r2-v18/$kind')
+      final bundled = Directory('assets/public_posters/r2-v24/$kind')
           .listSync()
           .whereType<File>()
           .map((file) => file.uri.pathSegments.last)
           .toSet();
-      expect(bundled, {
-        for (final id in actions.keys) '$id.webp',
-      }, reason: kind);
+      expect(bundled, {for (final id in expected) '$id.webp'}, reason: kind);
     }
     for (final id in hiplabCoachAuthorizedActionIds) {
       final files = actions[id]!['files'] as Map;
