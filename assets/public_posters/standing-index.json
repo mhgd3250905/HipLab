@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "pack": "r2-v18",
+  "pack": "r2-v24",
   "frame": 0,
   "width": 640,
   "height": 640,
@@ -12,22 +12,22 @@
       "imageBytes": 12434
     },
     "abs-B": {
-      "videoPath": "media/abs-B/r2-v18/abs-B.rgb-alpha.mp4",
-      "videoSha256": "dab0ff49d7346aa4a95d10ab5ab0c3982d471d64e3a01f78dde1fdf08b0eb8ce",
-      "imageSha256": "dd83ceff390ab9373517347bbdd56ee9abdbb9877dd5de9eefa6155bd27cf4d8",
-      "imageBytes": 30130
+      "videoPath": "media/abs-B/r2-v24/abs-B.rgb-alpha.mp4",
+      "videoSha256": "b9aaa600c4adfe3cf9ace0b6ae29a974fe2ec968f344d8c644fd38c91b783a47",
+      "imageSha256": "090246f3f808c1438a02bb7ff8cc1be14aaff32a00f3a3802e7223af80a111a4",
+      "imageBytes": 29184
     },
     "abs-C": {
-      "videoPath": "media/abs-C/r2-v18/abs-C.rgb-alpha.mp4",
-      "videoSha256": "8cbba8054677793260b544fe69dcc48016c99a9e82eadb794e85fbd37edabde7",
-      "imageSha256": "6130ebe0c78e86a0764d5fa1a41226eefa0583df87626b0c469f1e9dd8ea3aa5",
-      "imageBytes": 26242
+      "videoPath": "media/abs-C/r2-v24/abs-C.rgb-alpha.mp4",
+      "videoSha256": "5bcfd43c89ecbd4a36a94ad3a252b9184c7b6316a1193524ab44c6c405005256",
+      "imageSha256": "74e7cd0d6e4a58ae802cc26d65b5116f0d54f553a198403875b45e2e4ff65ff4",
+      "imageBytes": 26058
     },
     "adductors-A": {
-      "videoPath": "media/adductors-A/r2-v18/adductors-A.rgb-alpha.mp4",
-      "videoSha256": "25bbe620b200d0506b7582d1f56b669f3e6317c778207daf27da4f44d40dadc8",
-      "imageSha256": "d249bebdf52e4998c458e477e13eb3945d038bfa479c4f3430fcb420cd582c99",
-      "imageBytes": 21272
+      "videoPath": "media/adductors-A/r2-v23/adductors-A.rgb-alpha.mp4",
+      "videoSha256": "0af872b49693892008fee81d78c18667d785ea41e7f79836829a2ec2260e0c3b",
+      "imageSha256": "7333a8c532a6a7950fbd79c7044918aecc77dae558a3330a6d21a38f0c24d8ee",
+      "imageBytes": 18466
     },
     "adductors-B": {
       "videoPath": "media/adductors-B/r2-v18/adductors-B.rgb-alpha.mp4",
@@ -48,16 +48,16 @@
       "imageBytes": 19656
     },
     "chest-B": {
-      "videoPath": "media/chest-B/r2-v18/chest-B.rgb-alpha.mp4",
-      "videoSha256": "41cd655753156c95472e263c813314bd6121d032ac658139ee8802e7e6838cf8",
-      "imageSha256": "733ee984f2c8105a2ded154273a58e111c7df4088cba9212c82316d2cd8749a7",
-      "imageBytes": 32698
+      "videoPath": "media/chest-B/r2-v24/chest-B.rgb-alpha.mp4",
+      "videoSha256": "3fb1bf79667eb40a73a42257eb70d42f80e189a6e23bc837659108f0e5d5a581",
+      "imageSha256": "6d8b616b4e6d34aebbdb08c59af40eca79d6fb719922302b851d803e0a0ba5d5",
+      "imageBytes": 31370
     },
     "chest-C": {
-      "videoPath": "media/chest-C/r2-v18/chest-C.rgb-alpha.mp4",
-      "videoSha256": "520225baf2b87149a9933cc42665aed62fbc9acea3303e5a8f72f57071ecabaf",
-      "imageSha256": "6005e1065b4958a5318bb49ba7f4c544bfe1cc6a25d21785906c49ad1ae06961",
-      "imageBytes": 25790
+      "videoPath": "media/chest-C/r2-v24/chest-C.rgb-alpha.mp4",
+      "videoSha256": "10359d8c8e74fbab37c3764b7d73950e020a2c0afbccd1b8ed958eb7dad64b8e",
+      "imageSha256": "981c31e0013b372e3f2cf83378310a48eeb6031341814b43434cc01ada7501fc",
+      "imageBytes": 25562
     },
     "deltoids-A": {
       "videoPath": "media/deltoids-A/r2-v18/deltoids-A.rgb-alpha.mp4",
@@ -66,16 +66,16 @@
       "imageBytes": 19564
     },
     "deltoids-B": {
-      "videoPath": "media/deltoids-B/r2-v18/deltoids-B.rgb-alpha.mp4",
-      "videoSha256": "b54fe56db2ca71ab0f411c2d296bf09e986363b22702e891c0cd8a75e6297601",
-      "imageSha256": "7fcb167db235400aaf063dbe47b71f9b549a80bb414bcd9b477db86dd200fe3b",
-      "imageBytes": 17302
+      "videoPath": "media/deltoids-B/r2-v24/deltoids-B.rgb-alpha.mp4",
+      "videoSha256": "265f234c3e125e178188a91d82b3487e1599f89dbdb05125a417182eeb1e0760",
+      "imageSha256": "0ff2b5d2a31ff1b3b153dcb3afc24ace9b8ff8dedbf92c802a31f37de85f2ce6",
+      "imageBytes": 16960
     },
     "deltoids-C": {
-      "videoPath": "media/deltoids-C/r2-v18/deltoids-C.rgb-alpha.mp4",
-      "videoSha256": "2338f0ed940fa9c0ce92db11a0050d6cf33d53d563dbd5db345634ad6311f59c",
-      "imageSha256": "4c800cd999c30e6aaf1f9c70d62c8ef3a7ee1d55a2793006cb9b5ae65f9ce70c",
-      "imageBytes": 23616
+      "videoPath": "media/deltoids-C/r2-v23/deltoids-C.rgb-alpha.mp4",
+      "videoSha256": "85e06949a6be7cb05ef066659da0a08e023099fccf1be3112afebd4b15787e70",
+      "imageSha256": "96bc94c5906afba2c6b65b66ca92378674c5b8105eece2e9a69803da512dce9e",
+      "imageBytes": 24130
     },
     "erectors-A": {
       "videoPath": "media/erectors-A/r2-v18/erectors-A.rgb-alpha.mp4",
@@ -84,34 +84,34 @@
       "imageBytes": 20758
     },
     "erectors-B": {
-      "videoPath": "media/erectors-B/r2-v18/erectors-B.rgb-alpha.mp4",
-      "videoSha256": "1cced16666f5b342122a7e4916d24d7f0f6800670f63211ab6f3a89d8b4a0ab1",
-      "imageSha256": "069a2332365d844d7c2bf95cc2aa610d80404eb0a3d3374b935e981494d14237",
-      "imageBytes": 26766
+      "videoPath": "media/erectors-B/r2-v24/erectors-B.rgb-alpha.mp4",
+      "videoSha256": "b22513cd605f71f40b6d65848d8b19dc6b09d92504489a02d486b789a049ce0b",
+      "imageSha256": "038e3709e90bd1fd7c315c0e7b0b8be6d35afdbf76506c65d623c7e1a6338f1c",
+      "imageBytes": 25334
     },
     "erectors-C": {
-      "videoPath": "media/erectors-C/r2-v18/erectors-C.rgb-alpha.mp4",
-      "videoSha256": "b4abf2d58ba979982506e2a19cff21068e9e1b298b05b003009ebf1d63f0d7ab",
-      "imageSha256": "2d9a2bd2b2e80a6bb8a19992ae065fd702134dd88377682b94a02684a0d8f9dc",
-      "imageBytes": 26050
+      "videoPath": "media/erectors-C/r2-v24/erectors-C.rgb-alpha.mp4",
+      "videoSha256": "bc49b5c048c91ff132340f6706accdf7236bc41dedbf3d3ed14d0bccc7fe50f0",
+      "imageSha256": "b4ca9803e3b9cf1d581c9d84b570ca770a623a2d74cff5635541bd2ca3bc4570",
+      "imageBytes": 26268
     },
     "forearms-A": {
-      "videoPath": "media/forearms-A/r2-v18/forearms-A.rgb-alpha.mp4",
-      "videoSha256": "7c4d129cdc50c4a3dbf9a9d2f9657b1bace458a85405e65c768c80950536d63f",
-      "imageSha256": "110c7203457c5b6eeb522d112b61ad11fa65150676201107b307a75fd6616af9",
-      "imageBytes": 18604
+      "videoPath": "media/forearms-A/r2-v24/forearms-A.rgb-alpha.mp4",
+      "videoSha256": "257703c056b35ecf84e3d1922adf1dcc8ec5042fe69b2307f27b21f428b443ff",
+      "imageSha256": "2ff92ab8ff9603ce062544eea39b22b9f3073f7d5ba10ca2575202a6bbcbca96",
+      "imageBytes": 18632
     },
     "forearms-B": {
-      "videoPath": "media/forearms-B/r2-v18/forearms-B.rgb-alpha.mp4",
-      "videoSha256": "bb5eca845073975b7a0d93ab45f083b1ea87fbac2ab2edb189531b62f65d356c",
-      "imageSha256": "300eebb21f1ef5c5af9282664f3444af02f00b0ba4a706ad6f75be560caed7a3",
-      "imageBytes": 35898
+      "videoPath": "media/forearms-B/r2-v24/forearms-B.rgb-alpha.mp4",
+      "videoSha256": "701ab9b0b5cd0f556e74856ba7f003cdbfe6e3acff8571cf75e57b02536611b7",
+      "imageSha256": "3d17579984a65e32eaf70f12d35b2d2b62e6c48eff97a734fffe706bb37dd700",
+      "imageBytes": 33504
     },
     "forearms-C": {
-      "videoPath": "media/forearms-C/r2-v18/forearms-C.rgb-alpha.mp4",
-      "videoSha256": "4031889f0e3d753674737e9580156e9bef638902304455b2d310d25e26d6e111",
-      "imageSha256": "f2a3d2440d324ac9b572f795926055a64bc32a75e56344ddf6266aca7ea2f3f2",
-      "imageBytes": 21506
+      "videoPath": "media/forearms-C/r2-v24/forearms-C.rgb-alpha.mp4",
+      "videoSha256": "d292e272f74edb0e5e08dce77399bff1648463a45f461bf35aeed8669a269616",
+      "imageSha256": "31afc5ff504500f10cdb5edb420d0de1ff69c78931f2b2707a829552f62a1c47",
+      "imageBytes": 21520
     },
     "g-cable-hip-abduction": {
       "videoPath": "media/g-cable-hip-abduction/r2-v18/g-cable-hip-abduction.rgb-alpha.mp4",
@@ -132,28 +132,28 @@
       "imageBytes": 13720
     },
     "glute-max-B": {
-      "videoPath": "media/glute-max-B/r2-v18/glute-max-B.rgb-alpha.mp4",
-      "videoSha256": "26d4f26ccb798567b1001956437136e2731f490d2eb14b2d9d9e9e56b30f64af",
-      "imageSha256": "e018b7f2684e95ebf454886ceca01c6dacfc24e1618577a42fdb75a65013cb15",
-      "imageBytes": 16824
+      "videoPath": "media/glute-max-B/r2-v23/glute-max-B.rgb-alpha.mp4",
+      "videoSha256": "b0e635c7fdcf36b67eee964b612e37e7ed271fab56c518d2e3a64a1c4515d1d2",
+      "imageSha256": "2ebf540a3781a2a6c20c5a0d81dcbbbcb65c95ec84ceb5d0dd0f37650fd84c3e",
+      "imageBytes": 16718
     },
     "glute-max-C": {
-      "videoPath": "media/glute-max-C/r2-v18/glute-max-C.rgb-alpha.mp4",
-      "videoSha256": "61b4986c46fd4b0fbd14f8751dcec01e75672627a2c4a98089a8b893c39a9710",
-      "imageSha256": "6939392b279062dfa9fec2f1609aaf4aa87515b7e29b23381f93eba38bcdb884",
-      "imageBytes": 22362
+      "videoPath": "media/glute-max-C/r2-v24/glute-max-C.rgb-alpha.mp4",
+      "videoSha256": "140be37680fa0398ed929eb6182fd81243347703e7b2d9f0b77e3d63990c6331",
+      "imageSha256": "dfc68296324edf5159a2e5228912b383d971ec6c956bdbcefe0bfbba2aed12f5",
+      "imageBytes": 21860
     },
     "h-9090-liftoff": {
-      "videoPath": "media/h-9090-liftoff/r2-v18/h-9090-liftoff.rgb-alpha.mp4",
-      "videoSha256": "e2e4db562bb3cec96731d7dde89f8ef8c49ef8a50d8deb6adf833993f44ea1aa",
-      "imageSha256": "092a98c746b01e62e80b8f7f663272eda789cd91342c6be049bd1b408278c8a0",
-      "imageBytes": 18876
+      "videoPath": "media/h-9090-liftoff/r2-v23/h-9090-liftoff.rgb-alpha.mp4",
+      "videoSha256": "a5f19578dbc4cd1332d60a6bb94bc91ac5d3e2df2621206ab8fcbdde9ba03d74",
+      "imageSha256": "bb8d666b1b82904e717fa1d47e501e1b27c5376ad630863f6e148238fe0cedd6",
+      "imageBytes": 18944
     },
     "h-adductor-rock": {
-      "videoPath": "media/h-adductor-rock/r2-v18/h-adductor-rock.rgb-alpha.mp4",
-      "videoSha256": "01a26837bd49e12f2af6325a06078c36cfb639cad1da62a67c08e6717ff4f13b",
-      "imageSha256": "cd36a1ac56d60dcee4941ce3431f3961361cf21dd60faab19d99ecdabd75721e",
-      "imageBytes": 18922
+      "videoPath": "media/h-adductor-rock/r2-v23/h-adductor-rock.rgb-alpha.mp4",
+      "videoSha256": "ad63092956a2830c3a3a095cfacad4ad68a01645e4d3525d9f742a025504b725",
+      "imageSha256": "0b2033c5596e881c6c5c8796da87769ba73b8581cc8c518303824d857eb43c38",
+      "imageBytes": 18968
     },
     "h-banana": {
       "videoPath": "media/h-banana/r2-v18/h-banana.rgb-alpha.mp4",
@@ -162,22 +162,22 @@
       "imageBytes": 14448
     },
     "h-band-biceps-curl": {
-      "videoPath": "media/h-band-biceps-curl/r2-v18/h-band-biceps-curl.rgb-alpha.mp4",
-      "videoSha256": "de2fc868bb58828f83f193e0676d9a76670c4cb15b3ba38afba854f593e9ae36",
-      "imageSha256": "2ffa4f681070df0f5d6fa5acdaea7cdfe21f39b7e6eeabe80984b8bf4b040f1e",
-      "imageBytes": 21338
+      "videoPath": "media/h-band-biceps-curl/r2-v24/h-band-biceps-curl.rgb-alpha.mp4",
+      "videoSha256": "1ddb606f41cb326684ba839a0560e58cc8c949b1b51a47b54f841361fe7d14ca",
+      "imageSha256": "8486823b69cfa0fea62d36765e36fd0e54dbb899313fb36097bca992f609f08e",
+      "imageBytes": 20674
     },
     "h-band-chest-fly": {
-      "videoPath": "media/h-band-chest-fly/r2-v18/h-band-chest-fly.rgb-alpha.mp4",
-      "videoSha256": "24853faf75c330437e5ad31feed6540f49059ab620d5b8f75ece9b5a33d59396",
-      "imageSha256": "ce5548484234f0e71c2db9b3e10ea20d93b02ffd1a2b6f223ee0915a33b283ab",
-      "imageBytes": 30488
+      "videoPath": "media/h-band-chest-fly/r2-v24/h-band-chest-fly.rgb-alpha.mp4",
+      "videoSha256": "4328c4e527d104fed790170cf64572894612c0cbead6c2984c758ab5b9b01fc6",
+      "imageSha256": "0e506eba4fcbb0aa84e5d1a617e8583e7b6615e9df9f35e3babb5d5a25cffc65",
+      "imageBytes": 30976
     },
     "h-band-face-pull": {
-      "videoPath": "media/h-band-face-pull/r2-v18/h-band-face-pull.rgb-alpha.mp4",
-      "videoSha256": "27d313e01bff5df0c23796e7abde277d18accb36786df64e9c06c3df3844da96",
-      "imageSha256": "a4624c810ec707bd5c43f40065269ff5b225add93d15d52f32c908c43f14bcb9",
-      "imageBytes": 22596
+      "videoPath": "media/h-band-face-pull/r2-v24/h-band-face-pull.rgb-alpha.mp4",
+      "videoSha256": "09f03c6cb3e9518236ba64ff7d63682117bdce0ecb58c1f49f35e86c6ae81ccd",
+      "imageSha256": "13aa29ec4ea14752ea0af5b6629f2b622a973435b53ed4651b4d1e5836b86b61",
+      "imageBytes": 22142
     },
     "h-band-hip-extension": {
       "videoPath": "media/h-band-hip-extension/r2-v18/h-band-hip-extension.rgb-alpha.mp4",
@@ -186,40 +186,40 @@
       "imageBytes": 25524
     },
     "h-band-hip-ir": {
-      "videoPath": "media/h-band-hip-ir/r2-v18/h-band-hip-ir.rgb-alpha.mp4",
-      "videoSha256": "4a5745a8069f38359ebb324b86ebc09939b457eb04cce97e5ea2da62457814de",
-      "imageSha256": "a6ab6cfca856edca68e624f7d8af60fdd7cc26a594b9287e2d7db0e4b50cdbb0",
-      "imageBytes": 26698
+      "videoPath": "media/h-band-hip-ir/r2-v24/h-band-hip-ir.rgb-alpha.mp4",
+      "videoSha256": "f3e8e2b9f628c00fb4f91f4e682d797063b35780e4c18483614131237f13acf0",
+      "imageSha256": "a01d56c941bab5225df49a0c54ec6df3542697090059af33c8d04cf7230d8988",
+      "imageBytes": 27026
     },
     "h-band-leg-out": {
-      "videoPath": "media/h-band-leg-out/r2-v18/h-band-leg-out.rgb-alpha.mp4",
-      "videoSha256": "a280cfd32ec842ea2906aa9a858e55bde58c260ba584a8a4077913c7a5277f0a",
-      "imageSha256": "bbc3f1a18221b915daf25ebfbca4da821e2dc1bf671ece46c9ad778dc89c034b",
-      "imageBytes": 22744
+      "videoPath": "media/h-band-leg-out/r2-v24/h-band-leg-out.rgb-alpha.mp4",
+      "videoSha256": "c42bf7aec8a846c6410bb9642a8731d2c65616ba3028e61e438ad10f288c76f4",
+      "imageSha256": "efe9691e3506356e53aacf36d38f6acb42c1968464e0a23a3a22e6204673111e",
+      "imageBytes": 23198
     },
     "h-band-pallof": {
-      "videoPath": "media/h-band-pallof/r2-v18/h-band-pallof.rgb-alpha.mp4",
-      "videoSha256": "06f39d26d6069eee3956e01eda307784c687e27a668b8785b0d543b520273d30",
-      "imageSha256": "48053d36b11c77fab97ee238986bb8370b9d081507fcf95c321e7c9c9ec005b4",
-      "imageBytes": 26950
+      "videoPath": "media/h-band-pallof/r2-v24/h-band-pallof.rgb-alpha.mp4",
+      "videoSha256": "e9a7e4beb4bcb3976f9b63b645d398595a63f8534f24a998fb6adad904393827",
+      "imageSha256": "bbab44b379c37e856a91b4fcf6cb4d009aaaf766dbd61ebba4e920dc212a5e8d",
+      "imageBytes": 26630
     },
     "h-band-pull-apart": {
-      "videoPath": "media/h-band-pull-apart/r2-v18/h-band-pull-apart.rgb-alpha.mp4",
-      "videoSha256": "6788af8aa5439e284f375e5d3aee39cd516d47ef15b3db0532f4147b21451b1a",
-      "imageSha256": "0ea0f59e0df1ec3b8197542c8eb59407d3f96f32662434a8c4f16ee8f4557d17",
-      "imageBytes": 23034
+      "videoPath": "media/h-band-pull-apart/r2-v24/h-band-pull-apart.rgb-alpha.mp4",
+      "videoSha256": "fdaf6f9400f65ecbe7ed95983f3f4ba52364737529010b2a983894257c6ae947",
+      "imageSha256": "5e4e20e644f1d8d002fb469b93773896c9491cf992a0c6052293ee341ba39462",
+      "imageBytes": 24410
     },
     "h-band-row": {
-      "videoPath": "media/h-band-row/r2-v18/h-band-row.rgb-alpha.mp4",
-      "videoSha256": "d830d8f19aae7d50377c54be1fb200fd4aea5b2d66d6d635c5c0868a58835b00",
-      "imageSha256": "855a5a6f61ca92eade03de7679c0803eb1e4e2a09ed7ac33fbdca5d67acb6d43",
-      "imageBytes": 25544
+      "videoPath": "media/h-band-row/r2-v24/h-band-row.rgb-alpha.mp4",
+      "videoSha256": "9efa37f3d193874576961df7682565f8a80703933c39bd5d292add80f4ff402f",
+      "imageSha256": "b8845dbc11ddf8fc67fca60a92ad05445d586d56388b7135e9ef02c1b199c8b8",
+      "imageBytes": 25046
     },
     "h-band-shoulder-ir": {
-      "videoPath": "media/h-band-shoulder-ir/r2-v18/h-band-shoulder-ir.rgb-alpha.mp4",
-      "videoSha256": "217adf95ce7770e17e367a9149aa138c691ce5efcce6f707508679d0bba44e77",
-      "imageSha256": "307f5b8f72e353069691534bc188336a98f4a4c2c2785187fce4f346e8156d5f",
-      "imageBytes": 23518
+      "videoPath": "media/h-band-shoulder-ir/r2-v24/h-band-shoulder-ir.rgb-alpha.mp4",
+      "videoSha256": "a5065f852ffae5f74ca42d48813dfb12f0670707735d9e5e9dbb7d1f5b734b3f",
+      "imageSha256": "dfe94efeed3bf45c2a404c37f29e2552f291fb1edf5a90eaddfbcf651acb67f0",
+      "imageBytes": 23702
     },
     "h-band-standing-abduction": {
       "videoPath": "media/h-band-standing-abduction/r2-v18/h-band-standing-abduction.rgb-alpha.mp4",
@@ -234,10 +234,10 @@
       "imageBytes": 35616
     },
     "h-band-stepout": {
-      "videoPath": "media/h-band-stepout/r2-v18/h-band-stepout.rgb-alpha.mp4",
-      "videoSha256": "6b88ffa538763d6e44406eb263f32daf5b0f67f0e8ea87571c3ac4ef630deec1",
-      "imageSha256": "a0cbe20cb7a05def15487e8c592186ddf4915cd79cf9f1453a228dfd32b1e6bf",
-      "imageBytes": 28186
+      "videoPath": "media/h-band-stepout/r2-v24/h-band-stepout.rgb-alpha.mp4",
+      "videoSha256": "7a033ed836c77cdc4b58dad2a937a97b88ae3186b91ca830db308d8baacdaae2",
+      "imageSha256": "9e4264f80d2f6efed48a20216035a66eb886b473eed2b12be25c92a140264eba",
+      "imageBytes": 27736
     },
     "h-band-straight-leg-raise": {
       "videoPath": "media/h-band-straight-leg-raise/r2-v18/h-band-straight-leg-raise.rgb-alpha.mp4",
@@ -246,40 +246,40 @@
       "imageBytes": 26188
     },
     "h-band-triceps-pressdown": {
-      "videoPath": "media/h-band-triceps-pressdown/r2-v18/h-band-triceps-pressdown.rgb-alpha.mp4",
-      "videoSha256": "2f497b3bbc0456a67460c597a05f5fcc07b8fc71063296aaaae176dbf5a6cd85",
-      "imageSha256": "0ee22acada7e20e17fed796afb6d8b4726e8ac0dc701957589b4846810f1a2dc",
-      "imageBytes": 25022
+      "videoPath": "media/h-band-triceps-pressdown/r2-v24/h-band-triceps-pressdown.rgb-alpha.mp4",
+      "videoSha256": "e81ffd5dffe11cdb4b359e00d17e8f36e4ecb5a4c56aaa724fe0f28129edbf88",
+      "imageSha256": "f6d087780249b70851c5015aa7e46c9cff7619e04636c1c116b2f6ead810120a",
+      "imageBytes": 24488
     },
     "h-bear-plank": {
-      "videoPath": "media/h-bear-plank/r2-v18/h-bear-plank.rgb-alpha.mp4",
-      "videoSha256": "7096815a8809ee27f1515616c0c3e9313b7e97f32f893763e9e82a127acc0364",
-      "imageSha256": "e1280ed52f518a682bf3e598ef2cd0f4e94d58bf3590d5f3edc40dbcfbb32b59",
-      "imageBytes": 21262
+      "videoPath": "media/h-bear-plank/r2-v24/h-bear-plank.rgb-alpha.mp4",
+      "videoSha256": "b41aaa502f82b8bf2e65b1a90295ce74c329dd5da95a8d5bcea06e65fee05d66",
+      "imageSha256": "b10b11aab59ee5c4c9eb6ecf5e6b5debd2b0a4c3287b6ca21db3f84851b72680",
+      "imageBytes": 21196
     },
     "h-bent-knee-calf-raise": {
-      "videoPath": "media/h-bent-knee-calf-raise/r2-v18/h-bent-knee-calf-raise.rgb-alpha.mp4",
-      "videoSha256": "c4cbf46e1ee75074c596f4c1220c021ef610a627fa0d7d161478b8ae8635145f",
-      "imageSha256": "6e9dcc3edabfa8ba3ca7640b0d52caa6a5d05d88ffa1bba21b565f2d3086d6a9",
-      "imageBytes": 15866
+      "videoPath": "media/h-bent-knee-calf-raise/r2-v24/h-bent-knee-calf-raise.rgb-alpha.mp4",
+      "videoSha256": "de550e1b4e49d48143fa066cc14454d431d5e02c0244504b0ec0d827bc02b77b",
+      "imageSha256": "0ffda40988d1a0671008d52aa03cfe9ffabe2edaa1c5be519d1218282b08e202",
+      "imageBytes": 15674
     },
     "h-biceps-self": {
-      "videoPath": "media/h-biceps-self/r2-v18/h-biceps-self.rgb-alpha.mp4",
-      "videoSha256": "9a7b6c72f5966228f6575e0f3da94185785e180191a6d8bc8db4f1c1dfbe31d7",
-      "imageSha256": "9b3d4c7a65f576e9ad272cb10d61c75ab0abaecc9f67998e46472976e4105360",
-      "imageBytes": 18932
+      "videoPath": "media/h-biceps-self/r2-v24/h-biceps-self.rgb-alpha.mp4",
+      "videoSha256": "bd2728a43fa9295b2bd31c69dd242e96e476fd9e1b692bbb2249b3dee94b2cf8",
+      "imageSha256": "5871362ff27d8464315ebd03ed4511696c8b0ee145c033fc753f6d0f28d923a4",
+      "imageBytes": 18820
     },
     "h-bilateral-farmer-hold-native": {
-      "videoPath": "media/h-bilateral-farmer-hold-native/r2-v18/h-bilateral-farmer-hold-native.rgb-alpha.mp4",
-      "videoSha256": "622dd283a7a1ab5c1ce0a0ff9946e5cd4993c656bc3f231e695f794c84630f30",
-      "imageSha256": "ecd330726a3318c7e24664e688f14f9174863daaa649c8ced74cfb80610dfd75",
-      "imageBytes": 19844
+      "videoPath": "media/h-bilateral-farmer-hold-native/r2-v24/h-bilateral-farmer-hold-native.rgb-alpha.mp4",
+      "videoSha256": "bf4ab3c1c85ec3bf709ba044307a6520199dbaedbd0da595d977ae4ab4fc8343",
+      "imageSha256": "2c25245a081667449484a26add658bf51c11ed6b27828a9a8d947ea53b7b16d2",
+      "imageBytes": 20774
     },
     "h-bilateral-upper-back-hug": {
-      "videoPath": "media/h-bilateral-upper-back-hug/r2-v18/h-bilateral-upper-back-hug.rgb-alpha.mp4",
-      "videoSha256": "96676cb505ad7594a7820a98371dc3da9d8d6e273927a06e47c459ffa4d62478",
-      "imageSha256": "b27593a3d4dc655851f3f38af4e45a25d4ab07f9fede238e70f40f1ac0845d2f",
-      "imageBytes": 17432
+      "videoPath": "media/h-bilateral-upper-back-hug/r2-v24/h-bilateral-upper-back-hug.rgb-alpha.mp4",
+      "videoSha256": "0441d2840766ccb8b950566364fae0c101013c5debff41681f7609fcf41adc85",
+      "imageSha256": "71bdb80f9a265b196489be403ff7a1c49c1b38ca2acea9f23acfbd8520655977",
+      "imageBytes": 17178
     },
     "h-bridge-march": {
       "videoPath": "media/h-bridge-march/r2-v18/h-bridge-march.rgb-alpha.mp4",
@@ -294,10 +294,10 @@
       "imageBytes": 16060
     },
     "h-bulgarian": {
-      "videoPath": "media/h-bulgarian/r2-v18/h-bulgarian.rgb-alpha.mp4",
-      "videoSha256": "d2edd5b9550167b5c68e52e70001bfc6fc24bac418be09f0a9ccc3da3bdc8abd",
-      "imageSha256": "b549b30e74fa526d5942eb87783a71ba56fd529107427b679daec67b047941ce",
-      "imageBytes": 27778
+      "videoPath": "media/h-bulgarian/r2-v23/h-bulgarian.rgb-alpha.mp4",
+      "videoSha256": "608fac12985344e170276d7d1869b86f4e10d0720bea5b408d8d6055716dfc02",
+      "imageSha256": "84e2c81d417b220409122c1cdd008a4f8655f085e752c70134427a07e19ef2f8",
+      "imageBytes": 27866
     },
     "h-butterfly-active": {
       "videoPath": "media/h-butterfly-active/r2-v18/h-butterfly-active.rgb-alpha.mp4",
@@ -312,22 +312,22 @@
       "imageBytes": 15828
     },
     "h-catcow-quad": {
-      "videoPath": "media/h-catcow-quad/r2-v18/h-catcow-quad.rgb-alpha.mp4",
-      "videoSha256": "dec6ccf07fe2900a2701613166b37aef8bacf4fb58befa1a90d5563d88bcc33c",
-      "imageSha256": "259ddda93e70e2aafc4049f0b5d58008b50ed08985a0c985512a35a40cd96cb6",
-      "imageBytes": 17350
+      "videoPath": "media/h-catcow-quad/r2-v24/h-catcow-quad.rgb-alpha.mp4",
+      "videoSha256": "5f5d1a4e9637bf52fadce78f5b43cff6cd1d7dd790604f275755d10a5456925e",
+      "imageSha256": "b1c67881860f62146fcd607777c584ac91388c336f11bd0b2f1c811368fdf505",
+      "imageBytes": 17396
     },
     "h-chair-dip": {
-      "videoPath": "media/h-chair-dip/r2-v18/h-chair-dip.rgb-alpha.mp4",
-      "videoSha256": "2715e180224456d9d877a533d6e4d0360a04fbfd47b400647bd9c623aa50f2a3",
-      "imageSha256": "272dc3166798c07143b9332420a8725455cc23f25e168832f2993ae8d9a9079f",
-      "imageBytes": 30718
+      "videoPath": "media/h-chair-dip/r2-v23/h-chair-dip.rgb-alpha.mp4",
+      "videoSha256": "bbae2761609f522ea0266d6809775bf176b662b743169c8ccdab53996c211302",
+      "imageSha256": "e0b41881a8df3ddfd6bd4eab47c86bc51b79654b0eb7efa5ee72aa2acc008d73",
+      "imageBytes": 30546
     },
     "h-chair-elbow-triceps-stretch": {
-      "videoPath": "media/h-chair-elbow-triceps-stretch/r2-v18/h-chair-elbow-triceps-stretch.rgb-alpha.mp4",
-      "videoSha256": "30e2b5aa4d9cf171f211212a13c63e15f5ff0d98a1ccb3bb14ebc7ad978c66ea",
-      "imageSha256": "7c479a8a8e44c5779fd92342f5f76657ca392515e3435655272d6dc6fdb85d9d",
-      "imageBytes": 33008
+      "videoPath": "media/h-chair-elbow-triceps-stretch/r2-v24/h-chair-elbow-triceps-stretch.rgb-alpha.mp4",
+      "videoSha256": "f643ed09afb109b11f7df1cc18b1703cb58c4bffadba1557b63d3e4abd30e96d",
+      "imageSha256": "cbf6db13a501b914ad1f4b66e1eea618d99ac1b9907f7e6f52de5741cdef4b42",
+      "imageBytes": 32972
     },
     "h-chair-kickback": {
       "videoPath": "media/h-chair-kickback/r2-v18/h-chair-kickback.rgb-alpha.mp4",
@@ -336,46 +336,46 @@
       "imageBytes": 21952
     },
     "h-chair-lat": {
-      "videoPath": "media/h-chair-lat/r2-v18/h-chair-lat.rgb-alpha.mp4",
-      "videoSha256": "5a5dec3896b1a188d3ad8bd403e64ff94738f6d5e4ceb91c99505a7e28bdda5d",
-      "imageSha256": "06e7bfaec73fdd815b0fed6a5a81fe2cdb56308e99503b48679326bdc8adb3ed",
-      "imageBytes": 26754
+      "videoPath": "media/h-chair-lat/r2-v24/h-chair-lat.rgb-alpha.mp4",
+      "videoSha256": "88b9e77ae49e345cd57b49c78388df97fb185930dba738b2fee2b97f2da7af31",
+      "imageSha256": "7563e5f8953853b67a8ab6ec4ec05d59114c007ada5ade00f2c068c66ce7e707",
+      "imageBytes": 26732
     },
     "h-chair-progressive-front-split-native": {
-      "videoPath": "media/h-chair-progressive-front-split-native/r2-v18/h-chair-progressive-front-split-native.rgb-alpha.mp4",
-      "videoSha256": "9a2a0a2a3c1739e666a78194b6047dcee234281bbde5ce2f2b4923e56a0470fb",
-      "imageSha256": "23d0538c11f5b784e52db3c829d48db015983112a31a857b053d8af4587cf278",
-      "imageBytes": 19928
+      "videoPath": "media/h-chair-progressive-front-split-native/r2-v23/h-chair-progressive-front-split-native.rgb-alpha.mp4",
+      "videoSha256": "6633b63b8cff3ea1bcf1fbb4423664f5309c970f9bea43f060684f5980e40e41",
+      "imageSha256": "5e0b898b98423b4edcddd325859d3337089bbeedb106c70daddde37b01c5c195",
+      "imageBytes": 19862
     },
     "h-chair-single-leg-hip-thrust": {
-      "videoPath": "media/h-chair-single-leg-hip-thrust/r2-v18/h-chair-single-leg-hip-thrust.rgb-alpha.mp4",
-      "videoSha256": "51d86d498c779c50a1caed120e6af122aa20803e06f3d3ad690e0ed76c0f181c",
-      "imageSha256": "a99c7463c8de0cc8804ad0be5b577a893932eef0cd409c8dbee8a8ce2f495c49",
-      "imageBytes": 26002
+      "videoPath": "media/h-chair-single-leg-hip-thrust/r2-v24/h-chair-single-leg-hip-thrust.rgb-alpha.mp4",
+      "videoSha256": "b1a56de6de48c21b7227c2af41dc74713be44cf14417cdc2df7536134743618e",
+      "imageSha256": "2525498a70072c103888f890d3f1d897c9dad2bc3eaae78650c05a8d50349d19",
+      "imageBytes": 26080
     },
     "h-chair-sit-to-stand": {
-      "videoPath": "media/h-chair-sit-to-stand/r2-v18/h-chair-sit-to-stand.rgb-alpha.mp4",
-      "videoSha256": "fd2915be3071a279de7b61a762ab6eaece532721c16795c13b526f1e412767a3",
-      "imageSha256": "da4ce138729e106f7e8ca95701011e48dfaf3a994ffccddd5445a1b86016c836",
-      "imageBytes": 26294
+      "videoPath": "media/h-chair-sit-to-stand/r2-v24/h-chair-sit-to-stand.rgb-alpha.mp4",
+      "videoSha256": "2612975635f6e092858c4bac6826b5c0dffefc0247b3ad9782e922d65422887f",
+      "imageSha256": "636b9c18325066aae9974c89833d25d212bf7c65e18cc14bf7a9bcdcdb59c552",
+      "imageBytes": 26514
     },
     "h-chair-step-up": {
-      "videoPath": "media/h-chair-step-up/r2-v18/h-chair-step-up.rgb-alpha.mp4",
-      "videoSha256": "aba7fcfd6d451e140069accdebb9a024569bad62d88538275f39de943053e71c",
-      "imageSha256": "09dd3292f55b8cd47ce7017e53b0763b86b6af843d80c34cc705cf614b893583",
-      "imageBytes": 16132
+      "videoPath": "media/h-chair-step-up/r2-v24/h-chair-step-up.rgb-alpha.mp4",
+      "videoSha256": "9c240d9473e0635f7c3929f04fe744083dcf4fa6dc463212f3a791b729fcc699",
+      "imageSha256": "f55c3bafd4d05235fad387904a10536f54f28afb22f21bcccd142313ae5595ac",
+      "imageBytes": 16000
     },
     "h-chair-tspine": {
-      "videoPath": "media/h-chair-tspine/r2-v18/h-chair-tspine.rgb-alpha.mp4",
-      "videoSha256": "ed81e1f6f0afc42886d7dbbdb8c768641003eadae736661aeab2a0e127b00032",
-      "imageSha256": "7d358a38d4aa8abd4f9010094ea2e7b054f0bc6198f5afaad84bee5bbee23241",
-      "imageBytes": 20906
+      "videoPath": "media/h-chair-tspine/r2-v24/h-chair-tspine.rgb-alpha.mp4",
+      "videoSha256": "8a17cf51a98bf9b5b37ae4a1ac608925c5a4064c444bca8f0ff3777857ad4a71",
+      "imageSha256": "8435e019542e4da5ba7c5735d90bbe0502b0892617c8ff254ba39021fe3cf4f2",
+      "imageBytes": 20758
     },
     "h-close-stance-forward-fold-native": {
-      "videoPath": "media/h-close-stance-forward-fold-native/r2-v18/h-close-stance-forward-fold-native.rgb-alpha.mp4",
-      "videoSha256": "e26fbf9440055af2588bc3538e6fd7b47f272f3035fe86ed4314b84406bc2405",
-      "imageSha256": "fe3bd59614d98d1c505196f10407f02a66e9bce6e4b5b2a9e4fa7f01ca234a49",
-      "imageBytes": 15810
+      "videoPath": "media/h-close-stance-forward-fold-native/r2-v24/h-close-stance-forward-fold-native.rgb-alpha.mp4",
+      "videoSha256": "232b4cc791e3727fabe01e3ffac0cbea5c103a107d2fa3f1f79587eda24c0af0",
+      "imageSha256": "438d1dc5f7b03279565d337c55633da3f0b1e613b4f37647914b01b8527041ea",
+      "imageBytes": 15620
     },
     "h-cobra": {
       "videoPath": "media/h-cobra/r2-v18/h-cobra.rgb-alpha.mp4",
@@ -384,10 +384,10 @@
       "imageBytes": 14168
     },
     "h-couch-stretch": {
-      "videoPath": "media/h-couch-stretch/r2-v18/h-couch-stretch.rgb-alpha.mp4",
-      "videoSha256": "146a7b68f6c4b8721cbe763b96fbf9defdd73f2f76d078e1e713f79f7d036fe3",
-      "imageSha256": "94887e3d34516bd8d78b0f0df100695c1aa52cabcdcac4a766cae1a5ab3a5e90",
-      "imageBytes": 28000
+      "videoPath": "media/h-couch-stretch/r2-v23/h-couch-stretch.rgb-alpha.mp4",
+      "videoSha256": "df215b69b6dda99dda651f01622720c09ecd4634bf300e259a6a4b3a6869724a",
+      "imageSha256": "70ed5ba995a20eee6e4bed443316b96c1b3a203a5ca1d37fedf7e75365fd9634",
+      "imageBytes": 27962
     },
     "h-crossbody": {
       "videoPath": "media/h-crossbody/r2-v18/h-crossbody.rgb-alpha.mp4",
@@ -402,130 +402,130 @@
       "imageBytes": 13348
     },
     "h-db-calf-raise": {
-      "videoPath": "media/h-db-calf-raise/r2-v18/h-db-calf-raise.rgb-alpha.mp4",
-      "videoSha256": "d4dea476442aa50a019c74d7104395bc5e86d57e11a115652f35609b4c92f774",
-      "imageSha256": "38a46862a992dfae16969db3d61579598a035ddc4038500745ab4ebf0eb137dd",
-      "imageBytes": 16342
+      "videoPath": "media/h-db-calf-raise/r2-v24/h-db-calf-raise.rgb-alpha.mp4",
+      "videoSha256": "c0dadd1482301e9d990e506d311a741ff0dcfb7b05bc04601e8f3e6e5b44f926",
+      "imageSha256": "893df562db40a08a6277dfd68605df8118c2333835785214d54eec58d81603f4",
+      "imageBytes": 15966
     },
     "h-db-curl": {
-      "videoPath": "media/h-db-curl/r2-v18/h-db-curl.rgb-alpha.mp4",
-      "videoSha256": "29b303001360bba8d542c31611d603921ead341f7fb549dc15500f306a83897e",
-      "imageSha256": "985ca33341cc48d2234078aa83f78ee43405e813da4c67acacaa6bcfc993e985",
-      "imageBytes": 19026
+      "videoPath": "media/h-db-curl/r2-v24/h-db-curl.rgb-alpha.mp4",
+      "videoSha256": "b986b36b4f310a8101997a1c97af237cde4577cf892a8cc4f071bdceed94c7b2",
+      "imageSha256": "8e2ef82ed145c75d454e46eee75e2c8b19630b57d29df5efe948885298d0f6ab",
+      "imageBytes": 18942
     },
     "h-db-floor-fly": {
-      "videoPath": "media/h-db-floor-fly/r2-v18/h-db-floor-fly.rgb-alpha.mp4",
-      "videoSha256": "64868648cfc39f4c9b202640d69c9cb842749b51289a914d9ae561fec31e9580",
-      "imageSha256": "5004efa97597d3cc67a530b25cfee6deb9e51cfe584eee5fda44e6ee9740f912",
-      "imageBytes": 19002
+      "videoPath": "media/h-db-floor-fly/r2-v24/h-db-floor-fly.rgb-alpha.mp4",
+      "videoSha256": "bc747386b0da2011e78aed94eeba6f2f4bb93d79a3ed5bdc7f590e1fbc43a968",
+      "imageSha256": "f0d51013d411919e20552ba2bacbc673b24be420c812d45eca33129fb7499714",
+      "imageBytes": 18246
     },
     "h-db-floor-press": {
-      "videoPath": "media/h-db-floor-press/r2-v18/h-db-floor-press.rgb-alpha.mp4",
-      "videoSha256": "ccc5d2cdb00a98ca3bfafad50cd61a06a4dbd72e91f0c73ee4fc7a13cd29856a",
-      "imageSha256": "5afdf041a219d81ae7c3bafc9d36b6919635c3712b0ec68401c40096defc3a53",
-      "imageBytes": 21568
+      "videoPath": "media/h-db-floor-press/r2-v24/h-db-floor-press.rgb-alpha.mp4",
+      "videoSha256": "c022941e3741428c9705e3943dd821d102105689049c85f6086d42e1e97e59f3",
+      "imageSha256": "5b95c62aa9a0e3f99bac1b73ce8d29f3a39fe72f2a61ec231e578cba95375934",
+      "imageBytes": 20900
     },
     "h-db-front-raise": {
-      "videoPath": "media/h-db-front-raise/r2-v18/h-db-front-raise.rgb-alpha.mp4",
-      "videoSha256": "4b2c216bacef0c2cbe83145e3dc03ecdb19814d1e46f786f7a38f82a7765a87a",
-      "imageSha256": "7949a00cf0d415bdf2bebf37d217bb2b774d36d89bf5b2a095fe96b7de02f72f",
-      "imageBytes": 18616
+      "videoPath": "media/h-db-front-raise/r2-v24/h-db-front-raise.rgb-alpha.mp4",
+      "videoSha256": "d2b1f8f30cfab67f1a94f5c013162b9b82bee660a764336b7914eb85e09abbe4",
+      "imageSha256": "39737abbe57f14244c0c19edb5151025c89062ee0cfcc41459bef7e59a79d6ba",
+      "imageBytes": 18770
     },
     "h-db-hammer-curl": {
-      "videoPath": "media/h-db-hammer-curl/r2-v18/h-db-hammer-curl.rgb-alpha.mp4",
-      "videoSha256": "256fbf85354031e0fc2f79a0060338ec1197d473ed9d8b87d43492c52dfd8be6",
-      "imageSha256": "79882998e05d4703481e25037b8aa3d4b29678c79453609933fade39eaca12b0",
-      "imageBytes": 19980
+      "videoPath": "media/h-db-hammer-curl/r2-v24/h-db-hammer-curl.rgb-alpha.mp4",
+      "videoSha256": "cc75d0662ddb2e7506b89bdf40ec47b233605ec076442738aa7e93ba18736e7e",
+      "imageSha256": "04e3c6239e87f46978cac3220e27c06589d3f128fd4797f17817de94a1dad536",
+      "imageBytes": 20036
     },
     "h-db-kickback": {
-      "videoPath": "media/h-db-kickback/r2-v18/h-db-kickback.rgb-alpha.mp4",
-      "videoSha256": "349f49c82dbabde1f9b44013ad4e76a70f4f44c0ee744c283469f0da56cc2147",
-      "imageSha256": "0348c75a266dfea1077cf4d76d9f1fc33e58f615392e82525d43574e1f92dba7",
-      "imageBytes": 21274
+      "videoPath": "media/h-db-kickback/r2-v24/h-db-kickback.rgb-alpha.mp4",
+      "videoSha256": "2775e36a51e0c521f01a66f0cc05e71790683c05ef5754d8954fea99eed4dec3",
+      "imageSha256": "0fbdcbca4311df709beae77112d0c2790c8d0a109ef7a7af6c3a427af9ebffed",
+      "imageBytes": 20780
     },
     "h-db-lateral": {
-      "videoPath": "media/h-db-lateral/r2-v18/h-db-lateral.rgb-alpha.mp4",
-      "videoSha256": "baaabdc8aeb716aed2d06f6531a6b3db23d2bf1b7f793b55c3ad5b967f7117d7",
-      "imageSha256": "453726bf5e24f7b75e97b37863c29e489ad717d68bfb59f469a800bd9deeba57",
-      "imageBytes": 22824
+      "videoPath": "media/h-db-lateral/r2-v24/h-db-lateral.rgb-alpha.mp4",
+      "videoSha256": "be7949b2fa0d7068bc9c58226a14b19b1a6c752575c7fc0a68ff52ab00edeae7",
+      "imageSha256": "7316e6a11f803ab58b205eb2f1c0ed03c5f6a381733cdcd44fe6595147176c4e",
+      "imageBytes": 22212
     },
     "h-db-overhead-shrug": {
-      "videoPath": "media/h-db-overhead-shrug/r2-v18/h-db-overhead-shrug.rgb-alpha.mp4",
-      "videoSha256": "bb882c27bcac0758ad5a4e6c7389b6ea1a08532408a12f3491522eba534df8d5",
-      "imageSha256": "142c8a372f5cdf8dad03700fa71562cc5f1e0e9194346178f487d0a765242b17",
-      "imageBytes": 20748
+      "videoPath": "media/h-db-overhead-shrug/r2-v23/h-db-overhead-shrug.rgb-alpha.mp4",
+      "videoSha256": "873c714504c2d41a4a995ef942065e7958d6d14526c56f6279763908a67eddd1",
+      "imageSha256": "7ba534963c69325f32fe0ec6a82504e9d177ee55261b15fe59958013251e0651",
+      "imageBytes": 19608
     },
     "h-db-overhead-triceps-extension": {
-      "videoPath": "media/h-db-overhead-triceps-extension/r2-v18/h-db-overhead-triceps-extension.rgb-alpha.mp4",
-      "videoSha256": "765533d4f99c843d16650b033eff6a083cd542e1931db349079d3ccaece4a4d2",
-      "imageSha256": "3101f1be5bb8de3a9bd3ba7ff9944482962635ae83feaee2254bc3c32b34d34a",
-      "imageBytes": 15884
+      "videoPath": "media/h-db-overhead-triceps-extension/r2-v24/h-db-overhead-triceps-extension.rgb-alpha.mp4",
+      "videoSha256": "ff80bd29a61aea6085d83eb2ad8023e39488e2d0d1ace5c1ab65205b9a42dac9",
+      "imageSha256": "66506e80c9600b32666f86a7a27afb8ebd8bc37a2da12f890729ffd9eb779261",
+      "imageBytes": 15950
     },
     "h-db-press": {
-      "videoPath": "media/h-db-press/r2-v18/h-db-press.rgb-alpha.mp4",
-      "videoSha256": "85cb53addadd36f4e5cacc7fae597b3379bd63feadce51601f74c4966e2a0f47",
-      "imageSha256": "d39e323e3eb83716e3f9a1ca592d524ecc21d2549e4195bc7300358be81937fe",
-      "imageBytes": 22788
+      "videoPath": "media/h-db-press/r2-v24/h-db-press.rgb-alpha.mp4",
+      "videoSha256": "323bf55c82ccc8afa6011ddd4d00056b638beeafd2adfdd002cecd64e0d31833",
+      "imageSha256": "a355813bfe3dfa1f601d3501983282c9d8894f3f1b733bfaa085af03e48ecb5f",
+      "imageBytes": 22554
     },
     "h-db-rdl": {
-      "videoPath": "media/h-db-rdl/r2-v18/h-db-rdl.rgb-alpha.mp4",
-      "videoSha256": "9cf2e46b763ab520ccef35ed484b9c8811bb56ee57b753282c9a9c45eb8c5ada",
-      "imageSha256": "29c1909941bd1314786ee7f3ea085236d77368b602b03cde1e6a8fa84aa954d3",
-      "imageBytes": 15382
+      "videoPath": "media/h-db-rdl/r2-v24/h-db-rdl.rgb-alpha.mp4",
+      "videoSha256": "0bf54ac65ccee0c0d47ef86aed2807239fc0c9db973a23a7cfcc697f6a2d5132",
+      "imageSha256": "714a3d3e0ff31f6be0084697f8eb32d274a8e959a1fdc8deda4701b6ea2661ba",
+      "imageBytes": 14958
     },
     "h-db-reverse-curl": {
-      "videoPath": "media/h-db-reverse-curl/r2-v18/h-db-reverse-curl.rgb-alpha.mp4",
-      "videoSha256": "b9a08f2a9dbf061e20b640a863f5392aaa1ccd97dd6ce957db41ebbb4a9b22fc",
-      "imageSha256": "e85910f1fbfd5b4a104c736b6698e91df09c17d5ff434cfc5c86eced5565b05f",
-      "imageBytes": 21676
+      "videoPath": "media/h-db-reverse-curl/r2-v24/h-db-reverse-curl.rgb-alpha.mp4",
+      "videoSha256": "382166e6c61c05e37f2f6e2d9044b9ec75490bbde6bb5dffda7f7e64735a5b48",
+      "imageSha256": "a861f08b91fdb681545f2c746e00b9c16a05cf5f39ec146c5d51b5c0ebbf643c",
+      "imageBytes": 21012
     },
     "h-db-reverse-fly": {
-      "videoPath": "media/h-db-reverse-fly/r2-v18/h-db-reverse-fly.rgb-alpha.mp4",
-      "videoSha256": "ebc9e4a063c0a60839ae7718c9aa8bd2c664e21acf2eac15bbfc1a6a141ea5c0",
-      "imageSha256": "b32bc4ff47d88debba8af909328691325bf157b14c22c7a9e096192470ed42c5",
-      "imageBytes": 20232
+      "videoPath": "media/h-db-reverse-fly/r2-v24/h-db-reverse-fly.rgb-alpha.mp4",
+      "videoSha256": "4e6e53a2d83e72c0f6d2131a425d7bb224045ee68bb7682d6343a4d3312c16d1",
+      "imageSha256": "cf97937becf244de96c8491d20dddd471372a629384e11dc070c9afd6542d020",
+      "imageBytes": 19926
     },
     "h-db-row": {
-      "videoPath": "media/h-db-row/r2-v18/h-db-row.rgb-alpha.mp4",
-      "videoSha256": "49b0019f71253519940b82eb5b91ea5f52f7a3d3a551b181cbd94695484a188a",
-      "imageSha256": "e25b08abe90d4844440515c1eaff91f6a6dfecc24bee27626a1a17cfe0ebaefe",
-      "imageBytes": 37422
+      "videoPath": "media/h-db-row/r2-v24/h-db-row.rgb-alpha.mp4",
+      "videoSha256": "049e989515923adeee24b2bfd7a7b7d92a79a926344ba67f1a5645abdabdb9df",
+      "imageSha256": "0ec3a848d8874602b9136b728018ecd80474e102276e4b72a55554669099e855",
+      "imageBytes": 40520
     },
     "h-db-shrug": {
-      "videoPath": "media/h-db-shrug/r2-v18/h-db-shrug.rgb-alpha.mp4",
-      "videoSha256": "d4531dd4b65356aa5a1a2ec46a341bf3fb90623220da7f4640b2e953d461da14",
-      "imageSha256": "9f6c48af2b805cc48490a45af579e8adbc7a0476c1f5308e0620db74b713933b",
-      "imageBytes": 20840
+      "videoPath": "media/h-db-shrug/r2-v23/h-db-shrug.rgb-alpha.mp4",
+      "videoSha256": "11083fa5f36fd0139e92ca4809182d1aec3e9d99dcfb704046330fa3d462b92c",
+      "imageSha256": "771611a51447ed5ea12f75a1271aa5707d579f8a2886b29ddf64e436b5e5a86b",
+      "imageBytes": 20570
     },
     "h-db-split-squat": {
-      "videoPath": "media/h-db-split-squat/r2-v18/h-db-split-squat.rgb-alpha.mp4",
-      "videoSha256": "d8f40fbfc4b7816ffc514d3b67bb1bc6c9c42c63ad31b833361b1f9b709c2997",
-      "imageSha256": "c27c85b168dee01530531373a4f76116d367b66e3cd1011d4c418edd03e15748",
-      "imageBytes": 20610
+      "videoPath": "media/h-db-split-squat/r2-v24/h-db-split-squat.rgb-alpha.mp4",
+      "videoSha256": "cf68ad828b8545b88d73cabbd8fbf8c4ca94e2924b26830e0d25bcbf0b1e9d68",
+      "imageSha256": "b95ad824e55c4fcc31a6d6421dc70d81db31e0e5dc0f0dc0a5967c834d70944f",
+      "imageBytes": 20106
     },
     "h-db-supported-calf-raise": {
-      "videoPath": "media/h-db-supported-calf-raise/r2-v18/h-db-supported-calf-raise.rgb-alpha.mp4",
-      "videoSha256": "e0169da79ae4c422efb47307346be1188cfdb89a3c1a0814e90da83bd6d0d41a",
-      "imageSha256": "5598d7e61ffab1d4d646119c62fbee54788006c5a2e3cead56526059f0da5a02",
-      "imageBytes": 14160
+      "videoPath": "media/h-db-supported-calf-raise/r2-v24/h-db-supported-calf-raise.rgb-alpha.mp4",
+      "videoSha256": "da61179042d58710b4ad02da8ae81634e8a419b67fa694871ac84cbbe803c062",
+      "imageSha256": "4a79ab414657f6873dc2a57299b3f4a4905a58f8bc4f2033b5da47dbe43c208b",
+      "imageBytes": 14266
     },
     "h-db-zottman-curl": {
-      "videoPath": "media/h-db-zottman-curl/r2-v18/h-db-zottman-curl.rgb-alpha.mp4",
-      "videoSha256": "989aa2ba0870dac9fbcd07fe804926ca1f60b79eb96168de0180fa99fa480ce9",
-      "imageSha256": "7c0c9f85783d0cd5a2271b08a68e4e08a34670a7d8e3bc33e97fed1dc212c0e4",
-      "imageBytes": 22276
+      "videoPath": "media/h-db-zottman-curl/r2-v24/h-db-zottman-curl.rgb-alpha.mp4",
+      "videoSha256": "d5d8b786db150ee49dfee5e22b63b87194a77560e724563a197207f21cd44f84",
+      "imageSha256": "670ef6c5663e786b71fc4cced9267f919683d37ffc43a302c2649e7f21783f30",
+      "imageBytes": 21858
     },
     "h-dd-shoulder": {
-      "videoPath": "media/h-dd-shoulder/r2-v18/h-dd-shoulder.rgb-alpha.mp4",
-      "videoSha256": "e567f27bd393e89451e13b4275dde2fbca784d5826ca10a9129e5062c155a29a",
-      "imageSha256": "f5b47dc9da465be2e0d5b5319dc5de5fa7378fbff11d0ae372ed7b46817bb836",
-      "imageBytes": 18242
+      "videoPath": "media/h-dd-shoulder/r2-v24/h-dd-shoulder.rgb-alpha.mp4",
+      "videoSha256": "1f79f0182b8b6700940284c80e03489bdf9c743546eebc4175f4927acb976b70",
+      "imageSha256": "2998d141bc609ce5ccf618cf8a3327bee4015dbc408e556dd49e59f48fa42582",
+      "imageBytes": 18274
     },
     "h-donkey-kick": {
-      "videoPath": "media/h-donkey-kick/r2-v18/h-donkey-kick.rgb-alpha.mp4",
-      "videoSha256": "09ba86e4ae040e56cb96bde1b5b8a55c9f784514fce3fd72fd7ccad1f15da642",
-      "imageSha256": "932c26ae4d8d11084b06e376f81cec13e53c59481d5fc07dcca0cbda960a1990",
-      "imageBytes": 18502
+      "videoPath": "media/h-donkey-kick/r2-v23/h-donkey-kick.rgb-alpha.mp4",
+      "videoSha256": "16e5b5560f5834d402b8d5f70807a3e224d7f7a26168a46a5a645dbf48d0016d",
+      "imageSha256": "dce18090bf90ef8690dd39d8bd0dbf85ad3bf1bd24b46ee45a24931ded7f81b3",
+      "imageBytes": 18630
     },
     "h-doorframe-forearms-pec-native-r3": {
       "videoPath": "media/h-doorframe-forearms-pec-native-r3/r2-v18/h-doorframe-forearms-pec-native-r3.rgb-alpha.mp4",
@@ -534,10 +534,10 @@
       "imageBytes": 25126
     },
     "h-fixed-bar-vertical-pull": {
-      "videoPath": "media/h-fixed-bar-vertical-pull/r2-v18/h-fixed-bar-vertical-pull.rgb-alpha.mp4",
-      "videoSha256": "c4d7087e44a6c2bd6c43cc4aec29d2d125e7a2f49bb92ad0e38f3cd84f3c6831",
-      "imageSha256": "40b1c7ea30823103093b79c529ceeb90071e696c14ee16f336e819436183b317",
-      "imageBytes": 25052
+      "videoPath": "media/h-fixed-bar-vertical-pull/r2-v24/h-fixed-bar-vertical-pull.rgb-alpha.mp4",
+      "videoSha256": "e76a678e5e53b280012487b027c262f2c66f0ca27a6d21a502965365ad010575",
+      "imageSha256": "bd7b3a2272f70d94ae05551f7989a87474f425a0a3fcb1867038e4e3ae6918fb",
+      "imageBytes": 23832
     },
     "h-floor-nordic-hand-reset": {
       "videoPath": "media/h-floor-nordic-hand-reset/r2-v18/h-floor-nordic-hand-reset.rgb-alpha.mp4",
@@ -558,28 +558,28 @@
       "imageBytes": 17374
     },
     "h-goblet-squat": {
-      "videoPath": "media/h-goblet-squat/r2-v18/h-goblet-squat.rgb-alpha.mp4",
-      "videoSha256": "ce4eaeec1e2dc69f877176ae53fe11e2e5316d87bcb23f9855c81cdb2b3d1342",
-      "imageSha256": "ab7125bbb77fb61b6c953f2e2f5cbc1325a40e9de1c7d2d4effa3056944d6002",
-      "imageBytes": 18276
+      "videoPath": "media/h-goblet-squat/r2-v24/h-goblet-squat.rgb-alpha.mp4",
+      "videoSha256": "def75e9a1b8c06c74e1676fbdba29168ae71505b0f409cb0b897fef37946ef22",
+      "imageSha256": "e5bd884a40d202b830f9980c12598c5cba12643f7513fc284b830384e14691d2",
+      "imageBytes": 18870
     },
     "h-good-morning": {
-      "videoPath": "media/h-good-morning/r2-v18/h-good-morning.rgb-alpha.mp4",
-      "videoSha256": "77322a71d4535a82a9978d18a15f50d80be7e557dc00060172ddb10f94c0d151",
-      "imageSha256": "8268cd067402c005f5aaba48fd952468ca5b3a68fa431cdc63af559f62a2e6af",
-      "imageBytes": 15142
+      "videoPath": "media/h-good-morning/r2-v24/h-good-morning.rgb-alpha.mp4",
+      "videoSha256": "e76f30af8293d7e63cc075de98035c299eded1103a0f35c993001f2c63b52cd0",
+      "imageSha256": "c69bd3d818133045c3535ac4cb6ccd7bc437d6bcbabb71d3d30df7c5c8af28d9",
+      "imageBytes": 15246
     },
     "h-half-kneeling-quad-stretch": {
-      "videoPath": "media/h-half-kneeling-quad-stretch/r2-v18/h-half-kneeling-quad-stretch.rgb-alpha.mp4",
-      "videoSha256": "5b2f1f914abe81a4a00369566c5ec0842bef7462e3e8c3dc23f565209f7f95e7",
-      "imageSha256": "05a57a07b4fc6127e2f8b645bafc42cd98c15ca2088a3195eb5d44107fd7dbe4",
-      "imageBytes": 24264
+      "videoPath": "media/h-half-kneeling-quad-stretch/r2-v24/h-half-kneeling-quad-stretch.rgb-alpha.mp4",
+      "videoSha256": "25890d482a0b93e8cb3c481a40b1a4d54c98ab31bfc5c4d4f8b1d748e5719510",
+      "imageSha256": "80b458b124d63f4fd913613c14b5dc9af99f137f20f2087e5b3a6cd4a35d094d",
+      "imageBytes": 25392
     },
     "h-hip-gate": {
-      "videoPath": "media/h-hip-gate/r2-v18/h-hip-gate.rgb-alpha.mp4",
-      "videoSha256": "43ed428493c464d7597831c2e47038560e303a32a866db31e5a12b7d25fa2809",
-      "imageSha256": "5eb694af632f4f3aec5b6e1eccb22be53099bc2ef13e5f8b24d7f3973a09864a",
-      "imageBytes": 22632
+      "videoPath": "media/h-hip-gate/r2-v24/h-hip-gate.rgb-alpha.mp4",
+      "videoSha256": "b2ad30e00dab5bb9aff5a54dbefab7dd415e26486bfaf685810c576d3fcf96bc",
+      "imageSha256": "bd2d2b5958e05258e6e50272a3033ccdd775be97d699bd4c33d16f32d1366055",
+      "imageBytes": 22206
     },
     "h-incline-pushup": {
       "videoPath": "media/h-incline-pushup/r2-v18/h-incline-pushup.rgb-alpha.mp4",
@@ -594,16 +594,16 @@
       "imageBytes": 20606
     },
     "h-kb-swing": {
-      "videoPath": "media/h-kb-swing/r2-v18/h-kb-swing.rgb-alpha.mp4",
-      "videoSha256": "e150955d9487f99e40164b1d50be1416a79b32727d03dabc86c616cf4b30c079",
-      "imageSha256": "7c551b98dc3c1006e04c5cdc13a4bfb6bbd8bc033176ef2b280af343b5a07d81",
-      "imageBytes": 17986
+      "videoPath": "media/h-kb-swing/r2-v24/h-kb-swing.rgb-alpha.mp4",
+      "videoSha256": "237d0904ccaf2711a917eeab6fe7b569df6bd81e4f7ef0a2c8b0c9779081e515",
+      "imageSha256": "4f60c63fe56b9e968c52ae839d3e076ca4159adbd7e4df44b332852dcace8a11",
+      "imageBytes": 18348
     },
     "h-knee-hug": {
-      "videoPath": "media/h-knee-hug/r2-v18/h-knee-hug.rgb-alpha.mp4",
-      "videoSha256": "35c40cc919e8d66df89f72692c546339dab1cc2f40e277b66eb2ff037281f16e",
-      "imageSha256": "0136b94c452e08a9cd47eafe10a18180dadc777132cac24a45faaa876687a1cd",
-      "imageBytes": 18338
+      "videoPath": "media/h-knee-hug/r2-v24/h-knee-hug.rgb-alpha.mp4",
+      "videoSha256": "45044779419d4566b816fc61b8ea0ea565a2b97463f40b24edbff63641257f85",
+      "imageSha256": "d14413f5bb5703fbaaae08c135ae933bdf137ab7a5f1dc3d593ec34adcc775cc",
+      "imageBytes": 17928
     },
     "h-knee-wall-dorsiflexion-native": {
       "videoPath": "media/h-knee-wall-dorsiflexion-native/r2-v18/h-knee-wall-dorsiflexion-native.rgb-alpha.mp4",
@@ -624,46 +624,46 @@
       "imageBytes": 17850
     },
     "h-kneeling-thread-needle": {
-      "videoPath": "media/h-kneeling-thread-needle/r2-v18/h-kneeling-thread-needle.rgb-alpha.mp4",
-      "videoSha256": "ec6155218d5aa3a8a635773bc7c7f47ef4d2bb1062c580578efd9f85e58a7d02",
-      "imageSha256": "e3dfb6db8a43ef1c62d8a8a472ddd0249f2e3e5b5c47e1171205eea825a9ae38",
-      "imageBytes": 19154
+      "videoPath": "media/h-kneeling-thread-needle/r2-v24/h-kneeling-thread-needle.rgb-alpha.mp4",
+      "videoSha256": "a6c259c649667d08539ee71adf045867b7f46a30cff0087f7b9b3a788f01a7b4",
+      "imageSha256": "b2e468d80d7175f8075dfce6c2bf6742e3ed7a8d6b938aad8a97fc2d4cc93514",
+      "imageBytes": 19016
     },
     "h-lateral-step-lunge": {
-      "videoPath": "media/h-lateral-step-lunge/r2-v18/h-lateral-step-lunge.rgb-alpha.mp4",
-      "videoSha256": "f6ebfe7f582b363bd1e4bbe7b569ce00c5047b874d8ed7e187d421b756f205a0",
-      "imageSha256": "cbf66d7a49db7e8da37ebdecedc521172fc20181d0c8afda9899d33a0daea273",
-      "imageBytes": 23378
+      "videoPath": "media/h-lateral-step-lunge/r2-v23/h-lateral-step-lunge.rgb-alpha.mp4",
+      "videoSha256": "f24cf1d75f312cb7bad93e6bc8aba323c772c1d45329557ac43a9ab4393ebe71",
+      "imageSha256": "a3d383bae74fdfcf5663852288cd34dcb301f09f54cd4dc24a043d1f6138a365",
+      "imageBytes": 23224
     },
     "h-mountain-climber": {
-      "videoPath": "media/h-mountain-climber/r2-v18/h-mountain-climber.rgb-alpha.mp4",
-      "videoSha256": "0badf11f320abe297837cae92acaf6b06a18993f41846e50b4632a97d2290856",
-      "imageSha256": "38787bb59d5a835573f3cdac67145246f6d43d54245ebbe110e3ed8300db298e",
-      "imageBytes": 17772
+      "videoPath": "media/h-mountain-climber/r2-v23/h-mountain-climber.rgb-alpha.mp4",
+      "videoSha256": "6510d5c0502118bbc1074d3ef0d975d37187cbe74c70e989def2550c8263f50d",
+      "imageSha256": "54e63c383090772cdfe73013ef8487819a74be8932b210b62701cebd83a48b84",
+      "imageBytes": 17708
     },
     "h-open-book": {
-      "videoPath": "media/h-open-book/r2-v18/h-open-book.rgb-alpha.mp4",
-      "videoSha256": "cfca1d0998493cee1d89db51d9f79ed4a75e633931c2ae47015e59390dcf23ce",
-      "imageSha256": "159be242f51ce9b3f5dfa2293edec209ef20d7226a2b757450354d2d8504b181",
-      "imageBytes": 21130
+      "videoPath": "media/h-open-book/r2-v24/h-open-book.rgb-alpha.mp4",
+      "videoSha256": "5b44b6575bbfe395347ca9b0e366e5abf41f472c9fb5820d5da18fea05410075",
+      "imageSha256": "55e7dc062836bbc27d5b979a1a50ba9edd33c525adf77662ababcd4dc99e5600",
+      "imageBytes": 21092
     },
     "h-overhead-triceps-stretch": {
-      "videoPath": "media/h-overhead-triceps-stretch/r2-v18/h-overhead-triceps-stretch.rgb-alpha.mp4",
-      "videoSha256": "07c006093398ee0d06120155383eac9bab5f6aaf499be0f2388cf1ef2ffe3d65",
-      "imageSha256": "e96f383360047b0f4f8b02a4410eac7de87433f828e545cb366794d5055baa93",
-      "imageBytes": 17324
+      "videoPath": "media/h-overhead-triceps-stretch/r2-v24/h-overhead-triceps-stretch.rgb-alpha.mp4",
+      "videoSha256": "0ebd741b5165708d48ce9c242bbe6c0fd82a41fe169272b386ff4ba6b1235433",
+      "imageSha256": "2545ab4a8cddce2a2362ffb0302353563880e5244b5731425c5451ed03ad6e89",
+      "imageBytes": 17100
     },
     "h-pike-pushup": {
-      "videoPath": "media/h-pike-pushup/r2-v18/h-pike-pushup.rgb-alpha.mp4",
-      "videoSha256": "d0e353374b0c4c858e6588ca8074969139c2e90997746994e9ba0b59b408ea5d",
-      "imageSha256": "789343c2534a47acaea363c1a6028235daf5b878adcd4fed1dd7941522caa611",
-      "imageBytes": 22014
+      "videoPath": "media/h-pike-pushup/r2-v24/h-pike-pushup.rgb-alpha.mp4",
+      "videoSha256": "46748f61657a2e6fa679275faea628945387da7964bbe15de992f43d7abf8e40",
+      "imageSha256": "a01da5f9b43ab3a44660fd9731f5bcbba147dbd10d5f15fdfe9bf70b9db75f86",
+      "imageBytes": 21770
     },
     "h-pike-scapular-elevation": {
-      "videoPath": "media/h-pike-scapular-elevation/r2-v18/h-pike-scapular-elevation.rgb-alpha.mp4",
-      "videoSha256": "69bdddd1c8beb9617e4fd127566d1ca97c0e0e50b917051f458c0a4533098c7d",
-      "imageSha256": "8a62c8a5e242548670595bc2817a998fe9fb0e634a35bfc151b7ed1cf59c567c",
-      "imageBytes": 23172
+      "videoPath": "media/h-pike-scapular-elevation/r2-v24/h-pike-scapular-elevation.rgb-alpha.mp4",
+      "videoSha256": "b4fcf434c600e16b421292a5f66f6b88602ac5ad3b1d8398ff8e826e7d2271c6",
+      "imageSha256": "22998f9e0593592646a992a7b70940e71e03891be789d6ca92a177abda1fd0a7",
+      "imageBytes": 23288
     },
     "h-plank-side-step": {
       "videoPath": "media/h-plank-side-step/r2-v18/h-plank-side-step.rgb-alpha.mp4",
@@ -672,22 +672,22 @@
       "imageBytes": 16300
     },
     "h-quad-cars": {
-      "videoPath": "media/h-quad-cars/r2-v18/h-quad-cars.rgb-alpha.mp4",
-      "videoSha256": "4ad086c51fff6e2082a356256e2e2d640da6f478658d68c4ca7850be9c76180c",
-      "imageSha256": "25a2aa75240cb3e5616ef77f50d8765594ea178435c75c0c31534751e61c1ef6",
-      "imageBytes": 16696
+      "videoPath": "media/h-quad-cars/r2-v23/h-quad-cars.rgb-alpha.mp4",
+      "videoSha256": "cd2fac9563dd5cd9ec00a6ef590629cb0f9e4428c05c911b29ca9584cb1e588d",
+      "imageSha256": "04e0194419729f8ff9a32ae0f2ca8ef9cc7d1d3c023ce250193a9bb6e3c68230",
+      "imageBytes": 16702
     },
     "h-quadruped-open": {
-      "videoPath": "media/h-quadruped-open/r2-v18/h-quadruped-open.rgb-alpha.mp4",
-      "videoSha256": "558e52231bdb5a2a5cad9e8b8c72eb67e9046588b3a1943268b8011f2bf8b2dd",
-      "imageSha256": "a55af6be9ed537c89b434a48baffd0ac0a575d03e42804966c9f6d1f0f3dae61",
-      "imageBytes": 19650
+      "videoPath": "media/h-quadruped-open/r2-v24/h-quadruped-open.rgb-alpha.mp4",
+      "videoSha256": "c3efb8a8bd77c0a8c6b7c7cb8e89a4281ce4ef4b55950af21aff7cfcc1c02187",
+      "imageSha256": "fd056f47a8d52931c96aea7d7a82db3fe559f5193a2796bab1ee41593ef498d1",
+      "imageBytes": 19720
     },
     "h-quadruped-rockback": {
-      "videoPath": "media/h-quadruped-rockback/r2-v18/h-quadruped-rockback.rgb-alpha.mp4",
-      "videoSha256": "b92ea2d052d6be57e0e2fa6022b2bb6a4e2beb53d24b01574cc0c6bd27f5925d",
-      "imageSha256": "6310e2590982f816510458eefa502bc145e96795e0dae320c12743c2a82235f8",
-      "imageBytes": 16804
+      "videoPath": "media/h-quadruped-rockback/r2-v24/h-quadruped-rockback.rgb-alpha.mp4",
+      "videoSha256": "085a06b351503bb2b49d3de9f8e38e2158ac295d38d44c2a685245542f7fcdb4",
+      "imageSha256": "2c379a542c20584af9982829b41e03591d879c186441a47e10864df70d2af0e0",
+      "imageBytes": 16624
     },
     "h-reverse-clam": {
       "videoPath": "media/h-reverse-clam/r2-v18/h-reverse-clam.rgb-alpha.mp4",
@@ -696,34 +696,34 @@
       "imageBytes": 19942
     },
     "h-reverse-crunch": {
-      "videoPath": "media/h-reverse-crunch/r2-v18/h-reverse-crunch.rgb-alpha.mp4",
-      "videoSha256": "6b43a1ce5f8794d207dcdbe4b101a284cfd8aebf31574550cdb79cfbc546d519",
-      "imageSha256": "4301e23514696cbe5d285e63f740a5b0bdeb8b34894be63d2e5da807fab8aa93",
-      "imageBytes": 16102
+      "videoPath": "media/h-reverse-crunch/r2-v24/h-reverse-crunch.rgb-alpha.mp4",
+      "videoSha256": "697f8bc54e6ca5e6d4978dcc51219a6cb67987c2b463aee6467b0d9cdc7a3002",
+      "imageSha256": "f25b26b53bfefbbef619028231ac718b193062b29dc853e79d825737922c3cef",
+      "imageBytes": 15940
     },
     "h-reverse-lunge": {
-      "videoPath": "media/h-reverse-lunge/r2-v18/h-reverse-lunge.rgb-alpha.mp4",
-      "videoSha256": "0d2ce948b3db3c58b073d18c2233d0b33b27e3d71a8ffedd2eb84844575dad70",
-      "imageSha256": "faa5c7fe79393fdec9aff7d201b84562a1d6743e5318889ffd02fa5f9d22f783",
-      "imageBytes": 16196
+      "videoPath": "media/h-reverse-lunge/r2-v23/h-reverse-lunge.rgb-alpha.mp4",
+      "videoSha256": "510fc7389b3a78ea8433d4fb9cec2345560b28312b41bb0c168ec74f6d2afbc9",
+      "imageSha256": "6c4f8a1de67a9ef2b93beb092b84de9af4d944e60f2488395239865a64597459",
+      "imageBytes": 16246
     },
     "h-russian-twist": {
-      "videoPath": "media/h-russian-twist/r2-v18/h-russian-twist.rgb-alpha.mp4",
-      "videoSha256": "491879371e52db86142449529c5bcd92f77729c55f2812777085fe5ef709ae09",
-      "imageSha256": "94e7bc2ea17d764f2e5c51184ec466d5fab4a0c59b29ab04ac10d2bc595a6df3",
-      "imageBytes": 21716
+      "videoPath": "media/h-russian-twist/r2-v23/h-russian-twist.rgb-alpha.mp4",
+      "videoSha256": "bc52d38f1d02aae4c3e8e0a8f5aedb528c460d0d8807892a0fd0f949764e0de4",
+      "imageSha256": "b711af739522f785a4cbc8d96e5e9544132e1112492054639d08f0f3c3da014c",
+      "imageBytes": 21830
     },
     "h-seated-reachback": {
-      "videoPath": "media/h-seated-reachback/r2-v18/h-seated-reachback.rgb-alpha.mp4",
-      "videoSha256": "2f6d97091bf7d47cd5fe0dcdf42c5e7a0f5ebdc410feb86d29165359624f566f",
-      "imageSha256": "c005468b3840b2cf6f7b305b8268eb31e28933e7f40a22254b82d30ee16120b7",
-      "imageBytes": 20242
+      "videoPath": "media/h-seated-reachback/r2-v23/h-seated-reachback.rgb-alpha.mp4",
+      "videoSha256": "06c2948618267448d0c5376171ad2ded00cdb871e105161fe9231d2747ccf7fd",
+      "imageSha256": "720eadcfa4985a447c4e69d6dc3921933c4cea6aeff1a0c53e004a12a32ae5bd",
+      "imageBytes": 20438
     },
     "h-short-side-plank": {
-      "videoPath": "media/h-short-side-plank/r2-v18/h-short-side-plank.rgb-alpha.mp4",
-      "videoSha256": "4e99adcc68e56b0478956468772dde1963096c062bfbdf9d0be19cb0d363ed70",
-      "imageSha256": "8dafb488c08be0294716ef864889cfbeee990ed27322d5f178e102b7aa23cef6",
-      "imageBytes": 14780
+      "videoPath": "media/h-short-side-plank/r2-v23/h-short-side-plank.rgb-alpha.mp4",
+      "videoSha256": "c54eab266411ed168bde14840c689b483e1b9e404e8c293148aff33be52af6b7",
+      "imageSha256": "7cdf1688eb8e6b5a109e5a7e768b00d9f7285a3009663c53aa177e8966a83d7a",
+      "imageBytes": 15736
     },
     "h-side-er": {
       "videoPath": "media/h-side-er/r2-v18/h-side-er.rgb-alpha.mp4",
@@ -732,10 +732,10 @@
       "imageBytes": 14058
     },
     "h-side-leg-raise": {
-      "videoPath": "media/h-side-leg-raise/r2-v18/h-side-leg-raise.rgb-alpha.mp4",
-      "videoSha256": "7de60a267930b4737306e07224fc2bbbbb035e9fbbe2fa8a28aed45bdaef917a",
-      "imageSha256": "cc11746ebad58248b7894744315d6c3437fc1916f3401d93ef93f783cfc007ca",
-      "imageBytes": 20354
+      "videoPath": "media/h-side-leg-raise/r2-v23/h-side-leg-raise.rgb-alpha.mp4",
+      "videoSha256": "2b0066c224369969d8449cae912fc9c7055b74998e954be57762ae8794fca4c8",
+      "imageSha256": "377dbbbcc0d3d6f11e15dd0f790e1ab88baddd50ec12f608299ff3207dc8cc74",
+      "imageBytes": 20524
     },
     "h-slider-body-saw": {
       "videoPath": "media/h-slider-body-saw/r2-v18/h-slider-body-saw.rgb-alpha.mp4",
@@ -744,10 +744,10 @@
       "imageBytes": 14716
     },
     "h-squat": {
-      "videoPath": "media/h-squat/r2-v18/h-squat.rgb-alpha.mp4",
-      "videoSha256": "8cce7328393f9d59a53f460b597cadc19af8c2a4857775c63dea33d0dd180f72",
-      "imageSha256": "1cbd41e21eea36b44b26ed1d2c2a0bacee53034bcd5ddb188ab7c8dee6a76198",
-      "imageBytes": 17860
+      "videoPath": "media/h-squat/r2-v23/h-squat.rgb-alpha.mp4",
+      "videoSha256": "ee6d6b1f4d5776e62c29ad21d9462da0c790c402db132e34f1e984de105fdde6",
+      "imageSha256": "0fe94482131a44cca3ada21d047975514086049f92b286376ef79cf0cecb7ef4",
+      "imageBytes": 18102
     },
     "h-standing-arm-extension-stretch": {
       "videoPath": "media/h-standing-arm-extension-stretch/r2-v18/h-standing-arm-extension-stretch.rgb-alpha.mp4",
@@ -780,28 +780,28 @@
       "imageBytes": 17572
     },
     "h-straight-arm-hang-native": {
-      "videoPath": "media/h-straight-arm-hang-native/r2-v18/h-straight-arm-hang-native.rgb-alpha.mp4",
-      "videoSha256": "a98284d0517602faa657b10bc14d51aa932c14050fa25f4bd91d018999ecad33",
-      "imageSha256": "f6e9c51645d70216cbab4695843164754320b2d8deafeb63d7ced7370950317a",
-      "imageBytes": 24830
+      "videoPath": "media/h-straight-arm-hang-native/r2-v24/h-straight-arm-hang-native.rgb-alpha.mp4",
+      "videoSha256": "f621e661e7aec02aa52fbf256301bc0fb53bdd47ece52b184c2bfffc44467253",
+      "imageSha256": "3871dea486f02fa9dc48666ad99ba57dc1e4859857f76e75be1a4c48fbd6f5ce",
+      "imageBytes": 23592
     },
     "h-suitcase-hold": {
-      "videoPath": "media/h-suitcase-hold/r2-v18/h-suitcase-hold.rgb-alpha.mp4",
-      "videoSha256": "c39ecbf56360b6d8babddf878f528c0fb995eeff478be3a584dcd93f364396c3",
-      "imageSha256": "7b2efcf09a0c01d7282442f3aa13a64272336f483011f03f27f5453ce5bae598",
-      "imageBytes": 21024
+      "videoPath": "media/h-suitcase-hold/r2-v24/h-suitcase-hold.rgb-alpha.mp4",
+      "videoSha256": "a38ebb42df5a10214f2ec0e391d967959f3db09c0b391c8162f0fe57a112bdb2",
+      "imageSha256": "3b3c5ddfea5b928f92b3febc91de5bdef822a6a815c73e76e6b0b4c657bfeb8f",
+      "imageBytes": 20742
     },
     "h-suitcase-march": {
-      "videoPath": "media/h-suitcase-march/r2-v18/h-suitcase-march.rgb-alpha.mp4",
-      "videoSha256": "a2fc36f96e4d3960d4a78e789017cffcda0cf3b7d25366382e2917be230933ed",
-      "imageSha256": "e9dc825dcacf2215ce95e2c9e256933a5d148b9295f8fc93fa0a303b84f7551e",
-      "imageBytes": 21994
+      "videoPath": "media/h-suitcase-march/r2-v24/h-suitcase-march.rgb-alpha.mp4",
+      "videoSha256": "fdc311b2e2aafa2d5938b9f92d910028a5d2380ad61c5b0ea69d580a42dee898",
+      "imageSha256": "a6d5a3ee18de0b13d8005e537a374cbb78099062730f8c6033233e2fa9c29100",
+      "imageBytes": 21704
     },
     "h-sumo-pry": {
-      "videoPath": "media/h-sumo-pry/r2-v18/h-sumo-pry.rgb-alpha.mp4",
-      "videoSha256": "b64ca2e680e8daa73cd66a6919bee4b238b7e9f18f896415179c5cd4c9ee25c0",
-      "imageSha256": "dd2fcfa1edd91c04b988f0aa1fb1ac94935f540cf43e91625a0cb7488ae40b6b",
-      "imageBytes": 23286
+      "videoPath": "media/h-sumo-pry/r2-v24/h-sumo-pry.rgb-alpha.mp4",
+      "videoSha256": "f48c26fb6af00f3e1c01383762f5be9d03b13960b0462b6004bcc1f8850fbaa0",
+      "imageSha256": "7640b8cf1e33451008c579d4bc1c8b3a363c64eb9f46b39a2b5f7e3157e5a011",
+      "imageBytes": 22654
     },
     "h-superman": {
       "videoPath": "media/h-superman/r2-v18/h-superman.rgb-alpha.mp4",
@@ -810,10 +810,10 @@
       "imageBytes": 14306
     },
     "h-supine-bilateral-leg-raise": {
-      "videoPath": "media/h-supine-bilateral-leg-raise/r2-v18/h-supine-bilateral-leg-raise.rgb-alpha.mp4",
-      "videoSha256": "b1ac0c46e614924e22c6b2d66811aa039569c518cf810712e8986f286210c575",
-      "imageSha256": "b5007997ce91bccab7693df83fe4958c6e5a1b74da4439b05018d77d2808c707",
-      "imageBytes": 16616
+      "videoPath": "media/h-supine-bilateral-leg-raise/r2-v24/h-supine-bilateral-leg-raise.rgb-alpha.mp4",
+      "videoSha256": "661aadea6aa217e787f0406121b689af6b8f86c5ea3a29e577673e8a84f706e9",
+      "imageSha256": "e6957dbe3a3ec1dfb0a547c9db5cc1fefba01da5a33776472489146a078d07d3",
+      "imageBytes": 16666
     },
     "h-supine-cactus-chest": {
       "videoPath": "media/h-supine-cactus-chest/r2-v18/h-supine-cactus-chest.rgb-alpha.mp4",
@@ -828,10 +828,10 @@
       "imageBytes": 12274
     },
     "h-supine-twist": {
-      "videoPath": "media/h-supine-twist/r2-v18/h-supine-twist.rgb-alpha.mp4",
-      "videoSha256": "bd7a954d5287525200d41b30648cca0d0cde2065dc99899c481c6eb27d0d941d",
-      "imageSha256": "86db1f31c25dc1efd3b7a3f512124e6e5fa57866b267267fe020a1e8752121ad",
-      "imageBytes": 16708
+      "videoPath": "media/h-supine-twist/r2-v24/h-supine-twist.rgb-alpha.mp4",
+      "videoSha256": "a109a5178d4a3b34ea5023b34605c8af5d2c1892e9eef67d5963954007805a40",
+      "imageSha256": "6969c7e48c81bac42183114c1eafa5872d04d030810ce0812e9819fec6290ec1",
+      "imageBytes": 16816
     },
     "h-supported-single-leg-calf": {
       "videoPath": "media/h-supported-single-leg-calf/r2-v18/h-supported-single-leg-calf.rgb-alpha.mp4",
@@ -840,10 +840,10 @@
       "imageBytes": 16740
     },
     "h-tabletop": {
-      "videoPath": "media/h-tabletop/r2-v18/h-tabletop.rgb-alpha.mp4",
-      "videoSha256": "780c7ef7f65c8bd2820d7b8917cfcc7108e694973925aa5045a0062b4771ac7c",
-      "imageSha256": "bb0dbd6690e5b20427b26c274b65f3971f0bf460c019ccfa284b0491df3bbc3a",
-      "imageBytes": 18588
+      "videoPath": "media/h-tabletop/r2-v24/h-tabletop.rgb-alpha.mp4",
+      "videoSha256": "cb2c1425ed1567c71279ecef739c0a5690df2aea2bff82c4160b9573441db76c",
+      "imageSha256": "89e87e87debc2da9f053e6b8f79cacabeb4263cd91b8978961c47dac17e726e5",
+      "imageBytes": 18666
     },
     "h-tib-raise": {
       "videoPath": "media/h-tib-raise/r2-v18/h-tib-raise.rgb-alpha.mp4",
@@ -852,10 +852,10 @@
       "imageBytes": 13294
     },
     "h-towel-behind": {
-      "videoPath": "media/h-towel-behind/r2-v18/h-towel-behind.rgb-alpha.mp4",
-      "videoSha256": "0357c430ac32df6437573d43f252feb73037246d518e3707f9cd09632da5f168",
-      "imageSha256": "b9e22f64668e5e2b507b15b6cd00fef9c495acdd6a87358b9914d25307880967",
-      "imageBytes": 15996
+      "videoPath": "media/h-towel-behind/r2-v24/h-towel-behind.rgb-alpha.mp4",
+      "videoSha256": "6e03a2be371b2e13401ac7694f3f9895365abd79f30394b9423d6d6f24302dd6",
+      "imageSha256": "18059332f2d633881201f33d5986fb569cb748da566d596049d97fde678e9d57",
+      "imageBytes": 16168
     },
     "h-towel-isometric-curl": {
       "videoPath": "media/h-towel-isometric-curl/r2-v18/h-towel-isometric-curl.rgb-alpha.mp4",
@@ -864,16 +864,16 @@
       "imageBytes": 24242
     },
     "h-towel-pass": {
-      "videoPath": "media/h-towel-pass/r2-v18/h-towel-pass.rgb-alpha.mp4",
-      "videoSha256": "beba8c400c7f5e646c286ee85fd9d09f9ee524bdbe2171ccfd8e667724777fce",
-      "imageSha256": "d95c253e6c44d306e9b3673c8fb9a1a9608ba55ad0993b19b7bcca44376eadf8",
-      "imageBytes": 19502
+      "videoPath": "media/h-towel-pass/r2-v24/h-towel-pass.rgb-alpha.mp4",
+      "videoSha256": "fbd5478138cd2ec1ff052e0ad0a7a134ef11b835bb2106a37f7f31ce4bc3c447",
+      "imageSha256": "f4899a44003d5c7e220662c852942af65f7dca729f7da9b177df4f84c7b21dee",
+      "imageBytes": 19554
     },
     "h-towel-pulldown": {
-      "videoPath": "media/h-towel-pulldown/r2-v18/h-towel-pulldown.rgb-alpha.mp4",
-      "videoSha256": "9e7f9df035c8f072b546c66704fa246347c2a3c88bf4b8fdf2f33ce10a5ba4a0",
-      "imageSha256": "ced1c20ea9cbcd4068e19dacc98bc3a498a922b5f15af6b899a7315b1c91efca",
-      "imageBytes": 21208
+      "videoPath": "media/h-towel-pulldown/r2-v24/h-towel-pulldown.rgb-alpha.mp4",
+      "videoSha256": "0a972f7079f7ba1783f26f566edb979254d247e1b31f318ecae9a7e5277ffb3d",
+      "imageSha256": "467324baeeba39299546a865ec5f8571d0ec70963a024957af37b54ca051762e",
+      "imageBytes": 20878
     },
     "h-unsupported-star-reach-native": {
       "videoPath": "media/h-unsupported-star-reach-native/r2-v18/h-unsupported-star-reach-native.rgb-alpha.mp4",
@@ -912,10 +912,10 @@
       "imageBytes": 23444
     },
     "h-wall-straddle": {
-      "videoPath": "media/h-wall-straddle/r2-v18/h-wall-straddle.rgb-alpha.mp4",
-      "videoSha256": "9179eb8d10bcc6c3d361ef04330fdb7f120ea758bc72bc595817a3a3b3db9e44",
-      "imageSha256": "0d4358c8fcb91cae1c7521b751f9bafa78402ee184f88e122041a21a14382a98",
-      "imageBytes": 21282
+      "videoPath": "media/h-wall-straddle/r2-v23/h-wall-straddle.rgb-alpha.mp4",
+      "videoSha256": "97837d0ef47b8aede324275f4c663afae567ed13d30e2ce1d63eaf18ba8fe650",
+      "imageSha256": "346383ffe3138bd048260e6884d53abaad212064e20f687f6c37a5985827fce9",
+      "imageBytes": 21466
     },
     "h-wall-wrist-flexor-stretch": {
       "videoPath": "media/h-wall-wrist-flexor-stretch/r2-v18/h-wall-wrist-flexor-stretch.rgb-alpha.mp4",
@@ -924,10 +924,10 @@
       "imageBytes": 15146
     },
     "hamstrings-A": {
-      "videoPath": "media/hamstrings-A/r2-v18/hamstrings-A.rgb-alpha.mp4",
-      "videoSha256": "c47589f0994c3b6c0a7cfeeb4aafb3d81db43dd238faf750d6e5a26d7bb4b9a2",
-      "imageSha256": "3bae1494dda11ceb647b5c1ec453ce9c113e864fdf03a4ace4c99e21445c43d2",
-      "imageBytes": 17744
+      "videoPath": "media/hamstrings-A/r2-v23/hamstrings-A.rgb-alpha.mp4",
+      "videoSha256": "16f36e612485b572626d684e992c5e380e31d9047234982354ac6a92e448688a",
+      "imageSha256": "b359d37797d6af39d8a947fdc0e9f67482a2862f1bc6ef74bbf253671d19b544",
+      "imageBytes": 17810
     },
     "hamstrings-B": {
       "videoPath": "media/hamstrings-B/r2-v18/hamstrings-B.rgb-alpha.mp4",
@@ -948,34 +948,34 @@
       "imageBytes": 17866
     },
     "hip-abductors-B": {
-      "videoPath": "media/hip-abductors-B/r2-v18/hip-abductors-B.rgb-alpha.mp4",
-      "videoSha256": "9b14598475eddbc23263063e446e6320db52b0f7ee8ba55be8a769dedcd14e93",
-      "imageSha256": "8702100f54e7e713c43bd9532a7b5036a6e52461d959d01ff55ac32b084600a5",
-      "imageBytes": 22348
+      "videoPath": "media/hip-abductors-B/r2-v23/hip-abductors-B.rgb-alpha.mp4",
+      "videoSha256": "4c841a3369726f2818f388502856dfe16440d997b97612b51dffa60301ee3a04",
+      "imageSha256": "9d30e41a2f85df23e56f014e93e34fe44b7a1978f6080c2575de293ebd3e47b2",
+      "imageBytes": 22276
     },
     "hip-abductors-C": {
-      "videoPath": "media/hip-abductors-C/r2-v18/hip-abductors-C.rgb-alpha.mp4",
-      "videoSha256": "e3767ff4f2ff4d8e0a01b8415e4930beb581e24f4c71daf6ba5b155b5f5c1a67",
-      "imageSha256": "1fd3e132f1c3cb9bcb7f4ebf116cc99a5799cc9dd558f4d5991ad2b406a3ce18",
-      "imageBytes": 21440
+      "videoPath": "media/hip-abductors-C/r2-v24/hip-abductors-C.rgb-alpha.mp4",
+      "videoSha256": "a0a48ea691cf1d5333463d06a94a64f0e0746291d936cbd5d487f7bf3400e795",
+      "imageSha256": "cf4c0689599d709e0f7e5518ce2cf9bcd443f4e6d028bb8dcd5bda3e0f17c5b4",
+      "imageBytes": 21104
     },
     "hip-flexors-A": {
-      "videoPath": "media/hip-flexors-A/r2-v18/hip-flexors-A.rgb-alpha.mp4",
-      "videoSha256": "67f67527deee26cac7e1430ba4ef28d8ec89f76e152b24b662d8ad8bfb224687",
-      "imageSha256": "0f241ce44b8844089ef012a20e31f7dadefc7fd0abc1544d67656bc74d31b07b",
-      "imageBytes": 16346
+      "videoPath": "media/hip-flexors-A/r2-v24/hip-flexors-A.rgb-alpha.mp4",
+      "videoSha256": "4777afdcd1e1e2207915251b55550603754252e9f2a45abb5c048f5972a1a94a",
+      "imageSha256": "ea65d61bc6fcf0923aa6740d229f6fe91600185d2bc14e493709212dc127e1a1",
+      "imageBytes": 16232
     },
     "hip-flexors-B": {
-      "videoPath": "media/hip-flexors-B/r2-v18/hip-flexors-B.rgb-alpha.mp4",
-      "videoSha256": "91c63b7abc867b996db162ca520fa549f6e1d8c6e184acf189f48ea3b9e03888",
-      "imageSha256": "81b999af9a1058a04dc833ea904f25c09b1f55d765c226ee0227a126031544a0",
-      "imageBytes": 18626
+      "videoPath": "media/hip-flexors-B/r2-v23/hip-flexors-B.rgb-alpha.mp4",
+      "videoSha256": "f44f54a85de253447b77d00033119607c8c36df589232999f19ce55f9ffd38f5",
+      "imageSha256": "c965ac6efedc138a17b2c9559f477f189e0e00ec2a94680465e4c3ec972d5692",
+      "imageBytes": 18706
     },
     "hip-flexors-C": {
-      "videoPath": "media/hip-flexors-C/r2-v18/hip-flexors-C.rgb-alpha.mp4",
-      "videoSha256": "32dac7e0b9b73be15917946245db43dfe5c09f5f59fc366a8ffbf0e487ebbbde",
-      "imageSha256": "23fc3895cfcda8bf2e366bb7ff5dc873bc3662892b99d19c2c35f64da6d81422",
-      "imageBytes": 25600
+      "videoPath": "media/hip-flexors-C/r2-v24/hip-flexors-C.rgb-alpha.mp4",
+      "videoSha256": "60085bfc81bdf7116f0b1a2c1c67a6c6e5ed43fc9d12ca68a5101b3bdf6fda8b",
+      "imageSha256": "71bca49a9af4b7333e12f1b1f0215195dde867d1680fd8bfd1ebdb2c7c914f20",
+      "imageBytes": 25726
     },
     "lats-A": {
       "videoPath": "media/lats-A/r2-v18/lats-A.rgb-alpha.mp4",
@@ -984,40 +984,40 @@
       "imageBytes": 15918
     },
     "lats-B": {
-      "videoPath": "media/lats-B/r2-v18/lats-B.rgb-alpha.mp4",
-      "videoSha256": "007bb7c0ad09a8e0c55a9d9e4757b4ba4922a171f48a418f45b02394357e09a7",
-      "imageSha256": "7d647d9b4a07813309dc5ddc5596e3e4785c11220a51fe658feb807e853bb6cc",
-      "imageBytes": 26652
+      "videoPath": "media/lats-B/r2-v24/lats-B.rgb-alpha.mp4",
+      "videoSha256": "f8782b053029da18b6fec21b40a327e1065804f8b1b065e6a1b826acd42677d0",
+      "imageSha256": "95c1bfc1bacd94fb771c0625a1e6ce601d1d84444dc25e04233c2a1cfa9cb6f9",
+      "imageBytes": 26600
     },
     "lats-C": {
-      "videoPath": "media/lats-C/r2-v18/lats-C.rgb-alpha.mp4",
-      "videoSha256": "5d5a3b0385aeb55822fe0b7a3229646073f32b89d1af04d4f8de192b6e9367dc",
-      "imageSha256": "9a928e33d51a5e7e434e2dc8ff1880b8a34b0723ff85d82e5c4509dbedc11aa8",
-      "imageBytes": 24308
+      "videoPath": "media/lats-C/r2-v24/lats-C.rgb-alpha.mp4",
+      "videoSha256": "12618f16979c241607618183cc0fd8b1aa7998c5a31b649d2251c9a595fd36ad",
+      "imageSha256": "1f9f559c241a91f9760b194858a0c384e86516fd2469fc3b365dffdca2cd6c2f",
+      "imageBytes": 23956
     },
     "n-chair-wiper": {
-      "videoPath": "media/n-chair-wiper/r2-v18/n-chair-wiper.rgb-alpha.mp4",
-      "videoSha256": "d862258f658a695a67d8aa3b011d9541db0b37c177d57cec642771596e04ddce",
-      "imageSha256": "2cc019d3040bf7f9ff7ca7edc3ad92628124144d326d6ae5a48407a9e3b1c30b",
-      "imageBytes": 25466
+      "videoPath": "media/n-chair-wiper/r2-v23/n-chair-wiper.rgb-alpha.mp4",
+      "videoSha256": "2952a987e3e47393816e4a12768cf62a69f3ed91963107fedcdc0ceafd620476",
+      "imageSha256": "a6206bc1db25c26eb622338f7274bd6094d453f1b298e2a39ae57cb164594924",
+      "imageBytes": 25542
     },
     "n-half-split": {
-      "videoPath": "media/n-half-split/r2-v18/n-half-split.rgb-alpha.mp4",
-      "videoSha256": "72a2e92e5b1d9d291145bac1ae0ba34c583df0d347c7d40d4e0ac1da60879205",
-      "imageSha256": "ef1bd8fc587e0ce99911a3d7660e5406467a8ae437e178873d93ef64be958ab2",
-      "imageBytes": 19122
+      "videoPath": "media/n-half-split/r2-v23/n-half-split.rgb-alpha.mp4",
+      "videoSha256": "387e79a8938e97af12f9b9bee0f6c68ad7b8c94b83b5bd8db3771c05414607cc",
+      "imageSha256": "b18aacd76fbde675961eb59648a1cef3e272971f21262cccd353fd0920bae191",
+      "imageBytes": 19238
     },
     "n-leg-circles": {
-      "videoPath": "media/n-leg-circles/r2-v18/n-leg-circles.rgb-alpha.mp4",
-      "videoSha256": "8f39ab31dc97b5b1f937e81b53720eb4ce3fc1b002d03b92df219f0bcc77bb93",
-      "imageSha256": "7e0bb336d5bf56b1ae88b8db0918e122bd5af42ea4db6787cb876e654d5640e8",
-      "imageBytes": 18690
+      "videoPath": "media/n-leg-circles/r2-v23/n-leg-circles.rgb-alpha.mp4",
+      "videoSha256": "38e188d3c9daa7d7ba6a498459402b5e7954aff086372b9ab70c8e66a9e4a292",
+      "imageSha256": "ba3c487bce33be4ef725c9a9297605e6b922a260c385e6f7510a25e219f21112",
+      "imageBytes": 18730
     },
     "n-pelvis-circle": {
-      "videoPath": "media/n-pelvis-circle/r2-v18/n-pelvis-circle.rgb-alpha.mp4",
-      "videoSha256": "5465577002b8234ced15876e9bce3675c75ab2c51e7121dd2f808128ae9b0959",
-      "imageSha256": "7a94a46eac6077a3805949b29aed86b5eaf8e8043c5f85491b5990951f282e0c",
-      "imageBytes": 20438
+      "videoPath": "media/n-pelvis-circle/r2-v24/n-pelvis-circle.rgb-alpha.mp4",
+      "videoSha256": "1e727a5c555abe597c401c99cf9dbb119c189f0328db93d6ba379a4359ca5586",
+      "imageSha256": "da5f64c93825f26f0601767dbf35980b3efc415d6aa27e1cdde290d0c1e575b4",
+      "imageBytes": 20130
     },
     "n-prone-hip-ext": {
       "videoPath": "media/n-prone-hip-ext/r2-v18/n-prone-hip-ext.rgb-alpha.mp4",
@@ -1032,106 +1032,106 @@
       "imageBytes": 16392
     },
     "n-seated-ir-drop": {
-      "videoPath": "media/n-seated-ir-drop/r2-v18/n-seated-ir-drop.rgb-alpha.mp4",
-      "videoSha256": "9f76a06856de7b88df69872d5b972d81c38f8d8d43b446db6752132bb9e8a7d9",
-      "imageSha256": "05358a319e8ed94d8d362cb3148295ba20a88f12df01db4e947c815383524b55",
-      "imageBytes": 18428
+      "videoPath": "media/n-seated-ir-drop/r2-v23/n-seated-ir-drop.rgb-alpha.mp4",
+      "videoSha256": "35f94cef98eb482c33e4495cdb32b6cd05e960d2681d6fe1ba27d08fc2d688c5",
+      "imageSha256": "d54f47a5a22477b2eb977df87775e399f7c951dae46670e22bd5c34a6e671a90",
+      "imageBytes": 18526
     },
     "n-seated-knee-lift": {
-      "videoPath": "media/n-seated-knee-lift/r2-v18/n-seated-knee-lift.rgb-alpha.mp4",
-      "videoSha256": "34e8d01e1a9db404c0ebeb6a7ffd9802b3b88668d2cd3623c1c5c3c21048816d",
-      "imageSha256": "ce5aeab8aca92b48aab974fe2c18a234674c73adb5f71fbf8f1c5fb9bd35ecf1",
-      "imageBytes": 28466
+      "videoPath": "media/n-seated-knee-lift/r2-v24/n-seated-knee-lift.rgb-alpha.mp4",
+      "videoSha256": "56d47ff5af7720cc51c4696b1b08734a18b97b17c1f709b1509cf794c47820c9",
+      "imageSha256": "ca02fd87f8b981910c7d7f44830e69993899332d608e58874c17e35eb8de4e05",
+      "imageBytes": 28448
     },
     "n-seated-squeeze": {
-      "videoPath": "media/n-seated-squeeze/r2-v18/n-seated-squeeze.rgb-alpha.mp4",
-      "videoSha256": "ba556e03d42a596635671289c15bf3aa9a2aaea9096cdbf0aadb5b174194faa3",
-      "imageSha256": "1c747e6bb08d3d6b1c7ba160aa597ab469f2c36998d55c1e9d9ba920ac2bb2ee",
-      "imageBytes": 26712
+      "videoPath": "media/n-seated-squeeze/r2-v24/n-seated-squeeze.rgb-alpha.mp4",
+      "videoSha256": "21b58a58cb5ca278c74baf1d4560156e52ba189d3b00281f0991e40d6820792b",
+      "imageSha256": "36c9cc86c31151d8d6798406edb1c14d34fc57a193c19da4ffbb9ef07c0eacc8",
+      "imageBytes": 26430
     },
     "n-slider-lateral": {
-      "videoPath": "media/n-slider-lateral/r2-v18/n-slider-lateral.rgb-alpha.mp4",
-      "videoSha256": "d42d61f105d89bedcbf8a6a8633591b0bb00ba7ace02a3cd7f5eb79b49ec1347",
-      "imageSha256": "58c4171ea66a4aadf73f9b14c6797f47d82cbf054b367803eca0b402ea3c62c2",
-      "imageBytes": 19728
+      "videoPath": "media/n-slider-lateral/r2-v24/n-slider-lateral.rgb-alpha.mp4",
+      "videoSha256": "9358cbcdd0833397e4cef513688c80edd5a07fd254ea2435774f1b15b194917d",
+      "imageSha256": "77b627c6afa42ac46c6fbd5806b4392aabf42dfa04a5f7549737501e37e29ad9",
+      "imageBytes": 18622
     },
     "n-squat-shift": {
-      "videoPath": "media/n-squat-shift/r2-v18/n-squat-shift.rgb-alpha.mp4",
-      "videoSha256": "3bf0536e6215313f7ed71d52a0fec57a5ce0894adf83c01143af054c23d026b9",
-      "imageSha256": "cad55034f2642bb01086810a1f6482c0964557487ed281efc79602102f9dc180",
-      "imageBytes": 25156
+      "videoPath": "media/n-squat-shift/r2-v24/n-squat-shift.rgb-alpha.mp4",
+      "videoSha256": "dce9b871cf1cf7ff4a0fa8d386a60bb5f5bb2f065372cb549789c7f853d179a7",
+      "imageSha256": "8eef9b4a4983e12862399ba3bf15afb6edd78b0383812d888c7e86d56c47ed47",
+      "imageBytes": 24572
     },
     "n-straddle-fold": {
-      "videoPath": "media/n-straddle-fold/r2-v18/n-straddle-fold.rgb-alpha.mp4",
-      "videoSha256": "e5e45fe9bbab7ad6d7f5f880640d2f695e3a049e275d4332e8e2de101ce970c8",
-      "imageSha256": "8ad0b5a1b2ee02de58152ceabee420533c0a60a5a7e51d87fea50fc1528eb0a2",
-      "imageBytes": 18136
+      "videoPath": "media/n-straddle-fold/r2-v23/n-straddle-fold.rgb-alpha.mp4",
+      "videoSha256": "14967eef0c560a7ac42ab550378a6d20d9ea1b20446247deda1057295b017b78",
+      "imageSha256": "5a6043cec2fa1c0fae62b1087e8c0beba19bd598730ece30ad1cc2accf350576",
+      "imageBytes": 18002
     },
     "n-thomas-test": {
-      "videoPath": "media/n-thomas-test/r2-v18/n-thomas-test.rgb-alpha.mp4",
-      "videoSha256": "fd2548ad6ecae9a1b97779ef95b7cdc6bf5cca27633e6e4c90982efab2db9c36",
-      "imageSha256": "7ede6d488c7c03fe2297b8470dc1277cc0e72bddff771ffa0019f1434df3dcd5",
-      "imageBytes": 15996
+      "videoPath": "media/n-thomas-test/r2-v24/n-thomas-test.rgb-alpha.mp4",
+      "videoSha256": "d2d2b42942444f6a8766fbfd764ddc7610d479b627ede962f94d98208449be20",
+      "imageSha256": "0b114215334d756c87d6118c4d4ba5874263ee44986b654f6d89b18b00112044",
+      "imageBytes": 16094
     },
     "n-wide-fold": {
-      "videoPath": "media/n-wide-fold/r2-v18/n-wide-fold.rgb-alpha.mp4",
-      "videoSha256": "f034b077a695a65327f381b50fbedf62e913b610023d94137f03b52b34ebfb86",
-      "imageSha256": "29be59632de890402163150167ff3d67327e610b583dd1667ff1a1da8fe8b713",
-      "imageBytes": 41540
+      "videoPath": "media/n-wide-fold/r2-v24/n-wide-fold.rgb-alpha.mp4",
+      "videoSha256": "f0a897cb5f43714c39ee34a015a1642bde302ae0347846a8ee9c6d5206edd12f",
+      "imageSha256": "da407b4d545bcc481c958a97503ec3fb5f2e1c82653fc8b4e0867e3b7aeca996",
+      "imageBytes": 40984
     },
     "n-windshield": {
-      "videoPath": "media/n-windshield/r2-v18/n-windshield.rgb-alpha.mp4",
-      "videoSha256": "85886f5e1f297ccb53f35ee90e46c1638828505b485cc60c0b6a4231f9df9a3f",
-      "imageSha256": "94eed5d4c8b0ca8f57de6357e51b9a4d8980331a10fe194fe6140244a4f210c5",
+      "videoPath": "media/n-windshield/r2-v24/n-windshield.rgb-alpha.mp4",
+      "videoSha256": "ec5c0ac30b5094e5f98c2a866ec7e3e653c15e20fc63bbf5aac1fb3a2efb21a0",
+      "imageSha256": "621e41ec309ffa323b514885a01a4822b843dd0c70f77232e424fa15f6d6f8a0",
       "imageBytes": 23832
     },
     "o-chair-knee-extension": {
-      "videoPath": "media/o-chair-knee-extension/r2-v18/o-chair-knee-extension.rgb-alpha.mp4",
-      "videoSha256": "d10d73862f0a22c42a13c47daf7e253a4d8b461fc51b8c1dcd6e79005bc365ec",
-      "imageSha256": "fe30433496e9f19d359341180736dabdf6f687748710bff694fbbb101bc679de",
-      "imageBytes": 29368
+      "videoPath": "media/o-chair-knee-extension/r2-v24/o-chair-knee-extension.rgb-alpha.mp4",
+      "videoSha256": "c3c658e87bdc8faa9169bb793bf91a1b7aeaf78089631fe89d68d7ecb43eae9a",
+      "imageSha256": "72f1766deef859be8d5f28acb4e82f73db8c5a0dba858f8a32ed2c13d4c6652f",
+      "imageBytes": 29546
     },
     "o-seated-calf-raise": {
-      "videoPath": "media/o-seated-calf-raise/r2-v18/o-seated-calf-raise.rgb-alpha.mp4",
-      "videoSha256": "a962dfdb908b803127c72768446db379a4a3aa4e1a8a2634722c526a91b63376",
-      "imageSha256": "76b0bed122dadaf773d78087faebde4559e55f18e9af0fa9386c370385417333",
-      "imageBytes": 27306
+      "videoPath": "media/o-seated-calf-raise/r2-v24/o-seated-calf-raise.rgb-alpha.mp4",
+      "videoSha256": "d77f39b96b7a20c1447e8c68224ea1859388a7180cf610a137b32d5a72c9946e",
+      "imageSha256": "11f8d1f4ff9d2ab8cae5107c714b02631385fbf6a0932a3135b85ea2d4603c37",
+      "imageBytes": 27294
     },
     "o-seated-catcow": {
-      "videoPath": "media/o-seated-catcow/r2-v18/o-seated-catcow.rgb-alpha.mp4",
-      "videoSha256": "7f32180ef640a4ea265328fea1add39652abff9e6ddc3947489e3426b0ef191b",
-      "imageSha256": "67f211963d92bb8012cdf106880dd48eedd9cab5509facc6ca1a2363fb20395f",
-      "imageBytes": 27888
+      "videoPath": "media/o-seated-catcow/r2-v24/o-seated-catcow.rgb-alpha.mp4",
+      "videoSha256": "949ec2268225b76cf69ef5a9f2c4a3340fa3fb3e295d216317d34ac3294ba149",
+      "imageSha256": "843b01478efbc6f52a6d42386bdf780bb3b7ca0fb7a33487da0dd712aa6a8bef",
+      "imageBytes": 28032
     },
     "o-seated-fig4": {
-      "videoPath": "media/o-seated-fig4/r2-v18/o-seated-fig4.rgb-alpha.mp4",
-      "videoSha256": "9abf254aaa1419ad225fbb11d1de613657dfc073556a454329bad3b1ab15fa2c",
-      "imageSha256": "6f9b1a30225d8aacea34b941c3b80d5366336f3cadd777847c8aed09e5be3828",
-      "imageBytes": 29196
+      "videoPath": "media/o-seated-fig4/r2-v24/o-seated-fig4.rgb-alpha.mp4",
+      "videoSha256": "455fbf2033d48078ce07d7cd8f93951f9f992b2604ca365637aaf9fb5064d7d2",
+      "imageSha256": "e2aa5ad4b4d7e687b50a495abb8dcb0b7cbd042153f09a82490ae35c9907a23d",
+      "imageBytes": 29208
     },
     "o-seated-ham": {
-      "videoPath": "media/o-seated-ham/r2-v18/o-seated-ham.rgb-alpha.mp4",
-      "videoSha256": "ff290a9ddf0e9ea4d7eff4501cb774011492462836e5364f5f02271b166cb20b",
-      "imageSha256": "62d4e33303c02ea9188ccc883e71814e21592714ae05c3b8ba23c0c917b9403c",
-      "imageBytes": 32394
+      "videoPath": "media/o-seated-ham/r2-v24/o-seated-ham.rgb-alpha.mp4",
+      "videoSha256": "0730af532749e2f92ccb3933269cfd5143dc5409ba23a94bb2b5b1715780b916",
+      "imageSha256": "3afcbe500673243f92aea933ab5de5c37135a4e637588b66af83c7aec252c660",
+      "imageBytes": 32136
     },
     "o-seated-hip-er": {
-      "videoPath": "media/o-seated-hip-er/r2-v18/o-seated-hip-er.rgb-alpha.mp4",
-      "videoSha256": "67cb385e5a09d2fe07afebaeb7c69973cb4955e9f7f2060ac84da73c9a1d6f0a",
-      "imageSha256": "be99adfa3e152744b52e29ed2533997833b519b992fa3b4258fdbc8a661fd5e1",
-      "imageBytes": 28978
+      "videoPath": "media/o-seated-hip-er/r2-v24/o-seated-hip-er.rgb-alpha.mp4",
+      "videoSha256": "52f5edac718b37deb05cea7b8dd1dcc0648aeb9f724f641967fb1794494a36bc",
+      "imageSha256": "e35d627bb19087f11d3b1f582ac00f56affc4f6a37ae93793a56a0eb0f01376a",
+      "imageBytes": 28990
     },
     "o-seated-sidebend": {
-      "videoPath": "media/o-seated-sidebend/r2-v18/o-seated-sidebend.rgb-alpha.mp4",
-      "videoSha256": "7cfad0590327945a0262079255471084989423b18efe2048e563c1518439f6ad",
-      "imageSha256": "b002248ec64fef3fdb40eb1742361c52a851f9755d84f975cb73f085244a8e4c",
-      "imageBytes": 23846
+      "videoPath": "media/o-seated-sidebend/r2-v24/o-seated-sidebend.rgb-alpha.mp4",
+      "videoSha256": "c669ae828e991d80cb68d9d74f022623c1777b3b782ea5a913c39848bf4a85e8",
+      "imageSha256": "712646ed108b46ab2a06516c7d0e2a53aa732ef1805c9fa8ef47ed611749cbf1",
+      "imageBytes": 24090
     },
     "o-seated-twist": {
-      "videoPath": "media/o-seated-twist/r2-v18/o-seated-twist.rgb-alpha.mp4",
-      "videoSha256": "df372f80878270ec3ea4f44bec290b30dce96a116c61b0c2adb951d113161336",
-      "imageSha256": "1bca949a78a275a0f273ea208f95d74fde363ce54e3ed00344e4c6ac83b79e46",
-      "imageBytes": 23870
+      "videoPath": "media/o-seated-twist/r2-v23/o-seated-twist.rgb-alpha.mp4",
+      "videoSha256": "02b091cfecdf41f7dc891d7c014756063b253f0f46a7b8b7de87462b588d64b1",
+      "imageSha256": "b118126aa0abcf8d6a1deb616f4a7592ff4ef1c8b3283c35dff71cc9f3612093",
+      "imageBytes": 23710
     },
     "o-stand-crossreach": {
       "videoPath": "media/o-stand-crossreach/r2-v18/o-stand-crossreach.rgb-alpha.mp4",
@@ -1152,16 +1152,16 @@
       "imageBytes": 24120
     },
     "o-stand-quad": {
-      "videoPath": "media/o-stand-quad/r2-v18/o-stand-quad.rgb-alpha.mp4",
-      "videoSha256": "bc7dca7d9112a26e584802e7daa2cba8eb622b11285487e40d3fbc246d477a29",
-      "imageSha256": "855dcd32318c4bac866d81d29a570fce1bd10c8e43921919e896ecd4b57e71d1",
-      "imageBytes": 20938
+      "videoPath": "media/o-stand-quad/r2-v24/o-stand-quad.rgb-alpha.mp4",
+      "videoSha256": "df121c892e12122309ceffbb49e08ff42d50e83cdb9e53b48dde32de12f8b0b7",
+      "imageSha256": "a13b6f2c1a5abf2b4353bc6b524e090d0d327ccd68efefa7505a8fbc62eee62a",
+      "imageBytes": 22200
     },
     "o-stand-sidebend": {
-      "videoPath": "media/o-stand-sidebend/r2-v18/o-stand-sidebend.rgb-alpha.mp4",
-      "videoSha256": "6272dcfefd4917be0aee9dafd72232ffa04d99817314e80510b1013ec7064b8b",
-      "imageSha256": "21cfd859f5875edb3f6b6e658446b68f7ff208d7ecb0b6ee4d4d42405c0c8dac",
-      "imageBytes": 27634
+      "videoPath": "media/o-stand-sidebend/r2-v24/o-stand-sidebend.rgb-alpha.mp4",
+      "videoSha256": "729be30d0099479bb886aaa0c3a3fa09a0d66853709119f5ca05614321a6f823",
+      "imageSha256": "2e88fb6d010ed08ce413f4f717031ee1217a53fc09d50b3569f8ef375e74ffa1",
+      "imageBytes": 27644
     },
     "o-supported-ankle-eversion": {
       "videoPath": "media/o-supported-ankle-eversion/r2-v18/o-supported-ankle-eversion.rgb-alpha.mp4",
@@ -1182,10 +1182,10 @@
       "imageBytes": 21650
     },
     "o-supported-hip-airplane": {
-      "videoPath": "media/o-supported-hip-airplane/r2-v18/o-supported-hip-airplane.rgb-alpha.mp4",
-      "videoSha256": "628320901d5e669cfc19f443ad08bdff30c83807d0795f6f1a4c580c68ea7e9a",
-      "imageSha256": "989e58c5ef198dec1b1e8f0010349e207c16924d45db1641accfebcf1e036138",
-      "imageBytes": 29994
+      "videoPath": "media/o-supported-hip-airplane/r2-v24/o-supported-hip-airplane.rgb-alpha.mp4",
+      "videoSha256": "1d7b4f901903cb9a143cb3f5b82ad144fb494c5e967fdcfc7f00d6d64ce04c15",
+      "imageSha256": "04fabc4d9ccbd577da167ecdacf9860973763d19b94d76273599b849a346c83b",
+      "imageBytes": 29872
     },
     "o-supported-hip-hitch": {
       "videoPath": "media/o-supported-hip-hitch/r2-v18/o-supported-hip-hitch.rgb-alpha.mp4",
@@ -1206,10 +1206,10 @@
       "imageBytes": 19518
     },
     "o-supported-march": {
-      "videoPath": "media/o-supported-march/r2-v18/o-supported-march.rgb-alpha.mp4",
-      "videoSha256": "258b3cb75ca2549084b30dc509d4f7efdc42fdcf02b7402d737b0038a68e8278",
-      "imageSha256": "07f6030eeaa97d7b203e5892da19488927a563f1fd251e4ec039650be1b9b6fb",
-      "imageBytes": 29714
+      "videoPath": "media/o-supported-march/r2-v23/o-supported-march.rgb-alpha.mp4",
+      "videoSha256": "7ebc87cf180d721deefa84a2f475a44574d90b43d58c6b44136e5065d2220e24",
+      "imageSha256": "63d728e7724584615f2254d157b36175bc59d9c9a2ee4dd5fc41c55a7a3d0257",
+      "imageBytes": 28634
     },
     "o-supported-mini-squat": {
       "videoPath": "media/o-supported-mini-squat/r2-v18/o-supported-mini-squat.rgb-alpha.mp4",
@@ -1218,10 +1218,10 @@
       "imageBytes": 23968
     },
     "o-supported-single-leg-rdl": {
-      "videoPath": "media/o-supported-single-leg-rdl/r2-v18/o-supported-single-leg-rdl.rgb-alpha.mp4",
-      "videoSha256": "6878dc3ece735d1081ad5dea1d8ac58bda0f9128ee656a08520baa4559c48c71",
-      "imageSha256": "9b2e4cc377871d8c7442aeaf37a2e0b1e5dda3bda0b5d22cf17608168ce35f60",
-      "imageBytes": 25388
+      "videoPath": "media/o-supported-single-leg-rdl/r2-v24/o-supported-single-leg-rdl.rgb-alpha.mp4",
+      "videoSha256": "7fe48a418b2dda8d3222aa27a7341726f8f1c1f089ae317be4922ec446364150",
+      "imageSha256": "c047e428ec54848c564c97b7967531fbe520a8a8a6f5e9950824cef14ef5997c",
+      "imageBytes": 25396
     },
     "o-supported-star-reach": {
       "videoPath": "media/o-supported-star-reach/r2-v18/o-supported-star-reach.rgb-alpha.mp4",
@@ -1230,28 +1230,28 @@
       "imageBytes": 28296
     },
     "o-wall-hip-hinge-stretch": {
-      "videoPath": "media/o-wall-hip-hinge-stretch/r2-v18/o-wall-hip-hinge-stretch.rgb-alpha.mp4",
-      "videoSha256": "ebf270fced78fa86d86691e0e12fed995f4f3027adcfb2ca5b1dbada11de67b4",
-      "imageSha256": "213f8442de26042f2a51714407bcab9e37559fb62ec63d077bf489b4e4216198",
-      "imageBytes": 19296
+      "videoPath": "media/o-wall-hip-hinge-stretch/r2-v24/o-wall-hip-hinge-stretch.rgb-alpha.mp4",
+      "videoSha256": "4cc55b2bee7436d6466b662b3135417530f3c94f9bc39f16c4a26706509595ce",
+      "imageSha256": "17594b3a6ec2592dd21225bc569bb2ab00282a4daf2c0f8c7792580f92bdc56e",
+      "imageBytes": 19390
     },
     "obliques-A": {
-      "videoPath": "media/obliques-A/r2-v18/obliques-A.rgb-alpha.mp4",
-      "videoSha256": "bbdef6f726803647855ce1e0522d6bba7350750ac3b6db3ca9b55c8786d94764",
-      "imageSha256": "05c628510e128e7d080993b802dd422715e0c62fbc392a6b6670f541193574cf",
-      "imageBytes": 16208
+      "videoPath": "media/obliques-A/r2-v23/obliques-A.rgb-alpha.mp4",
+      "videoSha256": "b552f00e39dbf9c22a1ad76ea96e1e063a0b5c4dfe1d7a510dc5f7f5e19a3984",
+      "imageSha256": "e775fec05096858d4b6af6194455016ea23c5ac14b0ce7464504303578716f97",
+      "imageBytes": 15926
     },
     "obliques-B": {
-      "videoPath": "media/obliques-B/r2-v18/obliques-B.rgb-alpha.mp4",
-      "videoSha256": "f0b6b67740115f62aea23e9002982fd60f0b3833d58125c149d9a1eeee06d2eb",
-      "imageSha256": "dba04471d2d8146427c4ec041ebde8daa6088d864ec9a6209bde27532b6a6867",
-      "imageBytes": 27786
+      "videoPath": "media/obliques-B/r2-v24/obliques-B.rgb-alpha.mp4",
+      "videoSha256": "548ec2d7c0d27fa19e2e2306315b5d82311b257e4a036d084a7d76775b5a733b",
+      "imageSha256": "dcfeac308d130d972f52b1dc3d7876ae8752517071ff3c6a675054417a940d6f",
+      "imageBytes": 27192
     },
     "obliques-C": {
-      "videoPath": "media/obliques-C/r2-v18/obliques-C.rgb-alpha.mp4",
-      "videoSha256": "f132dfdb081dcf9d00377fea9807af64c01c92d84058b6a20e118ef57c08ba5b",
-      "imageSha256": "ba180419140766a523e804453f955e2f1943b523b02eb5845dbcc5a622b10c69",
-      "imageBytes": 32628
+      "videoPath": "media/obliques-C/r2-v24/obliques-C.rgb-alpha.mp4",
+      "videoSha256": "9e3fbf586191ffaaea9ad9ad5bbfb0ea48dc2f511376ef15232b2366d021378f",
+      "imageSha256": "8de5b8afcf67d87be3b7f35f779924134acd3a8cec0e3cf02d755bfb91771036",
+      "imageBytes": 32588
     },
     "quadriceps-A": {
       "videoPath": "media/quadriceps-A/r2-v18/quadriceps-A.rgb-alpha.mp4",
@@ -1266,10 +1266,10 @@
       "imageBytes": 21484
     },
     "quadriceps-C": {
-      "videoPath": "media/quadriceps-C/r2-v18/quadriceps-C.rgb-alpha.mp4",
-      "videoSha256": "e037d485518f4bca52a04291112b2609aab850fd62e25bd04665b1335ffdd522",
-      "imageSha256": "50eb40d7b5a1a8e8670834fd5fb1e757785ec566c84fd370acaf024880759132",
-      "imageBytes": 27466
+      "videoPath": "media/quadriceps-C/r2-v24/quadriceps-C.rgb-alpha.mp4",
+      "videoSha256": "2136224b13462d0d902d2bc6037c4668ae18df02edd6ee3213787d50c0b9ac06",
+      "imageSha256": "6e03ad3ce6c4ac220670f4b2ad277410f5d8d61bd32bb096bcede1b6afb52293",
+      "imageBytes": 26928
     },
     "rotator-cuff-A": {
       "videoPath": "media/rotator-cuff-A/r2-v18/rotator-cuff-A.rgb-alpha.mp4",
@@ -1278,64 +1278,64 @@
       "imageBytes": 19188
     },
     "rotator-cuff-B": {
-      "videoPath": "media/rotator-cuff-B/r2-v18/rotator-cuff-B.rgb-alpha.mp4",
-      "videoSha256": "c3b7a5a4f09dc9282a8a3e718f6331f414c241fbce0b2ed3fd3641a441673e7e",
-      "imageSha256": "b65710336d59b447dce11b1b445182d768af888895fcf2b61e534d9b106a8082",
-      "imageBytes": 28014
+      "videoPath": "media/rotator-cuff-B/r2-v24/rotator-cuff-B.rgb-alpha.mp4",
+      "videoSha256": "cf4648599010e82dc083dfe511050f0f61dcea29a93b075e4f03a2d7ad116fd3",
+      "imageSha256": "292d08c9c5f72def57c813b46e3cc98a70a6c23fa2e22d22dfa39d8a3378ece1",
+      "imageBytes": 27702
     },
     "rotator-cuff-C": {
-      "videoPath": "media/rotator-cuff-C/r2-v18/rotator-cuff-C.rgb-alpha.mp4",
-      "videoSha256": "a4305ca37b1cecee1611fef3087be731b177b82274f92fdbc74ac361e6a5693f",
-      "imageSha256": "26e64eb3fc3f478dbd787deaeffad345adf891183c2ec77dcea5b217bd6c8e3f",
-      "imageBytes": 37222
+      "videoPath": "media/rotator-cuff-C/r2-v24/rotator-cuff-C.rgb-alpha.mp4",
+      "videoSha256": "28208239f8bb43d1c2ea2e1fdadc831ec6dd34dcbb92bf90dd9de977999cc923",
+      "imageSha256": "73985c3f3c3b297190867b7b66a67c40ed92a382a0179e52221791276316f41b",
+      "imageBytes": 37246
     },
     "s-9090": {
-      "videoPath": "media/s-9090/r2-v18/s-9090.rgb-alpha.mp4",
-      "videoSha256": "fe05eb108e34639484db37393760533292b1e5ca1858d5781303f57f5b6305a1",
-      "imageSha256": "69ac1ab1f68728f1edb54c473f019e997f3002e2d3d72a261e67d9d185f99b96",
-      "imageBytes": 22586
+      "videoPath": "media/s-9090/r2-v23/s-9090.rgb-alpha.mp4",
+      "videoSha256": "1d4c54f5a1768a8b550697f1e70b94f7cfaabc04a9b403b1c224bc865ba8ba73",
+      "imageSha256": "72ff3bf0c433bc2242981fd594c05d241e3b803a528d8fdb7cc0405307cbd941",
+      "imageBytes": 16686
     },
     "s-butterfly": {
-      "videoPath": "media/s-butterfly/r2-v18/s-butterfly.rgb-alpha.mp4",
-      "videoSha256": "b35cfa45f7030e5f71e2787741701569c26292a7ba5b76d1842c8c9c64105183",
-      "imageSha256": "ea6db6607f87f9944ec9388761d76ec319e9b11f5304b9e7021779baf84c2d93",
-      "imageBytes": 24160
+      "videoPath": "media/s-butterfly/r2-v23/s-butterfly.rgb-alpha.mp4",
+      "videoSha256": "07d2560d39a762e24389ab69c0f1571534555a9d84e0f5c00c4f4c9b636bbd8d",
+      "imageSha256": "9442a86f83d39e3ad12bb016bf701e754b45fbbaac7ec2d26383b8101be1b08d",
+      "imageBytes": 22266
     },
     "s-figure4": {
-      "videoPath": "media/s-figure4/r2-v18/s-figure4.rgb-alpha.mp4",
-      "videoSha256": "8a54a757763c8d995170b7f64e0be90c8fe09ec172b3004b25cd3f75b05d6daf",
-      "imageSha256": "7770575f230c8d2f083cd895a4de7eb35c34b49b54521d31fb52b6274b032ce6",
-      "imageBytes": 15468
+      "videoPath": "media/s-figure4/r2-v24/s-figure4.rgb-alpha.mp4",
+      "videoSha256": "b203ba513504de02a1aa8ccc9ff7e6fd9cc5909b35bb24e7ae0036f0ba998b5f",
+      "imageSha256": "55511c59b319b02862200c1f93e7d3c8ea4ff35f107a901b38be623e700d5727",
+      "imageBytes": 15334
     },
     "s-frog": {
-      "videoPath": "media/s-frog/r2-v18/s-frog.rgb-alpha.mp4",
-      "videoSha256": "784662a86d380f029906183712e9006f050edf8da3aafdedf46949770e464db5",
-      "imageSha256": "f7e22ee6ea861f6c3786a70846d5fa080cc0312c92d1b6dd512c19dec0710322",
-      "imageBytes": 13872
+      "videoPath": "media/s-frog/r2-v23/s-frog.rgb-alpha.mp4",
+      "videoSha256": "9876ecf4efc7db3270d8966ffa806515a937b9a8194242abfafc09a7e12071e7",
+      "imageSha256": "4aaf915d41eb2355bf0b03ff8b4f55209f417640c5aaaac6c1df2e0e10ca93ee",
+      "imageBytes": 14008
     },
     "s-kneel-hipflex": {
-      "videoPath": "media/s-kneel-hipflex/r2-v18/s-kneel-hipflex.rgb-alpha.mp4",
-      "videoSha256": "6a931a7f37052ed9099641f7480c0de1a2b84ac1ff6d9ac9330cbd0f3c2c2514",
-      "imageSha256": "b12d83f88cfe62438d4df4e98cc87705dba58b5f620abb2ec81b4d4511794b82",
-      "imageBytes": 17114
+      "videoPath": "media/s-kneel-hipflex/r2-v23/s-kneel-hipflex.rgb-alpha.mp4",
+      "videoSha256": "fc7a26bb25325916c98d09eea79805a5be7f6a140c38d46270fb46221ca93136",
+      "imageSha256": "1d8bb31cc1b51bc8c0e3da27ce1005a55aad0ab5f44124f4d1743edf49cb9810",
+      "imageBytes": 17144
     },
     "s-lizard": {
-      "videoPath": "media/s-lizard/r2-v18/s-lizard.rgb-alpha.mp4",
-      "videoSha256": "e308087325db13444e790fccc295dd648790dcbb004aff9cec1e4433a743be09",
-      "imageSha256": "9bd0f45c76e08ef99da865cd9ffda51d1c48adf8929042e854cbf2b42c866b24",
-      "imageBytes": 20206
+      "videoPath": "media/s-lizard/r2-v24/s-lizard.rgb-alpha.mp4",
+      "videoSha256": "b8e73132e858f08dad9ae9324bedac0e773e8f5146be71bdfae8849a15241e93",
+      "imageSha256": "37e462dda1c8ae60159adbbdc750ca937a6c1ae0ad69d42af6eafebb630b01f6",
+      "imageBytes": 20156
     },
     "s-pigeon": {
-      "videoPath": "media/s-pigeon/r2-v18/s-pigeon.rgb-alpha.mp4",
-      "videoSha256": "4834f5fe9b29c3809597b9c19d37de26c1c9b2d51f65a50002380afcd2070ff1",
-      "imageSha256": "143bbed81347d9b88c465f0d243bf1a8c6e84a0689801d03a2fd1cff097733cc",
-      "imageBytes": 18244
+      "videoPath": "media/s-pigeon/r2-v23/s-pigeon.rgb-alpha.mp4",
+      "videoSha256": "460b648caa9a1af72b9bb03d8aadbfd1b8c97e17f4dd19b8892e82f0b1dce357",
+      "imageSha256": "1feab0bd2a5be5014f16f2b276b8063c118c8049782986712f4f0d61bffcf37d",
+      "imageBytes": 18206
     },
     "s-seated-fold": {
-      "videoPath": "media/s-seated-fold/r2-v18/s-seated-fold.rgb-alpha.mp4",
-      "videoSha256": "2525ee97331c807a03355233d9b4307ec07ec1cb3fd4e4930496bbe94ccdd07c",
-      "imageSha256": "ad8da36a816120103436ef3ed1e2c181d25b8469bdec25b52a22294c6012062e",
-      "imageBytes": 15420
+      "videoPath": "media/s-seated-fold/r2-v24/s-seated-fold.rgb-alpha.mp4",
+      "videoSha256": "c7d2efdee3756b8c420fad1b6f1767721e6b32adb648c1f291055efa9a938360",
+      "imageSha256": "5da7f725600067c96ab59f8b95f8f7ec9f5d3e8e5b406ed0e7fba5d42d5a6945",
+      "imageBytes": 15266
     },
     "scapular-A": {
       "videoPath": "media/scapular-A/r2-v18/scapular-A.rgb-alpha.mp4",
@@ -1344,16 +1344,16 @@
       "imageBytes": 13130
     },
     "scapular-B": {
-      "videoPath": "media/scapular-B/r2-v18/scapular-B.rgb-alpha.mp4",
-      "videoSha256": "e0ea76cb98afe6916a87371ffff50014c287a39e8dd55c748613b2de444a081c",
-      "imageSha256": "59c611b16db4a97ae4bae231f1a0e7b619c51009b1461cb31836f8adc8588fe6",
-      "imageBytes": 20212
+      "videoPath": "media/scapular-B/r2-v24/scapular-B.rgb-alpha.mp4",
+      "videoSha256": "6b29b2ac22b6fc9b97d5f6191f1d1bed40688ebe3de37903dd01dbd6be4ec9fd",
+      "imageSha256": "3ba21d8ef540708236d866439f94ca43998d067ea7534b84da9eaa049c16b0ec",
+      "imageBytes": 19322
     },
     "serratus-A": {
-      "videoPath": "media/serratus-A/r2-v18/serratus-A.rgb-alpha.mp4",
-      "videoSha256": "659b4bff809739dcf191dd31f4b223b9dcdfb8f3d1a1fc2f113673b59e794348",
-      "imageSha256": "d31c3e638163307fa97ca15829ff89f2a6f24a70ebc0fa8f702b1e869d8191c8",
-      "imageBytes": 19514
+      "videoPath": "media/serratus-A/r2-v23/serratus-A.rgb-alpha.mp4",
+      "videoSha256": "b18ad7ba82be439f6c4a54a896ac0671b163da3679cc157d803c601837b53e05",
+      "imageSha256": "b3b62d73e420055168649a9a110db281cab30c7a9db54d6638a0d9677cca1009",
+      "imageBytes": 19556
     },
     "serratus-B": {
       "videoPath": "media/serratus-B/r2-v18/serratus-B.rgb-alpha.mp4",
@@ -1362,10 +1362,10 @@
       "imageBytes": 15352
     },
     "serratus-C": {
-      "videoPath": "media/serratus-C/r2-v18/serratus-C.rgb-alpha.mp4",
-      "videoSha256": "67b801792d812b9c071acc2ec4fda1acaeed27b24ded4a7e9725649051dd1bbc",
-      "imageSha256": "719617a6f20ec4aeaa3695a8b4954845f78e3633789f9e2a2c64631cfe34f6f4",
-      "imageBytes": 27316
+      "videoPath": "media/serratus-C/r2-v24/serratus-C.rgb-alpha.mp4",
+      "videoSha256": "d131fef5fca7e1e23173c6bb913f51d2d8ca624374cbee48eff23b8bd0443fd3",
+      "imageSha256": "7dc2da4f21e004f88aad2a745fc7fdf7e39f7c7a039008b978ced149c3631ead",
+      "imageBytes": 27590
     },
     "t-flare-side-hold": {
       "videoPath": "media/t-flare-side-hold/r2-v18/t-flare-side-hold.rgb-alpha.mp4",
@@ -1374,64 +1374,64 @@
       "imageBytes": 29466
     },
     "t-lsit-open-close": {
-      "videoPath": "media/t-lsit-open-close/r2-v18/t-lsit-open-close.rgb-alpha.mp4",
-      "videoSha256": "37628a08fad5e7ca3f89fa55780bb70d6c04579d3b3653d987871cb3afa6cf32",
-      "imageSha256": "71216f4a6c1b19edbefb6552df6ab479d68defad6cc7a023b3d8fbcc1c8b54e8",
-      "imageBytes": 22102
+      "videoPath": "media/t-lsit-open-close/r2-v24/t-lsit-open-close.rgb-alpha.mp4",
+      "videoSha256": "b2c11006e83bb121f367693cb3111cb193181884c7d5ac4fd85c49e17861504b",
+      "imageSha256": "4e15db235a7d39b159cef1c7aae7d15918af65bf390772494df016ff733a8bb2",
+      "imageBytes": 21094
     },
     "t-lsit-tuck": {
-      "videoPath": "media/t-lsit-tuck/r2-v18/t-lsit-tuck.rgb-alpha.mp4",
-      "videoSha256": "5aff91fba450ef8393d87e92d95d64b7d6f6cb5d05e05318f2087edc7486b016",
-      "imageSha256": "4d5ccb9c334b54a279265da2889fa3b96cfab9972e4e7f69c17d9ba2b69197e4",
-      "imageBytes": 23672
+      "videoPath": "media/t-lsit-tuck/r2-v24/t-lsit-tuck.rgb-alpha.mp4",
+      "videoSha256": "a54f0d0e76729059c7bdefb38bb3c391507c5869ec8381b43f0a379b697b5deb",
+      "imageSha256": "1e4edc68237b5270a5500df08e7bdde313cbdb5f956c7d00221045798bf04d0f",
+      "imageBytes": 23850
     },
     "t-lsit-vsit-circles": {
-      "videoPath": "media/t-lsit-vsit-circles/r2-v18/t-lsit-vsit-circles.rgb-alpha.mp4",
-      "videoSha256": "f24dafe7f7096faf93346d4b042259727b6a7955a6dbf2289457d3bce4406e46",
-      "imageSha256": "f35104dc1cde1fcbaec05aac5a44e2a5aaefd5ed625f4278d0d6ad9923635de5",
-      "imageBytes": 15828
+      "videoPath": "media/t-lsit-vsit-circles/r2-v24/t-lsit-vsit-circles.rgb-alpha.mp4",
+      "videoSha256": "75e84b8dbd3fff015d747dee0c6c3bbed9f04f3d8fe918ac9eeef487baec41ec",
+      "imageSha256": "0211b31895071695ed5f772ee1fa52890dfa0a6d86a65e143a4a138c136dfed8",
+      "imageBytes": 15086
     },
     "t-lsit-wide": {
-      "videoPath": "media/t-lsit-wide/r2-v18/t-lsit-wide.rgb-alpha.mp4",
-      "videoSha256": "52043e6efce13a73040a0c335a810e6074d4f7f3fc733b68cc1daa337402f214",
-      "imageSha256": "bcf68762775343ac296e5cdda14506febccb0d57ea1db6b2e6a7990fa53f87d9",
-      "imageBytes": 26634
+      "videoPath": "media/t-lsit-wide/r2-v24/t-lsit-wide.rgb-alpha.mp4",
+      "videoSha256": "9ae266ff2f8f00e2703a87b7a7cbe3dd97ebe50847d1ec1c3d8135b6adae6936",
+      "imageSha256": "fdff137b4f4663aa9128eb55f330d665b6f1e963d2dc13ac267649e34e303a19",
+      "imageBytes": 26986
     },
     "t-seated-straddle-ext": {
-      "videoPath": "media/t-seated-straddle-ext/r2-v18/t-seated-straddle-ext.rgb-alpha.mp4",
-      "videoSha256": "ddba72ff66fe9f1e747cf43a08170b2ce8796f302d6d521fb7ba8c6bb155010c",
-      "imageSha256": "568190eb5eff41cfcf66a845a4a6196485b4b0952ecb1fd40963f2317441eeda",
-      "imageBytes": 15462
+      "videoPath": "media/t-seated-straddle-ext/r2-v23/t-seated-straddle-ext.rgb-alpha.mp4",
+      "videoSha256": "63b549d9447831c8c2c82e6922d5260d5d8e51faeca3b8242ff4230f02fb9f6c",
+      "imageSha256": "61fed4b15775e9ea88ffe98c490fbe4471dab96f603f35a320bea185be18aef6",
+      "imageBytes": 15632
     },
     "t-seated-straddle-lift-1leg": {
-      "videoPath": "media/t-seated-straddle-lift-1leg/r2-v18/t-seated-straddle-lift-1leg.rgb-alpha.mp4",
-      "videoSha256": "6d9cd95ab998bab8f3f110dbc66ef4ecbe50ad456ca632c77ef3ebf19d0a353c",
-      "imageSha256": "83f9be6a10c814ee435de15f0ed732f74e5254392307ecd67f60eb8ef38f0ed6",
-      "imageBytes": 17596
+      "videoPath": "media/t-seated-straddle-lift-1leg/r2-v24/t-seated-straddle-lift-1leg.rgb-alpha.mp4",
+      "videoSha256": "b647775e8d4fad2de120c16868ea3299e6005cef29e8a3effd1b955108e10829",
+      "imageSha256": "071d704e2213c62e9e9bc55f87c61791dfe17a3c93414ee3feb01474c482a77e",
+      "imageBytes": 17556
     },
     "t-seated-straddle-lifts": {
-      "videoPath": "media/t-seated-straddle-lifts/r2-v18/t-seated-straddle-lifts.rgb-alpha.mp4",
-      "videoSha256": "55eae0d13b523c84bed1de19a0748041b190a86d000f223441323f6a7061f852",
-      "imageSha256": "dcc231d1869832ffb204ebf134bfd36cdcef1d89f1d786349defce916f96c2c3",
-      "imageBytes": 20068
+      "videoPath": "media/t-seated-straddle-lifts/r2-v23/t-seated-straddle-lifts.rgb-alpha.mp4",
+      "videoSha256": "bd4d677c16f03ec2a7dd312d7d2828c19e95e9b2aa4856010491deeec622bfb4",
+      "imageSha256": "65e495e9fb6c414317d2207f646810f31367ae53c9d10aec383521228444782a",
+      "imageBytes": 19798
     },
     "t-straddle-hold": {
-      "videoPath": "media/t-straddle-hold/r2-v18/t-straddle-hold.rgb-alpha.mp4",
-      "videoSha256": "a16c500399c3ea710f509b98cd193a6d21d7858ff8fde4b555c6bef0aecd75a1",
-      "imageSha256": "7c39d8f202f461d845967395a4fc9dd1496f99741e7537fe96568642cc05aecc",
-      "imageBytes": 18432
+      "videoPath": "media/t-straddle-hold/r2-v23/t-straddle-hold.rgb-alpha.mp4",
+      "videoSha256": "e2f3ce250e867ec02be2fa148b94b264ea03cf77d5fde3ffcdbc5db1625ffc43",
+      "imageSha256": "783c8f530a0155dd6569d83f50c8bfb153f788960aeab3cd44c025684551afd0",
+      "imageBytes": 18456
     },
     "t-tuck-planche": {
-      "videoPath": "media/t-tuck-planche/r2-v18/t-tuck-planche.rgb-alpha.mp4",
-      "videoSha256": "a637c5038c9fe7c75d801e2adcdb098f24120ee90a1c204c280833a618f72fea",
-      "imageSha256": "23c3c50bcd30524944765d3a7c0a5c9b713fece2e5d1b4d31be8b565f608ee0c",
-      "imageBytes": 22160
+      "videoPath": "media/t-tuck-planche/r2-v24/t-tuck-planche.rgb-alpha.mp4",
+      "videoSha256": "70c35e2063747b3869e0350becf651bdc5485f5f436a2ff63ffe42de44da63fe",
+      "imageSha256": "35b6fb433ab99f029cf105df2afb92317df8f588a8e14a25788b6180a1e52dd8",
+      "imageBytes": 22300
     },
     "t-vsit": {
-      "videoPath": "media/t-vsit/r2-v18/t-vsit.rgb-alpha.mp4",
-      "videoSha256": "e8b2ff13e22a1c20b6e27c85ba8a1b66b45e18c4811aa9f377d2ab2547fb2525",
-      "imageSha256": "19ea8d063624282e82bc460438c77b48a3d6aa1030b658a56715b442b2332405",
-      "imageBytes": 26114
+      "videoPath": "media/t-vsit/r2-v24/t-vsit.rgb-alpha.mp4",
+      "videoSha256": "5884bddfff5cd96406746584cbba02fc6e5796b9061453d40ed86e6b3ad4587d",
+      "imageSha256": "213d03304773ee6d6078a29ccc349eb35bb353c4408b99fb323d60e802304d8d",
+      "imageBytes": 25732
     },
     "triceps-A": {
       "videoPath": "media/triceps-A/r2-v18/triceps-A.rgb-alpha.mp4",
@@ -1440,28 +1440,28 @@
       "imageBytes": 21634
     },
     "triceps-B": {
-      "videoPath": "media/triceps-B/r2-v18/triceps-B.rgb-alpha.mp4",
-      "videoSha256": "284a3146414dfa2a6e6b945d431ecaf4eb66d48ce206f48a24dce3a880b296d7",
-      "imageSha256": "acac4167e72be4f28cb6f48ca58b14d0e7c8294918f1f572bc6ff48288afa7c2",
-      "imageBytes": 31330
+      "videoPath": "media/triceps-B/r2-v24/triceps-B.rgb-alpha.mp4",
+      "videoSha256": "9f4d2b3bfe2d7dcd1e38863dfe983e097da1b201e2e15d06ba372fc270e66cbf",
+      "imageSha256": "506e68626a51ff63365ebd4b6573b2d04132ff072b47e6a5e1716ca569a458ab",
+      "imageBytes": 31064
     },
     "triceps-C": {
-      "videoPath": "media/triceps-C/r2-v18/triceps-C.rgb-alpha.mp4",
-      "videoSha256": "158be180618198ceacfb388f827dce4f6e24d867ff0a1a93f7047051d92a6306",
-      "imageSha256": "31bccac5b1fa0e84a772c157a49d7e6048ec95efda5a47748c9b8663ac1de2da",
-      "imageBytes": 24616
+      "videoPath": "media/triceps-C/r2-v24/triceps-C.rgb-alpha.mp4",
+      "videoSha256": "5cd3bd95be8e5198f3c0a7307382fcc33a6bde6d8b2be3920d2f12e654c64659",
+      "imageSha256": "d4bced106574362c3144c72398cd2325fc4e237f59d955934b3440bfe5b03e2b",
+      "imageBytes": 24190
     },
     "w-bird-dog": {
-      "videoPath": "media/w-bird-dog/r2-v18/w-bird-dog.rgb-alpha.mp4",
-      "videoSha256": "fd71549d44f28b351a3d5bf46783e44b38dbf1a91c7e435c02e969133295bf7f",
-      "imageSha256": "5147e0199a5fde7e863f7640f9b2c06546e62b4954f0d2e75b6be583b26e7eca",
-      "imageBytes": 14726
+      "videoPath": "media/w-bird-dog/r2-v23/w-bird-dog.rgb-alpha.mp4",
+      "videoSha256": "81506949367906635d4c711c851c90e1912b0b3bdcdaae312824802a54844990",
+      "imageSha256": "795ecc5d7deebbc33f117f9e14454a48c2cafae969050388dd6f0285eb3dc05f",
+      "imageBytes": 14616
     },
     "w-chair-hip-thrust": {
-      "videoPath": "media/w-chair-hip-thrust/r2-v18/w-chair-hip-thrust.rgb-alpha.mp4",
-      "videoSha256": "0d6c09751db6ac9f95ddb45f9596916a133f9adbd935f4e53c6ddc7ba53e935e",
-      "imageSha256": "7f81444baeb0b1ff389b47eb6c639f117a0ae26c56a7593958b225d757929605",
-      "imageBytes": 24378
+      "videoPath": "media/w-chair-hip-thrust/r2-v24/w-chair-hip-thrust.rgb-alpha.mp4",
+      "videoSha256": "06c021df3aee3f8b00c478ba8ad9d92e3f8bf2fef9e8e0b34a5052d01e193f75",
+      "imageSha256": "5184fe095a2ca1ee59868ddac1c7a5ea94018b575757d6b51521409f30ce2ac0",
+      "imageBytes": 24582
     },
     "w-clamshell": {
       "videoPath": "media/w-clamshell/r2-v18/w-clamshell.rgb-alpha.mp4",
@@ -1470,10 +1470,10 @@
       "imageBytes": 19086
     },
     "w-dead-bug": {
-      "videoPath": "media/w-dead-bug/r2-v18/w-dead-bug.rgb-alpha.mp4",
-      "videoSha256": "dc615cfe08b7657d705009648d1d9499a2a2a3869251b3195a98b8f2e5092e8d",
-      "imageSha256": "2e670590004b8c1bf4dd4b2731412148f49aaab762ca56ae244924320c14b159",
-      "imageBytes": 15966
+      "videoPath": "media/w-dead-bug/r2-v23/w-dead-bug.rgb-alpha.mp4",
+      "videoSha256": "15883f17b32315cda47dcae1ae5af3fe23c8d9472281809beb9d7667d091218e",
+      "imageSha256": "fbf24c666e7d8402e24780c4a4bdd495eefb4d52624da05eef4b58d091000370",
+      "imageBytes": 16000
     },
     "w-feet-on-chair-bridge": {
       "videoPath": "media/w-feet-on-chair-bridge/r2-v18/w-feet-on-chair-bridge.rgb-alpha.mp4",
@@ -1482,10 +1482,10 @@
       "imageBytes": 20088
     },
     "w-fire-hydrant": {
-      "videoPath": "media/w-fire-hydrant/r2-v18/w-fire-hydrant.rgb-alpha.mp4",
-      "videoSha256": "cdd0917f3250ff47c2e8cda735fd536fb447961fb88c22ac9ada8a9778bca1a2",
-      "imageSha256": "431c3159b2823b2326d779bb435d6de6acdd22c6169242060c3a17fdadb83da2",
-      "imageBytes": 16956
+      "videoPath": "media/w-fire-hydrant/r2-v23/w-fire-hydrant.rgb-alpha.mp4",
+      "videoSha256": "c082976bd3d8ff717fa6b3a0abc3b0c88814c67a8462cfd2d4f43d1977f05f0e",
+      "imageSha256": "81bc2024f957add82734f3f3c12d507619a19a80f6751802fe7fd337779f22cb",
+      "imageBytes": 16796
     },
     "w-prone-swimmer": {
       "videoPath": "media/w-prone-swimmer/r2-v18/w-prone-swimmer.rgb-alpha.mp4",
@@ -1494,10 +1494,10 @@
       "imageBytes": 18510
     },
     "w-wall-sit": {
-      "videoPath": "media/w-wall-sit/r2-v18/w-wall-sit.rgb-alpha.mp4",
-      "videoSha256": "24839525fcad2c60fb1192be9af206b8b87833b56a9e26b8a3f5e53cb29d694b",
-      "imageSha256": "90e5d653414635fb09816fa94049b02ab4ade954ba93329a8b7aa1c76b3d5a5a",
-      "imageBytes": 18694
+      "videoPath": "media/w-wall-sit/r2-v23/w-wall-sit.rgb-alpha.mp4",
+      "videoSha256": "0375ae6c5b70b776eab0156f7bb51ffebc050afd6fb2d6b98c0fcd319644a89c",
+      "imageSha256": "001a586a88e748b61a542ddfaccd6b8984d43a4a7d57b1ceded983f5d3aadce3",
+      "imageBytes": 18688
     }
   }
 }

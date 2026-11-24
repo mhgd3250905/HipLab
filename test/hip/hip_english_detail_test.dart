@@ -306,12 +306,17 @@ void main() {
     const id = 's-kneel-hipflex';
     final initial = installPublicMediaFixture(sharedLibrary: true);
     final action = initial.catalog.tryGet(id)!;
-    final coverPath = action.cover.path.replaceFirst('/r2-v18/', '/r2-v19/');
+    const nextPack = 'r2-v25';
+    final revision = RegExp(r'/r2-v[0-9]+/');
+    final coverPath = action.cover.path.replaceFirst(revision, '/$nextPack/');
+    final coverUrl = trainer.PoseHubActionLibrary.mediaBaseUriFor(
+      initial.catalog,
+    ).resolve(coverPath);
     expect(coverPath, isNot(action.cover.path));
     final replacement = PublicMediaFixture(
       catalog: coach.PoseHubAppTestCatalog.fromJson({
         ...initial.catalog.raw,
-        'pack': 'r2-v19',
+        'pack': nextPack,
         'actions': [
           for (final entry in initial.catalog.allActions)
             if (entry.id == id)
@@ -322,9 +327,7 @@ void main() {
                   'cover': {
                     ...entry.cover.raw,
                     'path': coverPath,
-                    'downloadUrl': entry.cover.downloadUri
-                        .toString()
-                        .replaceFirst('/r2-v18/', '/r2-v19/'),
+                    'downloadUrl': coverUrl.toString(),
                   },
                 },
               }

@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
+
+HipLab **1.2.1+79 / 2079**，Android arm64 release 测试 APK，包名 com.ugk.hiplab，构建源 `23e53359c33a585d00c69811c90b5b11e36c0319`。四个 SDK 依赖解析为 `1.0.3`，固定到 SDK Draft PR #36 的 `c97e01b66c4faec4b61507fd2c439b29c495bf51`。APK 采用 dev 通道和与 2078 相同的测试签名。
+
+本机路径 `E:/AII-3D/hiplab-releases/sdk-v1.0.3-20261124/device-2079/hiplab-1.2.1+79-arm64-device-test-signed.apk`，59,468,854 字节，SHA-256 `13a490c933efe24f0e1e60772c415f9f5e09c2ff045a731e26c94892c5ece82e`。包内目录为 r2-v24，覆盖 285 条公共元数据，并携带 HipLab 248 个训练动作和 Thomas 自测演示对应的 747 张展示图。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+
 ## 2026-11-22 iOS Build 78
 
 HipLab **1.2.1 (78)**，Bundle ID `com.ugk.hipinterlude`，arm64 App Store 分发签名。归档源 `codex/ios-sdk-1.0.2@a59f847eb120098828125357b6c49de3c45b3f38`，SDK `ugk_trainer-v1.0.2` 解析为 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`。构建号按补充指令与 Android 对齐。

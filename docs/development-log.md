@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-24 HipLab r2-v24 dev 候选
+
+从 `9357246` 建立 `codex/sdk-v1.0.3`，固定 SDK Draft PR #36 的 `c97e01b`，将随包目录和 HipLab 展示素材对齐到 r2-v24。修正英语详情下载夹具和旧训练组的固定样本，交付 2079 dev 签名包。[版本台账](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+
 ## 2026-11-22 iOS Build 78
 
 按补充指令将 `codex/ios-align-2075@33f0220` 原样推送到同名远端分支，并改为 Draft PR #42 的基底。沿用合并 Android `codex/sdk-v1.0.2@1c54e9d` 的代码树，iOS 归档号改为 78，与 Android 的共用源码版本 `1.2.1+78` 对齐。[Draft PR #42](https://github.com/mhgd3250905/HipLab/pull/42) · [版本台账](version-ledger.md#2026-11-22-ios-build-78)

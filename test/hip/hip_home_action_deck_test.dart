@@ -3501,10 +3501,10 @@ void main() {
       height: side,
     );
     final contact = tester.getRect(shadow);
-    // r2-v18 frame-zero pelvis-circle alpha bounds: (206, 41, 418, 598).
-    expect(contact.width, closeTo(side * (418 - 206) / 640 * .6, .001));
+    // r2-v24 frame-zero pelvis-circle alpha bounds: (209, 42, 413, 598).
+    expect(contact.width, closeTo(side * (413 - 209) / 640 * .6, .001));
     expect(contact.height, 10);
-    expect(contact.center.dx, closeTo(art.left + side * 312 / 640, .001));
+    expect(contact.center.dx, closeTo(art.left + side * 311 / 640, .001));
     expect(contact.center.dy, closeTo(art.top + side * 598 / 640, .001));
 
     for (final withProp in [mat, chair]) {
