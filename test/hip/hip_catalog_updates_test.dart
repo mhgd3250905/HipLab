@@ -19,7 +19,7 @@ import 'hip_domain_test.dart' show loadContent, MemoryStorage;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('r2-v11 updates display assets once and relaunch reuses them', () async {
+  test('r2-v24 updates display assets once and relaunch reuses them', () async {
     final directory = await Directory('.dart_tool').createTemp('posehub-test-');
     addTearDown(() async {
       trainer.PoseHubActionLibrary.useVerifiedCache(null);
@@ -29,21 +29,50 @@ void main() {
     trainer.PoseHubCatalogStore openStore() =>
         trainer.createPoseHubCatalogFileStore('${directory.path}/catalog');
 
-    final catalogBytes = await File(hipPublicCatalogAsset).readAsBytes();
+    final bundledBytes = await File(hipPublicCatalogAsset).readAsBytes();
     final semanticsBytes = await File(hipPublicSemanticsAsset).readAsBytes();
+    final bundled = coach.PoseHubAppTestCatalog.fromBytes(
+      bundledBytes,
+      semanticCatalogBytes: semanticsBytes,
+    );
+    const pack = 'r2-v24';
+    expect(trainer.poseHubPackVersionOf(bundled), pack);
+    expect(hipBundledPoseHubPack, pack);
+    expect(trainer.PoseHubActionLibrary.packVersion, pack);
+    expect(coach.sha256Hex(bundledBytes), hipBundledPoseHubCatalogSha256);
+
+    // The server fixture serves the artwork HipLab ships for its own actions.
+    final actions = bundled.allActions
+        .where((action) => HipPublicMedia.coverAssetFor(action.id) != null)
+        .toList();
+    final media = actions.expand((action) => action.allMediaFiles);
+    final fixture = {
+      ...bundled.raw,
+      'actions': actions.map((action) => action.raw).toList(),
+      'totalCount': actions.length,
+      'readyCount': actions.length,
+      'pendingCount': 0,
+      'trainingSemantics': {
+        ...bundled.raw['trainingSemantics'] as Map<String, Object?>,
+        'definitionCompleteCount': actions.length,
+        'definitionCompleteIds': actions.map((action) => action.id).toList(),
+        'incompleteActionIds': const <String>[],
+      },
+      'mediaDistribution': {
+        ...bundled.raw['mediaDistribution'] as Map<String, Object?>,
+        'mediaFiles': media.length,
+        'mediaBytes': media.fold(0, (bytes, file) => bytes + file.bytes),
+      },
+    };
+    final catalogBytes = utf8.encode(jsonEncode(fixture));
     final published = coach.PoseHubAppTestCatalog.fromBytes(
       catalogBytes,
       semanticCatalogBytes: semanticsBytes,
     );
     final previous = coach.PoseHubAppTestCatalog.fromBytes(
-      utf8.encode(jsonEncode({...published.raw, 'pack': 'r2-v11'})),
+      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v23'})),
       semanticCatalogBytes: semanticsBytes,
     );
-    const pack = 'r2-v18';
-    expect(trainer.poseHubPackVersionOf(published), pack);
-    // HipLab ships its own offline catalog independently of the SDK baseline.
-    expect(hipBundledPoseHubPack, pack);
-    expect(coach.sha256Hex(catalogBytes), hipBundledPoseHubCatalogSha256);
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
     final catalog = pointer.resolve('../$pack/catalog.json');
     final mediaBase = trainer.PoseHubActionLibrary.mediaBaseUriFor(published);
@@ -158,8 +187,8 @@ void main() {
       final root = await Directory('.dart_tool').createTemp('posehub-dialog-');
       final bytes = await File(hipPublicCatalogAsset).readAsBytes();
       final baseline = await loadHipBundledPublicCatalog();
-      const nextPack = 'r2-v19';
-      final nextCatalog = pointer.resolve('../r2-v19/catalog.json');
+      const nextPack = 'r2-v25';
+      final nextCatalog = pointer.resolve('../$nextPack/catalog.json');
       final http = _CatalogFixtureHttp(pointer, {
         pointer: () async {
           final pack = hasNewerVersion ? nextPack : hipBundledPoseHubPack;
@@ -215,7 +244,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(PoseHubDisplayUpdateDialog), findsOneWidget);
-      expect(find.text('r2-v19'), findsOneWidget);
+      expect(find.text('r2-v25'), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       interruptDownload.complete();

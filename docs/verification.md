@@ -2,6 +2,26 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-11-25 iOS Build 79
+
+归档源 `dfae02bc96319ec8d60b815bac0262e6bb0edb36`。Flutter 3.44.7 的 `pub get --enforce-lockfile` 与 `analyze --no-pub` 通过，锁文件和实际加载的四个 SDK 包均为 `5570c93b1fd1573f59a18611ae2ffee3b482e860`。Flutter 全量 706 项通过、69 项条件跳过、0 失败。iOS 工程静态检查通过。
+
+Xcode 26.6 的 Release IPA 校验了 arm64、Bundle ID、`1.2.1 (79)`、分发描述文件、签名和 9 份隐私清单。归档前可用空间 38.53 GiB。
+
+Transporter 交付后，App Store Connect 回读 Build 79 已处理完成，`Internal Testing` 组已关联且状态为 `IN_BETA_TESTING`。App Store 分发侧栏和 App 审核历史均只显示 1.1.0，API 对 1.2.1 的商店版本查询为空。真机安装与实际内购待验证。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+
+## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
+
+Flutter 3.44.7 锁文件严格离线恢复通过。构建源 `23e5335` 静态分析 0 问题，单并发全量测试 704 通过、69 条件跳过、0 失败。干净的主线 `9357246` 与候选各单跑训练恢复文件，均为 4 项通过。
+
+r2-v24 的目录和语义数据逐字节匹配 SDK 提交，目录哈希与构建时的 dev 指针一致。验包核对 ABI、版本码、测试签名、16 KB 对齐、重签前后载荷、两份目录与 747 张范围内静态图。
+
+REDMI 在 VPN 关闭时同签覆盖安装 2079，设备上的 APK 哈希与交付包一致。冷启动弹窗显示 r2-v25，日志记录 `updated`。哑铃罗马尼亚硬拉、90/90 坐姿换髋和仰卧屈膝扭转均实际播放。仰卧屈膝扭转正式训练 20 秒，设备录音确认引导口令。
+
+英语详情测试直接用封面相对路径解析下载 URL。旧训练组恢复测试固定采用 `h-sleeper-stretch` 与 `scapular-C` 两个已移除动作。动态选样首次命中 `t-pushup-plus`，该动作在 r2-v23 与 r2-v24 都存在且在 HipLab 准入范围之外。恢复逻辑保留目录中已知的旧预览，播放入口单独校验准入。[包身份](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选)
+
+正式标签 `ugk_trainer-v1.0.3` 解析到 `5570c93b1fd1573f59a18611ae2ffee3b482e860`，SDK Git 树与 `c97e01b6` 一致。四个包及设置页提交号已同步。Flutter 3.44.7 严格离线锁文件校验通过，分析 0 问题，单并发全量测试 704 通过、69 条件跳过、0 失败。现有 2079 APK 对应上文的原构建源。[HipLab PR #43](https://github.com/mhgd3250905/HipLab/pull/43)
+
 ## 2026-11-22 iOS Build 78
 
 归档源 `a59f847eb120098828125357b6c49de3c45b3f38` 与 Build 77 的测试源相比仅有文档差异，应用源码、依赖锁和素材相同。该基线已有 Flutter 全量 706 项通过、69 项条件跳过，以及 SPM 和 CocoaPods 的 iOS 26.5 原生测试各 1 项通过。`r2-v23` 的 iOS 冷启动持久化证据见 [Build 77 验证](#2026-11-22-ios-build-77)。

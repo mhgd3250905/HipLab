@@ -71,10 +71,10 @@ void main() {
   test(
     'all 248 public training actions survive durable restore and execution',
     () {
-      expect(catalog.length, 249);
+      expect(catalog.length, 285);
       expect(builder.rhythms.keys.toSet(), catalog.ids.toSet());
       final trainingActions = catalog.drills
-          .where((action) => !assessmentOnlyDrills.contains(action.id))
+          .where((action) => inSdkLibrary(content, action.id))
           .toList();
       expect(trainingActions, hasLength(248));
       var actionsOutsideLegacy = 0;
@@ -125,18 +125,14 @@ void main() {
   );
 
   test('unadmitted actions cannot restore a playable SDK preview or plan', () {
-    // r2-v11 has no pending rows; r1-v3 ids it removed stand in as the
-    // unadmitted ids a stale saved payload can still carry.
+    // These fixed removed IDs model saved previews whose actions are unknown.
     expect(pack.pendingActions, isEmpty);
     const removed = ['h-sleeper-stretch', 'scapular-C'];
     for (final id in removed) {
       expect(pack.tryGet(id), isNull, reason: id);
     }
     final complete = _defaultItem(catalog.drills.first);
-    for (final partial in [
-      ...pack.pendingActions.map((action) => action.id),
-      ...removed,
-    ].map((id) => (id: id))) {
+    for (final partial in removed.map((id) => (id: id))) {
       // Deliberately substitute an unadmitted id into otherwise valid plan
       // data. This models an incompatible/malicious saved payload, not a dose
       // definition for the incomplete action.

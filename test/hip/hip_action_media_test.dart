@@ -5,10 +5,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hiplab/hip/data/hip_action_scope.dart';
 import 'package:hiplab/hip/domain/hip_action_media.dart';
 import 'package:hiplab/hip/ui/hip_theme.dart';
 
 void main() {
+  final bundledIds = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
   final manifest =
       jsonDecode(File(HipActionMedia.assetPath).readAsStringSync())
           as Map<String, dynamic>;
@@ -41,13 +43,13 @@ void main() {
     }
   });
 
-  test('r2-v18 covers and thumbnails match the pinned public catalog', () {
+  test('r2-v24 covers and thumbnails match the pinned public catalog', () {
     final catalogBytes = File(
       'assets/public_media/catalog.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(catalogBytes),
-      '1de7303f94fe0441ed4d006d4a4aa7ceac0e160b1c2527ae0f875b112bb52203',
+      '71d0ba0ce429ee90dcbdc329758da3bf1345b012637b84f2f3bc07adbf4a8f4f',
     );
     final catalog = jsonDecode(utf8.decode(catalogBytes)) as Map;
     final semantics = catalog['semanticCatalog'] as Map;
@@ -59,11 +61,11 @@ void main() {
     final actions = {
       for (final action in catalog['actions'] as List) action['id']: action,
     };
-    for (final id in actions.keys) {
+    for (final id in bundledIds) {
       final files = actions[id]['files'] as Map;
       for (final kind in ['cover', 'thumbnail']) {
         final entry = files[kind] as Map;
-        final path = 'assets/public_posters/r2-v18/$kind/$id.webp';
+        final path = 'assets/public_posters/r2-v24/$kind/$id.webp';
         final bytes = File(path).readAsBytesSync();
         expect(bytes.length, entry['bytes'], reason: path);
         expect(_sha256Hex(bytes), entry['sha256'], reason: path);
@@ -73,13 +75,13 @@ void main() {
     }
   });
 
-  test('standing frames match the bundled SDK r2-v18 index and video', () {
+  test('standing frames match the scoped r2-v24 index and source video', () {
     final indexBytes = File(
       'assets/public_posters/standing-index.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(indexBytes),
-      '4f87a641321e5e3aaa85091f0370441b0ead27ac4a0a8f19701a21aadb77a79c',
+      'fa2f9825372e9de054865e7c8dbb1f5e0d7068d57f766a39ecfbe0473eaa03d8',
     );
     final index = jsonDecode(utf8.decode(indexBytes)) as Map;
     final standing = (index['actions'] as Map).cast<String, Map>();
@@ -96,9 +98,9 @@ void main() {
         .map((f) => f.uri.pathSegments.last)
         .where((name) => name.endsWith('.webp'))
         .toSet();
-    expect(index['pack'], 'r2-v18');
-    expect(standing.keys.toSet(), videos.keys.toSet());
-    expect(bundled, {for (final id in videos.keys) '$id.webp'});
+    expect(index['pack'], 'r2-v24');
+    expect(standing.keys.toSet(), bundledIds);
+    expect(bundled, {for (final id in bundledIds) '$id.webp'});
     for (final entry in standing.entries) {
       final id = entry.key;
       final image = entry.value;
