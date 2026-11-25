@@ -6,7 +6,11 @@
 
 HipLab **1.2.1 (79)**，Bundle ID `com.ugk.hipinterlude`，arm64 App Store 分发签名。归档源 `codex/ios-sdk-1.0.3@dfae02bc96319ec8d60b815bac0262e6bb0edb36`，iOS 基线 `fba8a611`，Android 合并基线 `6922421c`。四个 SDK 包为 `ugk_trainer-v1.0.3@5570c93b1fd1573f59a18611ae2ffee3b482e860`。
 
-签名 IPA 为 46,251,866 字节，SHA-256 `70946ba6b710c6f6fa04dd4c00e6f57f75f5bdb6ba3bba4756bb63ec02211d4b`。按可供 App Store 分发的选项导出，归档和 IPA 保存在 `build/delivery/79/`。本次 Xcode 上传返回 `Failed to Use Accounts`，App Store Connect 回读无 Build 79。[验证台账](verification.md#2026-11-25-ios-build-79)
+签名 IPA 为 46,251,866 字节，SHA-256 `70946ba6b710c6f6fa04dd4c00e6f57f75f5bdb6ba3bba4756bb63ec02211d4b`。按可供 App Store 分发的选项导出，归档和 IPA 保存在 `build/delivery/79/`。首次 Xcode 上传返回 `Failed to Use Accounts`，当时 App Store Connect 回读无 Build 79。2026-11-25 08:06，通过 Transporter 交付同一份已验签 IPA。Apple 回执警告 90725，提示 2027 年 4 月起须使用 iOS 27 SDK 或更高版本。[验证台账](verification.md#2026-11-25-ios-build-79)
+
+App Store Connect 处理状态为 `VALID`，构建类型为 `APP_STORE_ELIGIBLE`。已将 Build 79 加入 `Internal Testing`，读回组内关联及 `IN_BETA_TESTING` 状态。
+
+App Store Connect 分发与审核历史均只列出 **1.1.0 (61)**，其已过审并等待开发者手动发布。**1.2.1** 无 App Store 版本或送审记录，分发页无新增 iOS 版本入口。现有商店版本未作更改。[App 审核](https://appstoreconnect.apple.com/apps/6806806172/distribution/reviewsubmissions)
 
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 

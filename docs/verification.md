@@ -6,7 +6,9 @@
 
 归档源 `dfae02bc96319ec8d60b815bac0262e6bb0edb36`。Flutter 3.44.7 的 `pub get --enforce-lockfile` 与 `analyze --no-pub` 通过，锁文件和实际加载的四个 SDK 包均为 `5570c93b1fd1573f59a18611ae2ffee3b482e860`。Flutter 全量 706 项通过、69 项条件跳过、0 失败。iOS 工程静态检查通过。
 
-Xcode 26.6 的 Release IPA 校验了 arm64、Bundle ID、`1.2.1 (79)`、分发描述文件、签名和 9 份隐私清单。归档前可用空间 38.53 GiB。真机安装与实际内购待验证。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+Xcode 26.6 的 Release IPA 校验了 arm64、Bundle ID、`1.2.1 (79)`、分发描述文件、签名和 9 份隐私清单。归档前可用空间 38.53 GiB。
+
+Transporter 交付后，App Store Connect 回读 Build 79 已处理完成，`Internal Testing` 组已关联且状态为 `IN_BETA_TESTING`。App Store 分发侧栏和 App 审核历史均只显示 1.1.0，API 对 1.2.1 的商店版本查询为空。真机安装与实际内购待验证。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
 
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 

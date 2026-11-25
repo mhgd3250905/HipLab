@@ -2,7 +2,7 @@
 
 ## 2026-11-25 iOS Build 79
 
-从 `codex/ios-align-2075@fba8a611` 建立 `codex/ios-sdk-1.0.3`，合并 `main@6922421c`。本次冲突仅在四份台账，合并保留两边记录。iOS 工程和 iOS 会员配置沿用原基线，四个 SDK 包随主线固定到 `ugk_trainer-v1.0.3@5570c93b`。已签名归档并验包。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+从 `codex/ios-align-2075@fba8a611` 建立 `codex/ios-sdk-1.0.3`，合并 `main@6922421c`。本次冲突仅在四份台账，合并保留两边记录。iOS 工程和 iOS 会员配置沿用原基线，四个 SDK 包随主线固定到 `ugk_trainer-v1.0.3@5570c93b`。已签名归档并验包。同一 IPA 通过 Transporter 交付，已分发到 TestFlight 的 `Internal Testing` 组。App Store 当前版本 1.1.0 已过审、等待手动发布，1.2.1 尚无版本记录。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
 
 ## 2026-11-24 HipLab r2-v24 dev 候选
 

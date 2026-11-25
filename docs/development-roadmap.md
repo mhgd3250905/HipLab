@@ -7,7 +7,7 @@
 
 ## 继续跟踪
 
-- iOS **1.2.1 (79)** 已签名归档并完成验包，等待恢复 Xcode 账号认证后上传 App Store Connect。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
+- iOS **1.2.1 (79)** 已通过 Transporter 交付，`Internal Testing` 组正在测试，待 iPhone 真机验收。App Store 送审待处理当前已过审、等待开发者发布的 **1.1.0 (61)**。[版本台账](version-ledger.md#2026-11-25-ios-build-79)
 - Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。`ugk_trainer-v1.0.3` 随 PR #43 合入 main。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
 
 - iOS **1.2.1 (78)** 可从 TestFlight 的 `Internal Testing` 安装，待 iPhone 真机验收。[渠道回执](version-ledger.md#2026-11-22-ios-build-78)
