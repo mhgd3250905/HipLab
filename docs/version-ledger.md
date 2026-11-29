@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-11-29 Play 隐私政策网址整改
+
+2026-11-29 19:00（北京时间），Play 的 HipLab（`com.ugk.hiplab`）将隐私政策网址从 `https://mhgd3250905.github.io/HipLab/` 改为 `https://hiplab-privacy.pages.dev/`。提交 #6 仅含该项，回读状态为「审核中」。[公开隐私政策](https://hiplab-privacy.pages.dev/) · [Play 提交 #6（需登录）](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/6/details)
+
+Android 应用内网址在 `codex/privacy-pages-20261129` 改好，随下一版 App 生效。本轮没有出包或上传版本。
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 HipLab **1.2.1+79 / 2079**，Android arm64 release 测试 APK，包名 com.ugk.hiplab，构建源 `23e53359c33a585d00c69811c90b5b11e36c0319`。四个 SDK 依赖解析为 `1.0.3`，固定到 SDK Draft PR #36 的 `c97e01b66c4faec4b61507fd2c439b29c495bf51`。APK 采用 dev 通道和与 2078 相同的测试签名。

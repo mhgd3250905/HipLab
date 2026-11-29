@@ -7,6 +7,8 @@
 
 ## 继续跟踪
 
+- HipLab 隐私政策网址整改已送审，等待 Play 复核。Android 应用内网址随下一版更新。[提交记录](version-ledger.md#2026-11-29-play-隐私政策网址整改)
+
 - Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。HipLab 候选已切到 SDK 正式标签 `ugk_trainer-v1.0.3`，等待 PR #43 审阅。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
 
 - Android **1.2.1+78 / 2078** 的 SDK 1.0.2 升级候选已完成软件和真机检查，等待 Draft PR 审阅与用户验收。[验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
