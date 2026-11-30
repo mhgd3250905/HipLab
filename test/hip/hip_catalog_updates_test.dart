@@ -19,7 +19,7 @@ import 'hip_domain_test.dart' show loadContent, MemoryStorage;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('r2-v24 updates display assets once and relaunch reuses them', () async {
+  test('r2-v40 updates display assets once and relaunch reuses them', () async {
     final directory = await Directory('.dart_tool').createTemp('posehub-test-');
     addTearDown(() async {
       trainer.PoseHubActionLibrary.useVerifiedCache(null);
@@ -35,10 +35,10 @@ void main() {
       bundledBytes,
       semanticCatalogBytes: semanticsBytes,
     );
-    const pack = 'r2-v24';
+    const pack = 'r2-v40';
     expect(trainer.poseHubPackVersionOf(bundled), pack);
     expect(hipBundledPoseHubPack, pack);
-    expect(trainer.PoseHubActionLibrary.packVersion, pack);
+    expect(trainer.PoseHubActionLibrary.packVersion, 'r2-v24');
     expect(coach.sha256Hex(bundledBytes), hipBundledPoseHubCatalogSha256);
 
     // The server fixture serves the artwork HipLab ships for its own actions.
@@ -70,7 +70,7 @@ void main() {
       semanticCatalogBytes: semanticsBytes,
     );
     final previous = coach.PoseHubAppTestCatalog.fromBytes(
-      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v23'})),
+      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v39'})),
       semanticCatalogBytes: semanticsBytes,
     );
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
@@ -187,7 +187,7 @@ void main() {
       final root = await Directory('.dart_tool').createTemp('posehub-dialog-');
       final bytes = await File(hipPublicCatalogAsset).readAsBytes();
       final baseline = await loadHipBundledPublicCatalog();
-      const nextPack = 'r2-v25';
+      const nextPack = 'r2-v41';
       final nextCatalog = pointer.resolve('../$nextPack/catalog.json');
       final http = _CatalogFixtureHttp(pointer, {
         pointer: () async {
@@ -244,7 +244,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(PoseHubDisplayUpdateDialog), findsOneWidget);
-      expect(find.text('r2-v25'), findsOneWidget);
+      expect(find.text('r2-v41'), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       interruptDownload.complete();

@@ -43,13 +43,13 @@ void main() {
     }
   });
 
-  test('r2-v24 covers and thumbnails match the pinned public catalog', () {
+  test('r2-v40 covers and thumbnails match the pinned public catalog', () {
     final catalogBytes = File(
       'assets/public_media/catalog.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(catalogBytes),
-      '71d0ba0ce429ee90dcbdc329758da3bf1345b012637b84f2f3bc07adbf4a8f4f',
+      '46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172',
     );
     final catalog = jsonDecode(utf8.decode(catalogBytes)) as Map;
     final semantics = catalog['semanticCatalog'] as Map;
@@ -65,7 +65,7 @@ void main() {
       final files = actions[id]['files'] as Map;
       for (final kind in ['cover', 'thumbnail']) {
         final entry = files[kind] as Map;
-        final path = 'assets/public_posters/r2-v24/$kind/$id.webp';
+        final path = 'assets/public_posters/r2-v40/$kind/$id.webp';
         final bytes = File(path).readAsBytesSync();
         expect(bytes.length, entry['bytes'], reason: path);
         expect(_sha256Hex(bytes), entry['sha256'], reason: path);
@@ -75,13 +75,13 @@ void main() {
     }
   });
 
-  test('standing frames match the scoped r2-v24 index and source video', () {
+  test('standing frames match the scoped r2-v40 index and source video', () {
     final indexBytes = File(
       'assets/public_posters/standing-index.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(indexBytes),
-      'fa2f9825372e9de054865e7c8dbb1f5e0d7068d57f766a39ecfbe0473eaa03d8',
+      'ea255074ce826b156be13e149aeb669a155084bfa8e965b272f6364a51573e92',
     );
     final index = jsonDecode(utf8.decode(indexBytes)) as Map;
     final standing = (index['actions'] as Map).cast<String, Map>();
@@ -98,7 +98,7 @@ void main() {
         .map((f) => f.uri.pathSegments.last)
         .where((name) => name.endsWith('.webp'))
         .toSet();
-    expect(index['pack'], 'r2-v24');
+    expect(index['pack'], 'r2-v40');
     expect(standing.keys.toSet(), bundledIds);
     expect(bundled, {for (final id in bundledIds) '$id.webp'});
     for (final entry in standing.entries) {

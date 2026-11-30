@@ -306,7 +306,7 @@ void main() {
     const id = 's-kneel-hipflex';
     final initial = installPublicMediaFixture(sharedLibrary: true);
     final action = initial.catalog.tryGet(id)!;
-    const nextPack = 'r2-v25';
+    const nextPack = 'r2-v41';
     final revision = RegExp(r'/r2-v[0-9]+/');
     final coverPath = action.cover.path.replaceFirst(revision, '/$nextPack/');
     final coverUrl = trainer.PoseHubActionLibrary.mediaBaseUriFor(

@@ -76,8 +76,10 @@ void main() {
   tearDownAll(() => HipPublicMedia.current?.repository.dispose());
 
   test('one fixed list admits the 248 training actions to Coach', () {
-    expect(pack.allActions, hasLength(285));
-    expect(pack.pendingActions, isEmpty);
+    expect(pack.allActions, hasLength(300));
+    expect(pack.pendingActions.map((action) => action.id), [
+      'breaking-airflare',
+    ]);
     expect(hiplabCoachAuthorizedActionIds, hasLength(248));
     expect(
       coach.computeAllowlistSha256(hiplabCoachAuthorizedActionIds),
@@ -88,7 +90,7 @@ void main() {
         .toSet();
     expect(complete.containsAll(hiplabCoachAuthorizedActionIds), isTrue);
     final outside = complete.difference(hiplabCoachAuthorizedActionIds);
-    expect(outside, hasLength(37));
+    expect(outside, hasLength(51));
     expect(outside, contains('n-thomas-test'));
     expect(catalog.ids.toSet(), complete);
     expect(catalog.problems, isEmpty);
@@ -157,7 +159,10 @@ void main() {
 
   test('metadata and authored execution cadence are preserved', () {
     final source = pack.toAiCatalog();
-    expect(rhythms.keys.toSet(), pack.allActions.map((a) => a.id).toSet());
+    expect(
+      rhythms.keys.toSet(),
+      source.drills.map((drill) => drill.id).toSet(),
+    );
     var authored = 0;
     for (final drill in source.drills) {
       final projected = catalog[drill.id]!;
@@ -202,7 +207,7 @@ void main() {
         );
       }
     }
-    expect(authored, pack.allActions.length);
+    expect(authored, source.drills.length);
     // With no defaultDose hold override, use the signed execution phase.
     double holdPhase(String id) =>
         rhythms[id]!.phases.firstWhere((p) => p.id == 'hold').seconds;

@@ -71,7 +71,7 @@ void main() {
   test(
     'all 248 public training actions survive durable restore and execution',
     () {
-      expect(catalog.length, 285);
+      expect(catalog.length, 299);
       expect(builder.rhythms.keys.toSet(), catalog.ids.toSet());
       final trainingActions = catalog.drills
           .where((action) => inSdkLibrary(content, action.id))
@@ -126,7 +126,9 @@ void main() {
 
   test('unadmitted actions cannot restore a playable SDK preview or plan', () {
     // These fixed removed IDs model saved previews whose actions are unknown.
-    expect(pack.pendingActions, isEmpty);
+    expect(pack.pendingActions.map((action) => action.id), [
+      'breaking-airflare',
+    ]);
     const removed = ['h-sleeper-stretch', 'scapular-C'];
     for (final id in removed) {
       expect(pack.tryGet(id), isNull, reason: id);

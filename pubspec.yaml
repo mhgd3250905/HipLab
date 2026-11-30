@@ -91,8 +91,8 @@ flutter:
     - assets/public_media/
     - assets/public_media/catalog/
     - assets/public_posters/
-    - assets/public_posters/r2-v24/cover/
-    - assets/public_posters/r2-v24/thumbnail/
+    - assets/public_posters/r2-v40/cover/
+    - assets/public_posters/r2-v40/thumbnail/
     - assets/voice/
     - assets/voice/zh/
     - assets/voice/en/

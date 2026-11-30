@@ -53,21 +53,21 @@ void main() {
     expect(pubspec, isNot(contains('- assets/drill_media/')));
     expect(pubspec, contains('- assets/public_media/'));
     expect(pubspec, contains('- assets/public_posters/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v24/cover/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v24/thumbnail/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v40/cover/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v40/thumbnail/'));
   });
 
-  test('r2-v24 artwork covers the 248-action library and assessment demo', () {
+  test('r2-v40 artwork covers the 248-action library and assessment demo', () {
     final expected = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
-    expect(publicCatalog['pack'], 'r2-v24');
-    expect(actions, hasLength(285));
+    expect(publicCatalog['pack'], 'r2-v40');
+    expect(actions, hasLength(300));
     expect(hiplabCoachAuthorizedActionIds, hasLength(248));
     for (final id in expected) {
       expect(actions[id]?['trainingDefinitionComplete'], isTrue, reason: id);
     }
     expect(hiplabCoachAuthorizedActionIds, isNot(contains('n-thomas-test')));
     for (final kind in ['cover', 'thumbnail']) {
-      final bundled = Directory('assets/public_posters/r2-v24/$kind')
+      final bundled = Directory('assets/public_posters/r2-v40/$kind')
           .listSync()
           .whereType<File>()
           .map((file) => file.uri.pathSegments.last)

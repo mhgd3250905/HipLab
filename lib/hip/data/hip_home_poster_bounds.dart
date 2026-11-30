@@ -53,10 +53,10 @@ const homeContactShadowBounds = <String, Rect>{
     0.898438,
   ),
   'assets/public_posters/h-good-morning.webp': Rect.fromLTRB(
-    0.368750,
+    0.376563,
     0.065625,
-    0.718750,
-    0.935937,
+    0.717187,
+    0.973437,
   ),
   'assets/public_posters/h-half-kneeling-quad-stretch.webp': Rect.fromLTRB(
     0.114062,
@@ -143,9 +143,9 @@ const homeContactShadowBounds = <String, Rect>{
     0.931250,
   ),
   'assets/public_posters/h-sumo-pry.webp': Rect.fromLTRB(
-    0.243750,
+    0.242188,
     0.065625,
-    0.756250,
+    0.759375,
     0.934375,
   ),
   'assets/public_posters/h-supine-cactus-chest.webp': Rect.fromLTRB(
@@ -155,10 +155,10 @@ const homeContactShadowBounds = <String, Rect>{
     0.685937,
   ),
   'assets/public_posters/h-unsupported-star-reach-native.webp': Rect.fromLTRB(
-    0.282813,
+    0.298438,
     0.065625,
-    0.720313,
-    0.896875,
+    0.662500,
+    0.917188,
   ),
   'assets/public_posters/hamstrings-A.webp': Rect.fromLTRB(
     0.364063,
@@ -197,8 +197,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.828125,
   ),
   'assets/public_posters/t-lsit-vsit-circles.webp': Rect.fromLTRB(
-    0.287500,
-    0.275000,
+    0.285938,
+    0.276562,
     0.710938,
     0.800000,
   ),
@@ -216,8 +216,8 @@ const homeContactShadowBounds = <String, Rect>{
   ),
   'assets/public_posters/t-seated-straddle-lifts.webp': Rect.fromLTRB(
     0.081250,
-    0.240625,
-    0.932813,
+    0.242188,
+    0.931250,
     0.767188,
   ),
   'assets/public_posters/t-straddle-hold.webp': Rect.fromLTRB(
@@ -233,7 +233,7 @@ const homeContactShadowBounds = <String, Rect>{
     0.800000,
   ),
   'assets/public_posters/t-vsit.webp': Rect.fromLTRB(
-    0.064062,
+    0.065625,
     0.123438,
     0.932813,
     0.876563,
