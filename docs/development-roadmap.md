@@ -7,11 +7,11 @@
 
 ## 继续跟踪
 
-- Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。HipLab 候选已切到 SDK 正式标签 `ugk_trainer-v1.0.3`，等待 PR #43 审阅。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
+- Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。SDK 正式标签 `ugk_trainer-v1.0.3` 已随 PR #43 合入 main，后续 r2-v40 版本沿用该 SDK。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
 
 - Android **1.2.1+78 / 2078** 的 SDK 1.0.2 升级候选已完成软件和真机检查，等待 Draft PR 审阅与用户验收。[验证台账](verification.md#2026-11-22-android-2078-sdk-升级候选)
 
-- Android Play Alpha 目标包、正式版权限申请，以及 iOS 审核与 TestFlight 各自按控制台的最新证据登记。[渠道回执](version-ledger.md#2026-11-15-至-17-商店渠道回执)
+- Android Play Alpha **1.2.2 (80)** 已提交审核，跟踪提交 #7 的审核结果。[Play 回执](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/7/details) · [渠道台账](version-ledger.md#2026-12-01-android-80-alpha)
 - iOS 透明示范视频候选截至 2026-11-19 仍在 Draft PR #38。Build 70 的原机结果和 Build 71 的软件验证按各自构建记录。[iOS 候选](https://github.com/mhgd3250905/HipLab/pull/38)
 - 购买、恢复购买和会员 AI 的端到端验收按平台追踪。iOS AI 首次拒绝、同意、撤回和重新同意以对应真机结果为准。[Android 会员接入](android-membership-2026-11-11.md) · [AI 同意验证](verification.md#2026-11-12-首次-ai-数据共享同意-68-候选)
 

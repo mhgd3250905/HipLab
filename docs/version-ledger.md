@@ -2,6 +2,14 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-01 Android 80 Alpha
+
+HipLab **1.2.2+80**（Play 版本码 **80**），应用 ID `com.ugk.hiplab`。从 `main@6922421c804f5ac2e8570b4367545fc5886edc57` 快进合入 r2-v40 素材提交 `41a64392e8f0c2b9c1c669049d2b761b26b90fd9`，正式签名 AAB 构建源为 `16e17bfe307ca296e9c7763575bf52e7ef23933e`。展示资源使用 stable 渠道，四个 SDK 依赖继续固定到 `ugk_trainer-v1.0.3`（`5570c93b`）。
+
+AAB 为 `E:/AII-3D/hiplab-releases/r2-v40-alpha-20261201/hiplab-1.2.2+80-stable-play-alpha.aab`，**103,041,611 字节**，SHA-256 `c0f069a53bef7866c6d7383dd694ffa32b215643410d75a1631f1c380a2b634f`。上传签名与 Alpha 版本码 70 一致。[构建与验包](verification.md#2026-12-01-android-80-alpha)
+
+2026-12-01 09:13（北京时间），现有封闭测试 Alpha 已提交唯一一项更改，Play 提交编号 **7**，回读状态为**审核中**。沿用原 Google 群组和 178 个国家/地区。简中版本说明为「内置动作库与封面更新到最新版本，离线也能直接看到全部动作」，并提供英文说明。[Play 提交详情](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/7/details)
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 HipLab **1.2.1+79 / 2079**，Android arm64 release 测试 APK，包名 com.ugk.hiplab，构建源 `23e53359c33a585d00c69811c90b5b11e36c0319`。四个 SDK 依赖解析为 `1.0.3`，固定到 SDK Draft PR #36 的 `c97e01b66c4faec4b61507fd2c439b29c495bf51`。APK 采用 dev 通道和与 2078 相同的测试签名。

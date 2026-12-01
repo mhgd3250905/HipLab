@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 HipLab r2-v40 Alpha 送审
+
+将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。封闭测试 Alpha 提交 #7，状态为审核中。[版本台账](version-ledger.md#2026-12-01-android-80-alpha) · [验证台账](verification.md#2026-12-01-android-80-alpha)
+
 ## 2026-11-24 HipLab r2-v24 dev 候选
 
 从 `9357246` 建立 `codex/sdk-v1.0.3`，固定 SDK Draft PR #36 的 `c97e01b`，将随包目录和 HipLab 展示素材对齐到 r2-v24。修正英语详情下载夹具和旧训练组的固定样本，交付 2079 dev 签名包。[版本台账](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)
