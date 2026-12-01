@@ -23,6 +23,12 @@ Android 送审时 Play 自管式发布已关闭。若维持该设置，Alpha 过
 
 Android 应用 ID 为 `com.ugk.hiplab`。AAB 路径为 `E:/AII-3D/hiplab-releases/r2-v40-alpha-20261201/hiplab-1.2.2+80-stable-play-alpha.aab`。上传签名与 Alpha 70 一致，展示资源走 stable，SDK 固定 `ugk_trainer-v1.0.3`（`5570c93b`）。简中更新说明为「内置动作库与封面更新到最新版本，离线也能直接看到全部动作」，同时提供英文说明。
 
+## 2026-11-29 Play 隐私政策网址整改
+
+2026-11-29 19:00（北京时间），Play 的 HipLab（`com.ugk.hiplab`）将隐私政策网址从 `https://mhgd3250905.github.io/HipLab/` 改为 `https://hiplab-privacy.pages.dev/`。提交 #6 仅含该项，回读状态为「审核中」。[公开隐私政策](https://hiplab-privacy.pages.dev/) · [Play 提交 #6（需登录）](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/6/details)
+
+Android 应用内网址在 `codex/privacy-pages-20261129` 改好，随下一版 App 生效。本轮没有出包或上传版本。
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 HipLab **1.2.1+79 / 2079**，Android arm64 release 测试 APK，包名 com.ugk.hiplab，构建源 `23e53359c33a585d00c69811c90b5b11e36c0319`。四个 SDK 依赖解析为 `1.0.3`，固定到 SDK Draft PR #36 的 `c97e01b66c4faec4b61507fd2c439b29c495bf51`。APK 采用 dev 通道和与 2078 相同的测试签名。

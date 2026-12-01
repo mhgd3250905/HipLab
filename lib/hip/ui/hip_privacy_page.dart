@@ -18,7 +18,7 @@ class HipPrivacyPage extends StatelessWidget {
 
   final bool aiDisclosure;
 
-  static const policyUrl = 'https://mhgd3250905.github.io/HipLab/';
+  static const policyUrl = 'https://hiplab-privacy.pages.dev/';
   static const iosPolicyUrl =
       'https://mhgd3250905.github.io/HipLab/ios/hipinterlude/';
 

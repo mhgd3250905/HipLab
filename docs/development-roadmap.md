@@ -7,6 +7,8 @@
 
 ## 继续跟踪
 
+- HipLab 隐私政策网址整改已在 Play 送审。Android 应用内网址已随拍首报数发布源更新。[提交记录](version-ledger.md#2026-11-29-play-隐私政策网址整改)
+
 - Android **1.2.2+80 / 2080** 的拍首报数已通过核心真机快测。等用户通知后，将 `feat/rep-start-count` 的四个 SDK 包升锁到修正准备倒数的新提交并重打 APK。耳机听感由用户自行验收。[验证台账](verification.md#2026-12-01-android-2080-拍首报数候选)
 
 - Android **1.2.1+79 / 2079** 的 REDMI 核心验收通过。SDK 正式标签 `ugk_trainer-v1.0.3` 已随 PR #43 合入 main，后续 r2-v40 版本沿用该 SDK。[验证台账](verification.md#2026-11-24-android-2079-sdk-103-dev-候选)

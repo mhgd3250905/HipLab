@@ -22,6 +22,12 @@ SDK `ac0f865` 的准备画面显示「2、1」时，口播为「3、2」，工�
 
 `bundletool validate`、ZIP 完整性和签名校验通过。包名与版本为 `com.ugk.hiplab` / 1.2.2 (80)，支持 arm64-v8a、armeabi-v7a 与 x86_64，上传证书与 Alpha 70 一致。逐字节核对 r2-v40 随包的 750 个文件，包含两份目录、一份图像索引和 747 张静态图。包内视频 0 个，stable 展示目录 SHA-256 为 `46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172`。[包身份与送审](version-ledger.md#2026-12-01-android-80-alpha)
 
+## 2026-11-29 Play 隐私政策网址整改
+
+Cloudflare Pages 生产地址匿名 GET 返回 HTTP 200 与 UTF-8 HTML，回读 SHA-256 与发布文件一致（`0d40fc35f881ab8eef3a0a5aeea336af7925e7b8b470e3520d2e0b5a5024ede3`）。Play「数据安全」预览的 6 类收集、3 类共享及传输加密与双语正文相符。[政策页面](https://hiplab-privacy.pages.dev/)
+
+Flutter 3.44.7 严格锁文件校验通过，静态分析 0 问题。隐私入口、Android 和 iOS 英文内置政策、复制公开链接等三个测试文件共 14 项通过。
+
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
 Flutter 3.44.7 锁文件严格离线恢复通过。构建源 `23e5335` 静态分析 0 问题，单并发全量测试 704 通过、69 条件跳过、0 失败。干净的主线 `9357246` 与候选各单跑训练恢复文件，均为 4 项通过。
