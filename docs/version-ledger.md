@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-01 Android 2080 拍首报数候选
+
+HipLab **1.2.2+80**，Android arm64-v8a release 测试 APK 版本码 **2080**，包名 `com.ugk.hiplab`，使用 dev 渠道。构建源为本地分支 `feat/rep-start-count` 的 `5499bda7fbdd63b5f3f01b00c0fe5f6f3139b432`，四个 SDK 包固定到 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。HipLab 随包 r2-v40 含 300 条公共动作元数据，开放 248 个训练动作。
+
+本机 APK 为 `E:/AII-3D/hiplab-releases/rep-start-count-20261201/hiplab-1.2.2+80-arm64-rep-start-count-dev.apk`，59,649,947 字节，SHA-256 `de84bfd66bd0cdacee75ce6646e9a8b39fa9a8c18e4aa790672946bfaa619123`。测试签名与 2079 一致，证书 SHA-256 为 `3761270a4764157f0e389014a9e5b800b05403bfddce0f4f7f8c039f6a53bdc7`。12 月 1 日 22:17 同签覆盖安装至 REDMI。[验证台账](verification.md#2026-12-01-android-2080-拍首报数候选)
+
 <a id="2026-12-01-android-80-alpha"></a>
 
 ## 2026-12-01 r2-v40 发版

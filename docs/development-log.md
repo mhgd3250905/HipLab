@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 Android 2080 拍首报数候选
+
+从 `330093e8` 建立 `feat/rep-start-count`，锁定 SDK `ac0f865`。旧训练计划和单项练习的固定节拍计次接入 SDK 口令和时钟，按原长短保留计时及手动完成流程。交付 2080 dev APK，在 REDMI 核对硬拉的 4 秒节拍、暂停续接和 90/90 的成对计次。[版本台账](version-ledger.md#2026-12-01-android-2080-拍首报数候选) · [验证台账](verification.md#2026-12-01-android-2080-拍首报数候选)
+
 ## 2026-12-01 HipLab r2-v40 Alpha 送审
 
 将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。Android 封闭测试 Alpha 提交 #7 审核中。iOS **1.2.2 (80)** 与 Premium 订阅组已送审，等待审核（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版) · [Android 验证台账](verification.md#2026-12-01-android-80-alpha)

@@ -5,8 +5,8 @@ Git、真机和商店渠道按各条目对应的证据日期登记。
 | 对象 | 版本与状态 | 依据 |
 | --- | --- | --- |
 | 开发主线 | **1.2.2+80**。随包展示素材 r2-v40 已合入 main，四个 SDK 依赖固定到 ugk_trainer-v1.0.3（`5570c93b`） | [构建源](https://github.com/mhgd3250905/HipLab/commit/16e17bfe307ca296e9c7763575bf52e7ef23933e) · [版本台账](version-ledger.md#2026-12-01-android-80-alpha) |
-| Android 自用真机 | **1.2.1+79 / 2079**。2026-11-24 在 REDMI Turbo 5 Max 同签覆盖安装，冷启动更新、示范播放和 20 秒训练口令通过 | [包身份](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证](verification.md#2026-11-24-android-2079-sdk-103-dev-候选) |
-| Android dev 候选 | **1.2.1+79 / 2079**，PR #43 源码使用 `ugk_trainer-v1.0.3` → `5570c93b`。现有 APK 随包 r2-v24，REDMI 验收时从 dev 更新到 r2-v25 | [包身份](version-ledger.md#2026-11-24-android-2079-sdk-103-dev-候选) · [验证](verification.md#2026-11-24-android-2079-sdk-103-dev-候选) |
+| Android 自用真机 | **1.2.2+80 / 2080**。12 月 1 日在 REDMI Turbo 5 Max 同签覆盖安装，硬拉及 90/90 换髋的核心报数验证通过 | [版本台账](version-ledger.md#2026-12-01-android-2080-拍首报数候选) · [验证台账](verification.md#2026-12-01-android-2080-拍首报数候选) |
+| Android dev 候选 | **1.2.2+80 / 2080**，本地 `feat/rep-start-count` 固定 SDK `ac0f865`，随包展示素材为 r2-v40。准备画面倒数待 SDK 修正 | [版本台账](version-ledger.md#2026-12-01-android-2080-拍首报数候选) · [验证台账](verification.md#2026-12-01-android-2080-拍首报数候选) |
 | Android Play 封闭测试 Alpha | **1.2.2 (80)** 于 2026-12-01 09:13 提交，状态为审核中，沿用原 Google 群组和 178 个国家/地区。已发布版本为 **1.1.3 (70)** | [提交 #7](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/7/details) |
 | Android Play 内部测试 | 2026-11-12 台账记载 **1.1.2+67 / 67** 对 wrist-test 发布 | [内部测试记录](version-ledger.md#2026-11-12-会员阶段收束-67) |
 | Android Play 正式版权限 | 2026-11-16 申请未通过，需继续封闭测试。12 月 1 日的送审走 Alpha | [版本台账](version-ledger.md#2026-12-01-r2-v40-发版) |
