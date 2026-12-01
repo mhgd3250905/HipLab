@@ -4,15 +4,17 @@
 
 ## 2026-12-01 Android 81 Alpha 拍首报数
 
-HipLab **1.2.2+81**，包名 `com.ugk.hiplab`，Google Play 版本码 **81**。拍首报数分支 `7cac0a16` 与 Android 隐私政策链接分支 `a6ca18b` 的合并点为 `14d673b808b02f04f69cc2d3efffc8f420336410`，主线构建源为 `bb8b5e0cd8483a7179165823b08d3759392244fa`，SDK 固定至 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。随包展示素材为 r2-v40，使用 stable 渠道。
+HipLab **1.2.2+81**，包名 `com.ugk.hiplab`，Google Play 版本码 **81**。拍首报数分支 `7cac0a16` 与 Android 隐私政策链接分支 `a6ca18b` 的合并点为 `14d673b808b02f04f69cc2d3efffc8f420336410`，主线构建源为 `bb8b5e0cd8483a7179165823b08d3759392244fa`，SDK 固定至 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。随包展示素材为 r2-v40，使用 stable 渠道。目录含 300 条公共动作元数据，开放 248 个训练动作。目录 SHA-256 为 `46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172`。
 
 正式签名 AAB 位于 `F:/codex-worktrees/hiplab-play-alpha-rep-start/alpha81/hiplab-1.2.2+81-stable-play-alpha.aab`，大小 **103,098,213 字节**，SHA-256 为 `ab91258f6bfe835f9324de29a93f9428aa6e0f2081b5be2e9b8804ea0d645d4d`。上传签名与 Alpha 80 一致。[验证台账](verification.md#2026-12-01-android-81-alpha-拍首报数)
 
-2026-12-01 23:36（北京时间）提交封闭测试 Alpha **#8**，回读为**审核中**。该提交仅含一次 Alpha 版本更新，沿用测试 Google 群组与 178 个国家/地区，自管式发布继续关闭。简中与美式英文版本说明均已按原文核对。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details)
+2026-12-01 23:36（北京时间）提交封闭测试 Alpha **#8**，12 月 2 日回读为**审核中**。该提交仅含一次 Alpha 版本更新，沿用测试 Google 群组与 178 个国家/地区，自管式发布继续关闭。简中与美式英文版本说明均已按原文核对。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details)
+
+12 月 2 日版本保存标签 `v1.2.2+81` 指向文档收束提交。构建与软件验证仍归出包源 `bb8b5e0cd8483a7179165823b08d3759392244fa`。iOS 构建与 App Review 继续使用独立的 Mac 回执。
 
 ## 2026-12-01 Android 2080 拍首报数候选
 
-HipLab **1.2.2+80**，Android arm64-v8a release 测试 APK 版本码 **2080**，包名 `com.ugk.hiplab`，使用 dev 渠道。构建源为本地分支 `feat/rep-start-count` 的 `5499bda7fbdd63b5f3f01b00c0fe5f6f3139b432`，四个 SDK 包固定到 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。HipLab 随包 r2-v40 含 300 条公共动作元数据，开放 248 个训练动作。
+HipLab **1.2.2+80**，Android arm64-v8a release 测试 APK 版本码 **2080**，包名 `com.ugk.hiplab`，使用 dev 渠道。构建源为 `feat/rep-start-count` 的 `5499bda7fbdd63b5f3f01b00c0fe5f6f3139b432`，四个 SDK 包固定到 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。HipLab 随包 r2-v40 含 300 条公共动作元数据，开放 248 个训练动作。
 
 本机 APK 为 `E:/AII-3D/hiplab-releases/rep-start-count-20261201/hiplab-1.2.2+80-arm64-rep-start-count-dev.apk`，59,649,947 字节，SHA-256 `de84bfd66bd0cdacee75ce6646e9a8b39fa9a8c18e4aa790672946bfaa619123`。测试签名与 2079 一致，证书 SHA-256 为 `3761270a4764157f0e389014a9e5b800b05403bfddce0f4f7f8c039f6a53bdc7`。12 月 1 日 22:17 同签覆盖安装至 REDMI。[验证台账](verification.md#2026-12-01-android-2080-拍首报数候选)
 
@@ -35,7 +37,7 @@ Android 应用 ID 为 `com.ugk.hiplab`。AAB 路径为 `E:/AII-3D/hiplab-release
 
 2026-11-29 19:00（北京时间），Play 的 HipLab（`com.ugk.hiplab`）将隐私政策网址从 `https://mhgd3250905.github.io/HipLab/` 改为 `https://hiplab-privacy.pages.dev/`。提交 #6 仅含该项，当时回读为「审核中」，12 月 1 日回读为「已发布」。[公开隐私政策](https://hiplab-privacy.pages.dev/) · [Play 提交 #6（需登录）](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/6/details)
 
-Android 应用内网址在 `codex/privacy-pages-20261129` 改好，随下一版 App 生效。本轮没有出包或上传版本。
+Android 应用内网址由 `codex/privacy-pages-20261129` 更新，随后进入 Android 81 的出包源。提交 #6 只对应 Play 隐私政策网址变更。[发布台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数)
 
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
@@ -167,7 +169,7 @@ APK 路径为 `E:/AII-3D/hiplab-releases/pr35-ui-shots-20261112/hiplab-1.1.2+68-
 
 ## 2026-11-12 首次 AI 数据共享同意 +68 候选
 
-候选共用版本为 `1.1.2+68`。Android 商店版预期版本码为 `68`。[本轮验证](verification.md#2026-11-12-首次-ai-数据共享同意-68-候选)
+候选共用版本为 `1.1.2+68`。Android 内部测试的 **1.1.2 (68)** 于 11 月 12 日 14:46 发布给内部测试人员，12 月 2 日回读仍为当前版本。[Play 内测回执](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/tracks/4701079694408471816/releases/4/details) · [本轮验证](verification.md#2026-11-12-首次-ai-数据共享同意-68-候选)
 
 `com.ugk.hipinterlude` 的 `1.1.2 (68)` 从 `feat/membership@a21cb400843623f437d78dde176780768222f8a0` 构建，App Store 分发签名验证通过。IPA SHA-256 为 `285e4936f3c9247dce888fc30151c232760ee38777570f1c514860860215d5b6`。Apple 构建状态为 `VALID`，`Internal Testing` 组状态为 `IN_BETA_TESTING`。
 

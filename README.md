@@ -1,6 +1,6 @@
 # HipLab · 开胯训练助手
 
-面向久坐人群和舞者的髋部放松、柔韧和主动控制训练。基础训练可离线使用，AI 定制支持联网配置及本地预设回落。
+面向久坐人群和舞者的髋部放松、柔韧和主动控制训练。随包图文和本机已有素材可离线使用，训练视频和动作语音按需获取。AI 定制支持联网配置及本地预设回落。
 
 - Android 包名 `com.ugk.hiplab`，iOS Bundle ID `com.ugk.hipinterlude`。
 - 支持中英文界面与浅色、深色、跟随系统。界面语言和语音口令语言可各自设置。
@@ -77,9 +77,9 @@ docs/                          当前状态、版本/验证/事项台账、工�
 | `test/core/*_test.dart` | `app/test/platform/` 对应测试 | 只改 import |
 | 初次迁移的 `hip-glute-max-a.*`、`hip-flexors-a.*` | `app/assets/drill_media/glute-max-A.*`、`hip-flexors-A.*` | 当时原样复制改名；0.1.1+2 已换为本机高清制作素材，废弃的 `hip-flexors-a.*` 别名已移出包 |
 
-主题（`lib/hip/ui/hip_theme.dart`）本来就是 HipLab 自己的，没有依赖 FlareLab 主题。不带过来的：3D 场景、托马斯资源、FlareLab 的 51 个动作库/肌群图/多语言、`AppLocalizations`。
+主题（`lib/hip/ui/hip_theme.dart`）本来就是 HipLab 自己的，没有依赖 FlareLab 主题。初次拆仓未迁入旧 3D 场景、原托马斯资源、FlareLab 的 51 项动作库、肌群图及 `AppLocalizations`。当前 Thomas 自测演示使用 Pose-Hub 随包展示素材。
 
 ## 素材
 
-Git 提供锁定依赖和随包公共媒体。SDK 在检查到新版时下载并校验展示素材，再一次切换到新版，供下次启动离线使用。动作视频和动作语音随具体动作按需加载。
+Git 提供依赖锁文件和随包公共媒体。SDK 在检查到新版时下载并校验展示素材，再一次切换到新版，供下次启动离线使用。动作视频和动作语音随具体动作按需加载。
 [新机器准备](docs/README.md#新机器拉素材mac--windows)。

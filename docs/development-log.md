@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-02 HipLab 1.2.2+81 版本保存
+
+把新机素材入口、渠道状态、现行报数行为和开发流程对齐到 81。既有真机、历史包和商店回执继续按原证据归档。版本标签 `v1.2.2+81` 指向这次文档收束。[发布台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数) · [验证台账](verification.md#2026-12-01-android-81-alpha-拍首报数)
+
 ## 2026-12-01 Android 81 Alpha 拍首报数
 
 主线接收拍首报数和 Android 隐私政策链接，合并点 `14d673b`，出包源 `bb8b5e0`，SDK 保持 `ac0f865`。通过全量测试后使用既有上传签名构建 **1.2.2+81**。封闭测试 Alpha 提交 #8 回读为审核中。[版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数) · [验证台账](verification.md#2026-12-01-android-81-alpha-拍首报数)
@@ -10,7 +14,7 @@
 
 ## 2026-12-01 HipLab r2-v40 Alpha 送审
 
-将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。Android 封闭测试 Alpha 提交 #7 审核中。iOS **1.2.2 (80)** 与 Premium 订阅组已送审，等待审核（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版) · [Android 验证台账](verification.md#2026-12-01-android-80-alpha)
+将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。Android 封闭测试 Alpha 提交 #7 于当日 09:51 向原测试者发布。iOS **1.2.2 (80)** 与 Premium 订阅组已送审，等待审核（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版) · [Android 验证台账](verification.md#2026-12-01-android-80-alpha)
 
 ## 2026-11-24 HipLab r2-v24 dev 候选
 

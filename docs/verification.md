@@ -4,11 +4,13 @@
 
 ## 2026-12-01 Android 81 Alpha 拍首报数
 
-构建源 `bb8b5e0cd8483a7179165823b08d3759392244fa`。Flutter 3.44.7 严格离线锁文件校验通过，静态分析 0 问题。全量 93 个测试文件分批执行，**712 通过、69 条件跳过、0 失败**。
+构建源 `bb8b5e0cd8483a7179165823b08d3759392244fa`。2026-12-01 使用 Flutter 3.44.7 执行 `flutter pub get --offline --enforce-lockfile` 与 `flutter analyze --no-pub --fatal-infos`，严格锁文件校验通过，静态分析 0 问题。全量 93 个测试文件按 `flutter test --no-pub --concurrency=1 --reporter expanded <本批文件>` 分批执行，**712 通过、69 条件跳过、0 失败**。
 
-`bundletool validate`、签名与 ZIP 完整性通过。包身份为 `com.ugk.hiplab` / **1.2.2 (81)**，支持 arm64-v8a、armeabi-v7a 和 x86_64。上传证书、权限、SDK 声明和设备特性与 Alpha 80 一致。随包 r2-v40 的 750 个文件逐字节校验通过，计时调试日志关闭，包内 Android 隐私网址已更新，公开页面匿名访问返回 HTTP 200。81 未安排真机检查，用户真机验收对应 [2080 测试 APK](#2026-12-01-android-2080-拍首报数候选)。
+使用既有上传签名以 `flutter build appbundle --release --no-pub --dart-define-from-file=<stable 构建配置>` 出包。`bundletool validate`、签名与 ZIP 完整性通过。包身份为 `com.ugk.hiplab` / **1.2.2 (81)**，支持 arm64-v8a、armeabi-v7a 和 x86_64。上传证书、权限、SDK 声明和设备特性与 Alpha 80 一致。随包 r2-v40 的 750 个文件逐字节校验通过，计时调试日志关闭，包内 Android 隐私网址已更新，公开页面匿名访问返回 HTTP 200。81 未安排真机检查，用户真机验收对应 [2080 测试 APK](#2026-12-01-android-2080-拍首报数候选)。
 
-Play 预览显示支持设备数无变化，按原 Alpha 受众提交。发布清单只有 81 一项，提交 #8 详情回读为「审核中」。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details) · [版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数)
+Play 预览显示支持设备数无变化，按原 Alpha 受众提交。发布清单只有 81 一项，提交 #8 于 12 月 2 日回读为「审核中」。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details) · [版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数)
+
+12 月 2 日文档收束核对了 Git 差异、本地文档链接、随包目录指纹和 Play 回执。从构建源到版本保存标签间仅有文档变更，复用上述软件与构建证据。
 
 ## 2026-12-01 Android 2080 拍首报数候选
 
