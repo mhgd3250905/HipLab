@@ -241,7 +241,7 @@ void main() {
       final full = workPhases();
       expect(full, hasLength(2), reason: 'the two authored sets both run');
       final fullSeconds = full.fold<double>(0, (sum, p) => sum + p.seconds);
-      expect(fullSeconds, plan.steps.single.seconds);
+      expect(fullSeconds, 2 * 4 * 4, reason: 'four 4-second beats per set');
       await _pinch(tester);
       expect(find.byKey(const ValueKey('player-done-note')), findsNothing);
       expect(find.text(plan.steps.single.drill.name), findsOneWidget);

@@ -124,6 +124,28 @@ void main() {
     },
   );
 
+  test(
+    'public counted execution uses the catalogue beat without extra lead',
+    () {
+      final item = _defaultItem(
+        catalog['h-db-rdl']!,
+      ).copyWith(reps: 3, sets: 2);
+      final plan = planner.customPlan(
+        _stored(_plan(item)),
+        const TrainingProfile(),
+      );
+      final phases = builder.phases(toTrainerPlan(plan!));
+      final works = phases.where((phase) => phase.isWork).toList();
+      expect(works, hasLength(2));
+      for (final work in works) {
+        expect(work.startsRepsOnBeat, isTrue);
+        expect(work.repBeatSeconds, 4);
+        expect(work.seconds, 12);
+        expect([work.repAt(0), work.repAt(4), work.repAt(8)], [1, 2, 3]);
+      }
+    },
+  );
+
   test('unadmitted actions cannot restore a playable SDK preview or plan', () {
     // These fixed removed IDs model saved previews whose actions are unknown.
     expect(pack.pendingActions.map((action) => action.id), [

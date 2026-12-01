@@ -127,8 +127,8 @@ void main() {
         .where((p) => p.itemIndex == 0 && p.isWork);
     expect(
       reduced.fold(0.0, (sum, p) => sum + p.seconds),
-      20,
-      reason: 'first pinch halves the current authored time, not another item',
+      closeTo(19, .001),
+      reason: 'half the current budget with the counted set lead removed',
     );
     expect(find.text(content.drill(firstId).name), findsOneWidget);
 

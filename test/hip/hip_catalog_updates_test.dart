@@ -38,7 +38,7 @@ void main() {
     const pack = 'r2-v40';
     expect(trainer.poseHubPackVersionOf(bundled), pack);
     expect(hipBundledPoseHubPack, pack);
-    expect(trainer.PoseHubActionLibrary.packVersion, 'r2-v24');
+    expect(trainer.PoseHubActionLibrary.packVersion, 'r2-v29');
     expect(coach.sha256Hex(bundledBytes), hipBundledPoseHubCatalogSha256);
 
     // The server fixture serves the artwork HipLab ships for its own actions.

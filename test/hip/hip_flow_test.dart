@@ -182,7 +182,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('pain-pinch')));
     await tester.pumpAndSettle();
     expect(find.text('幅度小一点，别勉强'), findsOneWidget);
-    final half = (plan.steps.first.seconds / 2).ceil();
     final player = tester.widget<trainer.TrainerPlayer>(
       find.byType(trainer.TrainerPlayer),
     );
@@ -190,9 +189,12 @@ void main() {
         .phases(player.plan)
         .where((p) => p.isWork && p.itemIndex == 0);
     expect(work, isNotEmpty);
+    expect(work.every((p) => p.startsRepsOnBeat), isTrue);
+    // The half-duration budget keeps only complete 8-second repetitions.
+    expect(work.map((p) => p.repBeatSeconds), everyElement(closeTo(8, .001)));
     expect(
       work.fold<double>(0, (sum, p) => sum + p.seconds),
-      closeTo(half, .001),
+      closeTo(16, .001),
     );
     // Complete real work: skipping every drill must not earn a streak.
     for (var i = 0; i < plan.seconds + 120; i++) {

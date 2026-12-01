@@ -11,6 +11,7 @@ import '../data/hip_public_media.dart';
 import '../data/hip_public_text_en.dart';
 import '../trainer/hip_trainer_plan.dart';
 import '../voice/hip_voice.dart';
+import '../voice/rep_timing_trace.dart';
 import '../voice/session_script.dart';
 import 'hip_action_artwork.dart';
 import 'hip_icons.dart';
@@ -52,6 +53,12 @@ class _HipPlayerPageState extends State<HipPlayerPage> {
   late coach.TrainingPlan? _activeSdkPlan = widget.plan.sdkPlan;
   final Map<int, double> _sdkWorkScale = {};
   String? _ladderCue;
+
+  @override
+  void initState() {
+    super.initState();
+    if (hipRepTimingTrace) traceHipRepDisplay(context);
+  }
 
   String _cue(PainAction action) => HipText.of(context).pick(
     action.cue,

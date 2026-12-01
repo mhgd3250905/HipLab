@@ -14,7 +14,7 @@ void main() {
   for (final id in ['glute-max-A', 's-pigeon', 'n-seated-knee-lift']) {
     for (final lang in ['zh', 'en']) {
       test(
-        'production $id $lang keeps all D-01 sets and the exact authored timeline',
+        'production $id $lang keeps all D-01 sets and their timing contract',
         () {
           final kit = content.kit(id)!;
           final plan = planner.customPlan(
@@ -53,26 +53,29 @@ void main() {
           final phases = builder.phases(coachPlan);
           final engine = trainer.SessionEngine(phases);
           final runner = trainer.SessionRunner(engine, script);
-          final expected = <String>[];
-          var offset = 0.0;
-          final old = script.legacy;
-          for (final p in old.phases(plan.steps)) {
-            for (final cue in old.cues(p, plan.steps)) {
-              expected.add(
-                '${(offset + cue.at).toStringAsFixed(3)}:${cue.clips.join(',')}',
-              );
-            }
-            offset += p.seconds;
-          }
+          final activeSeconds = phases.fold(0.0, (sum, p) => sum + p.seconds);
           final actual = <String>[];
-          for (var tick = 0; tick <= (offset * 20).ceil(); tick++) {
+          for (var tick = 0; tick <= (activeSeconds * 20).ceil(); tick++) {
             for (final fired in runner.update(tick / 20)) {
               actual.add(
                 '${fired.time.toStringAsFixed(3)}:${fired.cue.clips.join(',')}',
               );
             }
           }
-          expect(actual, expected);
+          if (!kit.kind.counted) {
+            final expected = <String>[];
+            var offset = 0.0;
+            final old = script.legacy;
+            for (final p in old.phases(plan.steps)) {
+              for (final cue in old.cues(p, plan.steps)) {
+                expected.add(
+                  '${(offset + cue.at).toStringAsFixed(3)}:${cue.clips.join(',')}',
+                );
+              }
+              offset += p.seconds;
+            }
+            expect(actual, expected);
+          }
           final works = phases.where((p) => p.isWork).toList();
           expect(works.where((p) => p.side == trainer.Side.right).length, 3);
           expect(works.where((p) => p.side == trainer.Side.left).length, 4);
@@ -88,7 +91,7 @@ void main() {
           final result = trainer.SessionRecorder(
             plan: coachPlan,
             totalExercises: 1,
-          ).finish(engine, activeSeconds: offset);
+          ).finish(engine, activeSeconds: activeSeconds);
           // Trainer 0.2 counts every required unique set identity. The tight
           // side's fourth set is required even though the other side has 3.
           expect(result.items.single.plannedSets, 4);
@@ -103,7 +106,8 @@ void main() {
           expect(
             result.items.single.activeSeconds,
             closeTo(
-              plan.steps.single.seconds - (kit.kind.counted ? 0 : 25),
+              plan.steps.single.seconds -
+                  (kit.kind.counted ? kit.lead * works.length : 25),
               .001,
             ),
           );

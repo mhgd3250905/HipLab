@@ -74,26 +74,77 @@ List<trainer.SessionPhase> sdkSafetyPhases(
   coach.TrainingPlan plan, {
   Map<int, double> workScale = const {},
   Set<int> omitted = const {},
-}) => [
-  for (final phase in builder.phases(plan))
-    if (phase.kind == trainer.PhaseKind.done ||
-        !omitted.contains(phase.itemIndex))
-      if (phase.isWork && workScale.containsKey(phase.itemIndex))
-        phase.withSeconds(
-          (phase.seconds * workScale[phase.itemIndex]!).ceilToDouble(),
-        )
-      else
-        phase,
-];
+}) {
+  final phases = builder.phases(plan);
+  final skipped = {...omitted};
+  for (final phase in phases) {
+    final scale = workScale[phase.itemIndex];
+    if (scale != null &&
+        phase.startsRepsOnBeat &&
+        !sdkCanFitFullRep(phase, scale)) {
+      skipped.add(phase.itemIndex);
+    }
+  }
+  return [
+    for (final phase in phases)
+      if (phase.kind == trainer.PhaseKind.done ||
+          !skipped.contains(phase.itemIndex))
+        if (phase.isWork && workScale.containsKey(phase.itemIndex))
+          _shortenSdkWork(phase, workScale[phase.itemIndex]!)
+        else
+          phase,
+  ];
+}
+
+trainer.SessionPhase _shortenSdkWork(trainer.SessionPhase phase, double scale) {
+  final budget = (phase.seconds * scale).ceilToDouble();
+  if (!phase.startsRepsOnBeat) return phase.withSeconds(budget);
+  final reps = _wholeBeats(phase, budget);
+  // withSeconds keeps the old rep count. Shorten by whole beats to keep pace.
+  return trainer.SessionPhase(
+    kind: phase.kind,
+    seconds: reps * phase.repBeatSeconds,
+    exerciseId: phase.exerciseId,
+    item: phase.item,
+    itemIndex: phase.itemIndex,
+    blockIndex: phase.blockIndex,
+    itemInBlock: phase.itemInBlock,
+    set: phase.set,
+    sets: phase.sets,
+    round: phase.round,
+    rounds: phase.rounds,
+    side: phase.side,
+    blockName: phase.blockName,
+    reps: reps,
+    repSeconds: phase.repSeconds,
+    rhythm: phase.rhythm,
+    selfPaced: phase.selfPaced,
+    holdSeconds: phase.holdSeconds,
+    nextExerciseId: phase.nextExerciseId,
+    nextItem: phase.nextItem,
+    doneExerciseId: phase.doneExerciseId,
+    segmentId: phase.segmentId,
+    segment: phase.segment,
+    voiceGuideSetExit: phase.voiceGuideSetExit,
+    afterGuidedSet: phase.afterGuidedSet,
+    repCountTiming: phase.repCountTiming,
+  );
+}
+
+int _wholeBeats(trainer.SessionPhase phase, double seconds) {
+  final beat = phase.repBeatSeconds;
+  if (beat <= 0) return 0;
+  return ((seconds + trainer.SessionEngine.phaseEndTolerance) / beat)
+      .floor()
+      .clamp(0, phase.reps!);
+}
 
 bool sdkCanFitFullRep(trainer.SessionPhase phase, double scale) {
+  final budget = (phase.seconds * scale).ceilToDouble();
+  if (phase.startsRepsOnBeat) return _wholeBeats(phase, budget) > 0;
   if (!phase.isWork || phase.rhythm?.counted != true) return true;
   return phase.rhythm!
-          .repPlan(
-            reps: phase.reps,
-            hold: phase.holdSeconds,
-            seconds: (phase.seconds * scale).ceilToDouble(),
-          )
+          .repPlan(reps: phase.reps, hold: phase.holdSeconds, seconds: budget)
           .reps >
       0;
 }

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hiplab/hip/domain/hip_assessment.dart';
 import 'package:hiplab/hip/domain/hip_library.dart';
 import 'package:hiplab/hip/domain/hip_session.dart';
+import 'package:hiplab/hip/trainer/hip_trainer_plan.dart';
 import 'package:hiplab/hip/voice/session_script.dart';
 
 import 'hip_domain_test.dart' show loadContent;
@@ -103,9 +104,8 @@ void main() {
     });
   });
 
-  test('F7 pain guard ≡ script: noFullRep exactly when some halved work '
-      'phase would play no cues', () {
-    final s0 = script();
+  test('F7 pain guard agrees with the player when a halved set cannot '
+      'fit a complete beat', () {
     var skipped = 0, kept = 0;
     for (final id in ['h-squat', 'glute-max-A']) {
       final kit = content.kit(id)!;
@@ -118,10 +118,23 @@ void main() {
               tight: tight,
             );
             final half = s.copyWith(seconds: (s.seconds / 2).ceil());
-            final silent = s0
-                .phases([half])
+            final plan = TrainingPlan(
+              routines: const [],
+              steps: [half],
+              transitionSeconds: 15,
+            );
+            final builder = HipSessionBuilder(
+              script: HipSessionScript(
+                lib: lib,
+                lang: 'zh',
+                steps: plan.steps,
+                kits: content.kits,
+              ),
+            );
+            final silent = builder
+                .phases(toTrainerPlan(plan))
                 .where((p) => p.isWork)
-                .any((p) => s0.cues(p, [half]).isEmpty);
+                .any((p) => !p.startsRepsOnBeat);
             expect(
               SessionScript.noFullRep(half, kit),
               silent,

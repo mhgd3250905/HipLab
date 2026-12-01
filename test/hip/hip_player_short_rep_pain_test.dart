@@ -82,7 +82,10 @@ void main() {
         expect(phase.seconds, inInclusiveRange(6, 8));
         expect(phase.reps, 1, reason: 'one full cycle fits before halving');
       }
-      expect(work.fold<double>(0, (sum, p) => sum + p.seconds), target.seconds);
+      expect(
+        work.fold<double>(0, (sum, p) => sum + p.seconds),
+        closeTo(14, .001),
+      );
       expect(
         tester
             .widget<trainer.TrainerV1PhaseCountdown>(

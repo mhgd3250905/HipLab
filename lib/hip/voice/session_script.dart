@@ -227,8 +227,7 @@ class SessionScript {
     return null;
   }
 
-  List<VoiceCue> _countdown(double end, {int from = 3, bool ready = false}) => [
-    if (ready) VoiceCue(end - from - 1, const ['p.ready'], CuePriority.call),
+  List<VoiceCue> _countdown(double end, {int from = 3}) => [
     for (var k = from; k >= 1; k--)
       VoiceCue(end - k, ['chime.tick', 'n.$k'], CuePriority.count),
   ];
@@ -240,6 +239,7 @@ class SessionScript {
     SessionPhase phase,
     List<PlanStep> steps, {
     bool bySkip = false,
+    List<VoiceCue>? sdkCountIn,
   }) {
     switch (phase.kind) {
       case PhaseKind.prep:
@@ -257,7 +257,8 @@ class SessionScript {
             (_preview(steps, phase.step, first: true), CuePriority.info),
             (['point.${s.drill.id}'], CuePriority.coach),
           ]),
-          ..._countdown(phase.seconds, ready: true),
+          VoiceCue(phase.seconds - 4, const ['p.ready'], CuePriority.call),
+          ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.rest:
         final s = steps[phase.step];
@@ -276,13 +277,13 @@ class SessionScript {
             (['point.${s.drill.id}'], CuePriority.coach),
             if (tip != null) ([tip], CuePriority.coach),
           ]),
-          ..._countdown(phase.seconds),
+          ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.switchSide:
         final s = steps[phase.step];
         return [
           VoiceCue(0, switchClips(s, phase.side), CuePriority.call),
-          ..._countdown(phase.seconds),
+          ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.done:
         return const [
@@ -422,14 +423,9 @@ class SessionScript {
       kit.kind.counted &&
       s.segments.any(
         (segment) =>
-            kit
-                .repPlan(
-                  s.kitDose,
-                  segment.$2.toDouble(),
-                  sets: s.countedSetsOn(segment.$1),
-                )
-                .reps ==
-            0,
+            segment.$2 / s.countedSetsOn(segment.$1) +
+                trainer.SessionEngine.phaseEndTolerance <
+            kit.cycleFor(s.kitDose),
       );
 
   /// Count clips exist for 1…10; a higher count says only its phase word.
@@ -632,6 +628,30 @@ class HipSessionScript extends trainer.SessionScript {
     if (useSdkPhases) {
       return super.cues(p, planSeconds: planSeconds, bySkip: bySkip);
     }
+    final localPhase = _fromTrainer(p, steps);
+    if (p.startsRepsOnBeat) {
+      // The SDK owns the numbered beats, including the first count of
+      // subsequent sets. Keep the old plan's exercise-specific voice source.
+      return trainer.SessionScript(
+        source: _HipSource(
+          lib,
+          kits,
+          step: steps[p.itemIndex],
+          side: localPhase.side,
+        ),
+        lang: lang,
+      ).cues(p, planSeconds: planSeconds, bySkip: bySkip);
+    }
+    final sdkCountIn = p.repCountTiming == trainer.RepCountTiming.beatStart
+        ? [
+            for (final cue in super.cues(
+              p,
+              planSeconds: planSeconds,
+              bySkip: bySkip,
+            ))
+              if (cue.onBeat) cue,
+          ]
+        : null;
     if (p.kind == trainer.PhaseKind.rest &&
         p.nextExerciseId == null &&
         p.set > 1) {
@@ -641,9 +661,15 @@ class HipSessionScript extends trainer.SessionScript {
           'chime.end',
           if (kit != null) kit.voice.end,
         ], CuePriority.call),
+        ...?sdkCountIn,
       ];
     }
-    return legacy.cues(_fromTrainer(p, steps), steps, bySkip: bySkip);
+    return legacy.cues(
+      localPhase,
+      steps,
+      bySkip: bySkip,
+      sdkCountIn: sdkCountIn,
+    );
   }
 }
 
@@ -743,21 +769,44 @@ trainer.SessionPhase _toTrainer(
       ? item.copyWith(exerciseId: exerciseId)
       : item;
   final kit = s == null ? null : kits[s.drill.id];
-  final rhythm = kit == null ? null : trainer.Rhythm.fromActionKitJson(kit.raw);
-  final repPlan = p.isWork && rhythm != null && rhythm.counted
-      ? rhythm.repPlan(
-          reps: s?.kitDose.reps,
-          hold: s?.kitDose.holdSeconds,
-          seconds: p.seconds,
-        )
+  final unkitReps = kit == null && s != null ? repsOf(s.dose) : null;
+  final rhythm = kit != null
+      ? trainer.Rhythm.fromActionKitJson(kit.raw)
+      : unkitReps != null && p.isWork && p.seconds > 0
+      ? trainer.Rhythm.fromRepSeconds(p.seconds / unkitReps)
       : null;
+  final hold = s?.kitDose.holdSeconds ?? kit?.defaultHold;
+  double? beatSeconds;
+  int? beatReps;
+  if (p.isWork && rhythm != null && rhythm.counted) {
+    final target = unkitReps ?? s?.kitDose.reps ?? rhythm.defaultReps ?? 1;
+    final paced = rhythm.repPlan(reps: target, hold: hold, seconds: p.seconds);
+    beatSeconds = paced.cycle;
+    // A shortened set can use the whole budget for reps now that its lead
+    // is gone. Preserve the effective cadence and keep only complete beats.
+    beatReps = beatSeconds <= 0
+        ? 0
+        : ((p.seconds + trainer.SessionEngine.phaseEndTolerance) / beatSeconds)
+              .floor()
+              .clamp(0, target);
+  }
+  final beatStart = p.isWork
+      ? (beatReps ?? 0) > 0
+      : unkitReps != null || rhythm?.counted == true;
   return trainer.SessionPhase(
     rhythm: rhythm,
-    reps: repPlan?.reps,
-    repSeconds: repPlan?.cycle,
-    holdSeconds: s?.kitDose.holdSeconds ?? kit?.defaultHold,
+    reps: beatReps,
+    repSeconds: beatSeconds,
+    holdSeconds: hold,
+    repCountTiming: beatStart
+        ? trainer.RepCountTiming.beatStart
+        : trainer.RepCountTiming.legacy,
     kind: trainer.PhaseKind.values.byName(p.kind.name),
-    seconds: p.seconds,
+    // Preserve the old plan's effective beat, including deliberate slower
+    // pacing and D-01 asymmetry, without the one-off per-set lead.
+    seconds: beatStart && beatReps != null
+        ? beatReps * beatSeconds!
+        : p.seconds,
     exerciseId: exerciseId,
     item: phaseItem,
     itemIndex: p.step,

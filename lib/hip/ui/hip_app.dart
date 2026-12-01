@@ -28,6 +28,7 @@ import '../voice/hip_voice.dart';
 import '../voice/just_audio_output.dart';
 import '../voice/session_script.dart';
 import '../voice/voice_library.dart';
+import '../voice/rep_timing_trace.dart';
 import '../voice/voice_queue.dart';
 import 'hip_action_artwork.dart';
 import 'hip_ai_consent_scope.dart';
@@ -155,7 +156,9 @@ class _HipAppState extends State<HipApp> {
       final lib = await VoiceLibrary.load();
       voice = HipVoice(
         lib: lib,
-        output: JustAudioVoiceOutput(),
+        output: hipRepTimingTrace
+            ? HipRepTimingVoiceOutput()
+            : JustAudioVoiceOutput(),
         settingsOf: () => store.voice,
         online: await trainer.withPoseHubCatalogVoice(lib, catalog: catalog),
       );
@@ -1189,7 +1192,7 @@ class _HipHomeState extends State<HipHome> {
 enum HipProgressSection { all, records, settings }
 
 // Keep this Settings label in sync with the trainer package in pubspec.lock.
-const _hipSdkRevision = '5570c93';
+const _hipSdkRevision = 'ac0f865';
 
 class HipProgressPage extends StatelessWidget {
   const HipProgressPage({
