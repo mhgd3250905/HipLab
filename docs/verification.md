@@ -2,6 +2,14 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-12-01 Android 81 Alpha 拍首报数
+
+构建源 `bb8b5e0cd8483a7179165823b08d3759392244fa`。Flutter 3.44.7 严格离线锁文件校验通过，静态分析 0 问题。全量 93 个测试文件分批执行，**712 通过、69 条件跳过、0 失败**。
+
+`bundletool validate`、签名与 ZIP 完整性通过。包身份为 `com.ugk.hiplab` / **1.2.2 (81)**，支持 arm64-v8a、armeabi-v7a 和 x86_64。上传证书、权限、SDK 声明和设备特性与 Alpha 80 一致。随包 r2-v40 的 750 个文件逐字节校验通过，计时调试日志关闭，包内 Android 隐私网址已更新，公开页面匿名访问返回 HTTP 200。81 未安排真机检查，用户真机验收对应 [2080 测试 APK](#2026-12-01-android-2080-拍首报数候选)。
+
+Play 预览显示支持设备数无变化，按原 Alpha 受众提交。发布清单只有 81 一项，提交 #8 详情回读为「审核中」。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details) · [版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数)
+
 ## 2026-12-01 Android 2080 拍首报数候选
 
 构建源 `5499bda7fbdd63b5f3f01b00c0fe5f6f3139b432`。Flutter 3.44.7 严格离线锁文件校验通过，静态分析 0 问题。全量 93 个测试文件按单并发分批运行，共 **712 通过、69 条件跳过、0 失败**。APK 通过签名、ZIP 完整性和 16 KB 对齐检查。随包 r2-v40 的 750 个文件逐字节一致，包内视频为 0 个。[版本台账](version-ledger.md#2026-12-01-android-2080-拍首报数候选)

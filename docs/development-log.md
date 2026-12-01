@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-01 Android 81 Alpha 拍首报数
+
+主线接收拍首报数和 Android 隐私政策链接，合并点 `14d673b`，出包源 `bb8b5e0`，SDK 保持 `ac0f865`。通过全量测试后使用既有上传签名构建 **1.2.2+81**。封闭测试 Alpha 提交 #8 回读为审核中。[版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数) · [验证台账](verification.md#2026-12-01-android-81-alpha-拍首报数)
+
 ## 2026-12-01 Android 2080 拍首报数候选
 
 从 `330093e8` 建立 `feat/rep-start-count`，锁定 SDK `ac0f865`。旧训练计划和单项练习的固定节拍计次接入 SDK 口令和时钟，按原长短保留计时及手动完成流程。交付 2080 dev APK，在 REDMI 核对硬拉的 4 秒节拍、暂停续接和 90/90 的成对计次。[版本台账](version-ledger.md#2026-12-01-android-2080-拍首报数候选) · [验证台账](verification.md#2026-12-01-android-2080-拍首报数候选)
