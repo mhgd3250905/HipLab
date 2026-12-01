@@ -2,7 +2,7 @@
 
 ## 2026-12-01 HipLab r2-v40 Alpha 送审
 
-将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。封闭测试 Alpha 提交 #7，状态为审核中。[版本台账](version-ledger.md#2026-12-01-android-80-alpha) · [验证台账](verification.md#2026-12-01-android-80-alpha)
+将 r2-v40 随包展示素材 `41a6439` 快进合入 main，升级至 **1.2.2+80**，构建源 `16e17bf`。Android 封闭测试 Alpha 提交 #7 审核中。iOS **1.2.2 (80)** 与 Premium 订阅组已送审，等待审核（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版) · [Android 验证台账](verification.md#2026-12-01-android-80-alpha)
 
 ## 2026-11-24 HipLab r2-v24 dev 候选
 

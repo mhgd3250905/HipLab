@@ -2,13 +2,20 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
-## 2026-12-01 Android 80 Alpha
+<a id="2026-12-01-android-80-alpha"></a>
 
-HipLab **1.2.2+80**（Play 版本码 **80**），应用 ID `com.ugk.hiplab`。从 `main@6922421c804f5ac2e8570b4367545fc5886edc57` 快进合入 r2-v40 素材提交 `41a64392e8f0c2b9c1c669049d2b761b26b90fd9`，正式签名 AAB 构建源为 `16e17bfe307ca296e9c7763575bf52e7ef23933e`。展示资源使用 stable 渠道，四个 SDK 依赖继续固定到 `ugk_trainer-v1.0.3`（`5570c93b`）。
+## 2026-12-01 r2-v40 发版
 
-AAB 为 `E:/AII-3D/hiplab-releases/r2-v40-alpha-20261201/hiplab-1.2.2+80-stable-play-alpha.aab`，**103,041,611 字节**，SHA-256 `c0f069a53bef7866c6d7383dd694ffa32b215643410d75a1631f1c380a2b634f`。上传签名与 Alpha 版本码 70 一致。[构建与验包](verification.md#2026-12-01-android-80-alpha)
+| 平台 | 版本与渠道 | 送审状态 | 构建与附带事项 |
+| --- | --- | --- | --- |
+| Android | **1.2.2+80**（Play 版本码 **80**），Google Play 封闭测试 Alpha | 12 月 1 日 09:13 提交 **#7**，送审回执为**审核中**，沿用现有 Google 群组与 178 个国家和地区。11 月 16 日正式版权限申请未通过，本次走封闭测试。[Play 回执](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/7/details) | 素材提交 `41a64392e8f0c2b9c1c669049d2b761b26b90fd9` 已快进合入 main，签名 AAB 构建自 `16e17bfe307ca296e9c7763575bf52e7ef23933e`。包体 **103,041,611 字节**，SHA-256 `c0f069a53bef7866c6d7383dd694ffa32b215643410d75a1631f1c380a2b634f`。[验证台账](verification.md#2026-12-01-android-80-alpha) |
+| iOS（Mac 回报） | **1.2.2 (80)**，App Store 审核 | 12 月 1 日 10:22 提交，状态为**等待审核**。开哥在审核通过后手动发布。原已过审待发布的 **1.1.0 (61)** 已撤回（Developer Reject）。 | 同批送审 HipLab Premium 订阅组，仅中国大陆。月付 ¥8，试用 3 天。年付 ¥68，试用 7 天。中国大陆安全评估与 AIGC 声明均为**有效**。Apple 警告 **90725**（2027 年 4 月起新版 SDK 要求）列为[待办](development-roadmap.md#继续跟踪) |
 
-2026-12-01 09:13（北京时间），现有封闭测试 Alpha 已提交唯一一项更改，Play 提交编号 **7**，回读状态为**审核中**。沿用原 Google 群组和 178 个国家/地区。简中版本说明为「内置动作库与封面更新到最新版本，离线也能直接看到全部动作」，并提供英文说明。[Play 提交详情](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/7/details)
+两端内置 Pose-Hub r2-v40，目录含 300 条动作，HipLab 开放 248 项训练动作。Android 另带 Thomas 自测演示的展示素材。iOS 的包内基线与商店状态来自 Mac 回报。送审时间均为北京时间。
+
+Android 送审时 Play 自管式发布已关闭。若维持该设置，Alpha 过审后由 Google Play 向现有测试者自动分发。[Play 发布规则](https://support.google.com/googleplay/android-developer/answer/9859654?hl=en)
+
+Android 应用 ID 为 `com.ugk.hiplab`。AAB 路径为 `E:/AII-3D/hiplab-releases/r2-v40-alpha-20261201/hiplab-1.2.2+80-stable-play-alpha.aab`。上传签名与 Alpha 70 一致，展示资源走 stable，SDK 固定 `ugk_trainer-v1.0.3`（`5570c93b`）。简中更新说明为「内置动作库与封面更新到最新版本，离线也能直接看到全部动作」，同时提供英文说明。
 
 ## 2026-11-24 Android 2079 SDK 1.0.3 dev 候选
 
