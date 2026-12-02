@@ -2,6 +2,14 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-02 Android 84 Alpha 倒数同步
+
+HipLab **1.2.2+84**，包名 `com.ugk.hiplab`，Google Play 版本码 **84**。出包和测试源为 `260db72e12e139ae306843922c9e81b087bfbfb8`，主线合并点为 `751f613b56822a9edb7bdfc32d54ff99af095727`，标签 `v1.2.2+84` 指向该合并点，二者文件树相同。四个 SDK 包固定到 `a95438159157d2a6206201e37a51f46a19341670`，内置 r2-v40，使用 stable 渠道。
+
+签名 AAB 位于 `E:/AII-3D/hiplab-releases/android-1.2.2-84-alpha-20261202/hiplab-1.2.2+84-stable-play-alpha.aab`，大小 **103,097,970 字节**，SHA-256 为 `b4f3030090c2b81fe78da7963093f44a9a19ff99435862e8da25ca042a7a62a5`。上传证书与 Alpha 81 一致。[验证台账](verification.md#2026-12-02-android-84-alpha-倒数同步)
+
+2026-12-02 14:29（北京时间）提交封闭测试 Alpha **#9**，回读为**审核中**。提交仅包含 84 的更新，沿用原 Google 群组和 178 个国家和地区，自管式发布处于关闭状态。#8 的 81 已发布，84 作为同轨后续更新。[Play 提交 #9](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/9/details)
+
 ## 2026-12-01 Android 81 Alpha 拍首报数
 
 HipLab **1.2.2+81**，包名 `com.ugk.hiplab`，Google Play 版本码 **81**。拍首报数分支 `7cac0a16` 与 Android 隐私政策链接分支 `a6ca18b` 的合并点为 `14d673b808b02f04f69cc2d3efffc8f420336410`，主线构建源为 `bb8b5e0cd8483a7179165823b08d3759392244fa`，SDK 固定至 `ac0f865cbf7bfc7aa31ac145ca85a767193d98b5`。随包展示素材为 r2-v40，使用 stable 渠道。目录含 300 条公共动作元数据，开放 248 个训练动作。目录 SHA-256 为 `46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172`。

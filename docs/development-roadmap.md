@@ -7,8 +7,8 @@
 
 ## 继续跟踪
 
-- 准备画面与口播倒数在 SDK `ac0f865` 中存在一拍差异。由 SDK 修正，收到用户指定的新提交后从届时主线核对升锁与重打范围。[拍首报数行为](ui-design-standard.md#固定节拍报数) · [2080 真机证据](verification.md#2026-12-01-android-2080-拍首报数候选)
-- Android Play Alpha **1.2.2 (81)** 的提交 #8 在 12 月 2 日回读为审核中。当前 Alpha 测试者可用 80。[Play 提交 #8](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/8/details) · [版本台账](version-ledger.md#2026-12-01-android-81-alpha-拍首报数)
+- Android **1.2.2 (84)** 已接入准备及换边倒数同步修正。出包时 ADB 无已连接真机，计数动作的画面与口播同步待真机验收。[验证台账](verification.md#2026-12-02-android-84-alpha-倒数同步)
+- Android Play Alpha **1.2.2 (84)** 的提交 #9 回读为审核中。原 Alpha 测试者当前可用 #8 的 81。[Play 提交 #9](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/9/details) · [版本台账](version-ledger.md#2026-12-02-android-84-alpha-倒数同步)
 - 12 月 1 日 Mac 回报 iOS App Store **1.2.2 (80)** 与 HipLab Premium 订阅组等待审核，过审后由开哥手动发布。Apple 警告 **90725** 所列 2027 年 4 月起的新版 SDK 要求待后续构建处理（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版)
 - iOS 透明示范视频候选于 12 月 2 日回读仍在 Draft PR #38。Build 70 的原机结果和 Build 71 的软件验证按各自构建记录。[iOS 候选](https://github.com/mhgd3250905/HipLab/pull/38)
 - 购买、恢复购买和会员 AI 的端到端验收按平台追踪。iOS AI 首次拒绝、同意、撤回和重新同意以对应真机结果为准。[Android 会员接入](android-membership-2026-11-11.md) · [AI 同意验证](verification.md#2026-11-12-首次-ai-数据共享同意-68-候选)

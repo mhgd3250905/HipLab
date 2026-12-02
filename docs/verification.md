@@ -2,6 +2,14 @@
 
 本页按版本和测试源保存验证证据。近期真机报告和渠道状态见[当前状态](current-state.md)。
 
+## 2026-12-02 Android 84 Alpha 倒数同步
+
+构建和验证源为 `260db72e12e139ae306843922c9e81b087bfbfb8`，四个 SDK 包固定到 `a95438159157d2a6206201e37a51f46a19341670`。Flutter 3.44.7 严格离线锁文件解析通过，`flutter analyze --no-pub --fatal-infos` 为 0 问题。93 个测试文件合计 **712 通过、69 条件跳过、0 失败**。目录更新测试使用 SDK 内置版本常量对齐 HipLab 基线，保留从 r2-v39 到 r2-v40 的更新及重启检查。
+
+签名 AAB 通过 `bundletool validate`、JAR 签名与 ZIP 完整性检查，包名 `com.ugk.hiplab`，版本 `1.2.2 (84)`，支持 arm64-v8a、armeabi-v7a 和 x86_64。上传证书 SHA-256 `8f8c114e8e1f8650d3e461abaf2a1c719e11ab390bb0ba285c87bb072433b7ad` 与 Alpha 81 一致。随包展示文件 750 个逐字节核对通过，包内视频 0 个。线上 stable 指针、不可变目录与随包完整目录均为 r2-v40，目录 **6,331,805 字节**，SHA-256 `46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172`。
+
+Play 预览中支持设备数量无变化。提交 #9 仅含原 Alpha 轨道的 84 更新，回读为审核中。出包时 ADB 未发现已连接的真机，跳过安装、冷启动和计数动作的画面与口播同步验收。[Play 提交 #9](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/9/details) · [版本台账](version-ledger.md#2026-12-02-android-84-alpha-倒数同步)
+
 ## 2026-12-01 Android 81 Alpha 拍首报数
 
 构建源 `bb8b5e0cd8483a7179165823b08d3759392244fa`。2026-12-01 使用 Flutter 3.44.7 执行 `flutter pub get --offline --enforce-lockfile` 与 `flutter analyze --no-pub --fatal-infos`，严格锁文件校验通过，静态分析 0 问题。全量 93 个测试文件按 `flutter test --no-pub --concurrency=1 --reporter expanded <本批文件>` 分批执行，**712 通过、69 条件跳过、0 失败**。
