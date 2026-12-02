@@ -1,7 +1,7 @@
 name: hiplab
 description: "开胯训练助手 HipLab — offline hip mobility, flexibility and control training."
 publish_to: 'none'
-version: 1.2.2+81
+version: 1.2.2+84
 
 environment:
   sdk: ^3.12.2
@@ -38,21 +38,21 @@ dependencies:
   ugk_coach:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
   ugk_trainer_runtime:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
       path: packages/ugk_trainer_runtime
   ugk_coach_ui:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
       path: packages/ugk_coach_ui
   ugk_coach_chat:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
       path: packages/ugk_coach_chat
 
 # Pub resolves sibling paths inside a Git checkout to the commit SHA.
@@ -61,16 +61,16 @@ dependency_overrides:
   ugk_coach:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
   ugk_trainer_runtime:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
       path: packages/ugk_trainer_runtime
   ugk_coach_ui:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: ac0f865cbf7bfc7aa31ac145ca85a767193d98b5
+      ref: a95438159157d2a6206201e37a51f46a19341670
       path: packages/ugk_coach_ui
 
 dev_dependencies:
