@@ -1,20 +1,24 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hiplab/hip/control/hip_store.dart';
 import 'package:hiplab/hip/data/hip_public_catalog.dart';
 import 'package:hiplab/hip/data/hip_public_media.dart';
+import 'package:hiplab/hip/data/hip_shared_library.dart';
 import 'package:hiplab/hip/data/posehub_catalog_updates.dart';
 import 'package:hiplab/hip/ui/hip_app.dart';
+import 'package:hiplab/hip/ui/library/action_filter.dart' show ActionCard;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
 import 'package:ugk_coach_ui/ugk_coach_ui.dart' show PoseHubDisplayUpdateDialog;
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 
 import 'hip_domain_test.dart' show loadContent, MemoryStorage;
+import 'home_nav.dart' show openPractice;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -241,7 +245,10 @@ void main() {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(downloadStarted.isCompleted, isTrue);
-      await tester.pump();
+      await _pumpCatalogUntil(
+        tester,
+        () => find.byType(PoseHubDisplayUpdateDialog).evaluate().isNotEmpty,
+      );
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(PoseHubDisplayUpdateDialog), findsOneWidget);
       expect(find.text('r2-v41'), findsOneWidget);
@@ -251,6 +258,7 @@ void main() {
       final failed = await tester.runAsync(situation.updates.checkNow);
       expect(failed, trainer.PoseHubCatalogUpdateOutcome.failed);
       await tester.pumpAndSettle();
+      expect(find.text('动作库更新未生效，仍可使用当前目录。'), findsOneWidget);
       expect(find.text('重试'), findsOneWidget);
       expect(
         await trainer.readVerifiedPoseHubCatalog(situation.assets),
@@ -279,6 +287,311 @@ void main() {
       await tester.runAsync(() => situation.root.delete(recursive: true));
     }
   });
+
+  testWidgets('a retried download activates the library before confirmation', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+
+    final fixture = (await tester.runAsync(_NewCatalogFixture.load))!;
+    final root = (await tester.runAsync(
+      () => Directory('.dart_tool').createTemp('posehub-activation-'),
+    ))!;
+    final oldPolicy = HipPublicMedia.current;
+    final oldLibrary = HipSharedLibrary.current;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const pathProvider = MethodChannel('plugins.flutter.io/path_provider');
+    messenger.setMockMethodCallHandler(pathProvider, (_) async => root.path);
+
+    final updates = <PoseHubCatalogUpdates>[];
+    final checks = <trainer.PoseHubCatalogUpdateOutcome>[];
+    Future<PoseHubCatalogUpdates> openUpdates() async {
+      final update = (await PoseHubCatalogUpdates.start(
+        store: trainer.createPoseHubCatalogFileStore('${root.path}/catalog'),
+        http: fixture.http,
+        assetRootDirectory: root.path,
+        loadLocal: () async => fixture.previous,
+        onOutcome: checks.add,
+      ))!;
+      updates.add(update);
+      return update;
+    }
+
+    final summary = find.text('已更新到 r2-v44，共 2 个动作');
+    final action = find.byKey(
+      const ValueKey('drill-card-${_NewCatalogFixture.id}'),
+    );
+    final search = find.byKey(const ValueKey('lib-search'));
+
+    try {
+      final first = (await tester.runAsync(openUpdates))!;
+      await tester.pumpWidget(
+        HipApp(catalogUpdates: first, videoEnabled: false),
+      );
+      await _pumpCatalogUntil(tester, () => fixture.started.isCompleted);
+      await _pumpCatalogUntil(
+        tester,
+        () => find.byType(PoseHubDisplayUpdateDialog).evaluate().isNotEmpty,
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('更新动作库'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(
+        trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
+        'r2-v40',
+      );
+      expect(
+        HipSharedLibrary.current!.allowedActionIds,
+        isNot(contains(_NewCatalogFixture.id)),
+      );
+      expect(summary, findsNothing);
+
+      fixture.firstDownload.complete();
+      await _pumpCatalogUntil(
+        tester,
+        () => find.text('重试').evaluate().isNotEmpty,
+      );
+      await _pumpCatalogUntil(tester, () => checks.isNotEmpty);
+      await tester.pumpAndSettle();
+      expect(find.text('动作库更新未生效，仍可使用当前目录。'), findsOneWidget);
+      expect(checks, [trainer.PoseHubCatalogUpdateOutcome.failed]);
+      expect(summary, findsNothing);
+
+      await tester.tap(find.text('重试'));
+      await _pumpCatalogUntil(tester, () => summary.evaluate().isNotEmpty);
+      await tester.pumpAndSettle();
+      expect(find.byType(PoseHubDisplayUpdateDialog), findsNothing);
+      expect(
+        trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
+        'r2-v44',
+      );
+      expect(
+        HipSharedLibrary.current!.allowedActionIds,
+        contains(_NewCatalogFixture.id),
+      );
+      expect(
+        fixture.http.requests.where((uri) => uri == fixture.catalogUri),
+        hasLength(2),
+      );
+
+      await tester.tap(find.text('完成'));
+      await tester.pumpAndSettle();
+      await openPractice(tester);
+      await tester.enterText(search, _NewCatalogFixture.name);
+      await tester.pumpAndSettle();
+      expect(action, findsOneWidget);
+      expect(find.text('1 个动作'), findsOneWidget);
+
+      final part = tester.widget<ActionCard>(action).item.parts.first;
+      await tester.tap(find.byKey(const ValueKey('action-filter')));
+      await tester.pumpAndSettle();
+      final facet = find.byKey(ValueKey('filter-part-$part'));
+      await tester.ensureVisible(facet);
+      await tester.tap(facet);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('filter-apply')));
+      await tester.pumpAndSettle();
+      expect(action, findsOneWidget);
+
+      await tester.tap(action);
+      await _pumpCatalogUntil(
+        tester,
+        () => find.byType(trainer.TrainingLibraryDetail).evaluate().isNotEmpty,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byType(trainer.TrainingLibraryDetail),
+          matching: find.text(_NewCatalogFixture.name),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      first.dispose();
+      updates.remove(first);
+      fixture.http.requests.clear();
+      checks.clear();
+
+      final reopened = (await tester.runAsync(openUpdates))!;
+      await tester.pumpWidget(
+        HipApp(catalogUpdates: reopened, videoEnabled: false),
+      );
+      await _pumpCatalogUntil(tester, () => checks.isNotEmpty);
+      await tester.pumpAndSettle();
+      expect(checks, [trainer.PoseHubCatalogUpdateOutcome.notModified]);
+      expect(fixture.http.requests, [fixture.http.pointer]);
+      expect(find.byType(PoseHubDisplayUpdateDialog), findsNothing);
+      expect(summary, findsNothing);
+      await openPractice(tester);
+      await tester.enterText(search, _NewCatalogFixture.name);
+      await tester.pumpAndSettle();
+      expect(action, findsOneWidget);
+    } finally {
+      if (!fixture.firstDownload.isCompleted) fixture.firstDownload.complete();
+      await tester.pumpWidget(const SizedBox.shrink());
+      for (final update in updates) {
+        update.dispose();
+      }
+      messenger.setMockMethodCallHandler(pathProvider, null);
+      HipPublicMedia.current = oldPolicy;
+      HipSharedLibrary.current = oldLibrary;
+      PoseHubCatalogUpdates.activeStore = null;
+      trainer.PoseHubActionLibrary.useVerifiedCache(null);
+      await tester.runAsync(() => root.delete(recursive: true));
+    }
+  });
+}
+
+Future<void> _pumpCatalogUntil(
+  WidgetTester tester,
+  bool Function() ready,
+) async {
+  // The real filesystem and image decoders cannot advance on the fake clock.
+  for (var i = 0; i < 240 && !ready(); i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+  expect(ready(), isTrue);
+}
+
+final class _NewCatalogFixture {
+  const _NewCatalogFixture({
+    required this.previous,
+    required this.catalogUri,
+    required this.http,
+    required this.started,
+    required this.firstDownload,
+  });
+
+  static const id = 'h-supported-dumbbell-wrist-ulnar-deviation';
+  static const name = '手腕哑铃下摆';
+  static const _sourceId = 's-pigeon';
+
+  final coach.PoseHubAppTestCatalog previous;
+  final Uri catalogUri;
+  final _CatalogFixtureHttp http;
+  final Completer<void> started;
+  final Completer<void> firstDownload;
+
+  static Future<_NewCatalogFixture> load() async {
+    final baselineBytes = await File(hipPublicCatalogAsset).readAsBytes();
+    final semanticBytes = await File(hipPublicSemanticsAsset).readAsBytes();
+    final bundled = coach.PoseHubAppTestCatalog.fromBytes(
+      baselineBytes,
+      semanticCatalogBytes: semanticBytes,
+    );
+    final source = bundled.tryGet(_sourceId)!;
+    final canonical =
+        jsonDecode(utf8.decode(semanticBytes)) as Map<String, Object?>;
+    final drills = (canonical['drills']! as List<Object?>)
+        .cast<Map<String, Object?>>();
+    final definition = drills.singleWhere((row) => row['id'] == _sourceId);
+    final newSemantic = utf8.encode(
+      jsonEncode({
+        ...canonical,
+        'drills': [
+          ...drills,
+          {
+            ...definition,
+            'id': id,
+            'name': {'zh': name, 'en': 'Fixture wrist move'},
+          },
+        ],
+      }),
+    );
+    // Reuse bundled fixture artwork bytes, but give the new action its own
+    // delivery paths. The SDK rejects duplicate or mismatched media paths.
+    final clone =
+        jsonDecode(jsonEncode(source.raw).replaceAll(_sourceId, id))
+            as Map<String, Object?>;
+    final files = source.allMediaFiles.toList();
+    final bytes = files.fold(0, (sum, file) => sum + file.bytes);
+    Map<String, Object?> record(String pack, {required bool extra}) => {
+      ...bundled.raw,
+      'pack': pack,
+      'actions': [
+        source.raw,
+        if (extra) {...clone, 'nameZh': name},
+      ],
+      'totalCount': extra ? 2 : 1,
+      'readyCount': extra ? 2 : 1,
+      'pendingCount': 0,
+      'trainingSemantics': {
+        ...bundled.raw['trainingSemantics'] as Map<String, Object?>,
+        'definitionCompleteCount': extra ? 2 : 1,
+        'definitionCompleteIds': [_sourceId, if (extra) id],
+        'incompleteActionIds': const <String>[],
+      },
+      'semanticCatalog': {
+        ...bundled.raw['semanticCatalog'] as Map<String, Object?>,
+        if (extra) 'bytes': newSemantic.length,
+        if (extra) 'sha256': coach.sha256Hex(newSemantic),
+      },
+      'mediaDistribution': {
+        ...bundled.raw['mediaDistribution'] as Map<String, Object?>,
+        'mediaFiles': files.length * (extra ? 2 : 1),
+        'mediaBytes': bytes * (extra ? 2 : 1),
+      },
+    };
+    final previous = coach.PoseHubAppTestCatalog.fromBytes(
+      utf8.encode(jsonEncode(record('r2-v40', extra: false))),
+      semanticCatalogBytes: semanticBytes,
+    );
+    final catalogBytes = utf8.encode(jsonEncode(record('r2-v44', extra: true)));
+    final candidate = coach.PoseHubAppTestCatalog.fromBytes(
+      catalogBytes,
+      semanticCatalogBytes: newSemantic,
+    );
+    final base = trainer.PoseHubActionLibrary.mediaBaseUriFor(candidate);
+    final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
+    final catalog = pointer.resolve('../r2-v44/catalog.json');
+    final started = Completer<void>();
+    final firstDownload = Completer<void>();
+    final http = _CatalogFixtureHttp(pointer, {
+      pointer: () async => utf8.encode(
+        jsonEncode({
+          'schema': 1,
+          'pack': 'r2-v44',
+          'catalog': catalog.toString(),
+          'catalog_bytes': catalogBytes.length,
+          'catalog_sha256': coach.sha256Hex(catalogBytes),
+          'min_sdk': '0.8.0',
+          'published_at': '2026-12-03T19:00:00+08:00',
+        }),
+      ),
+      catalog: () async {
+        if (!started.isCompleted) {
+          started.complete();
+          await firstDownload.future;
+          throw const SocketException('fixture transfer interrupted');
+        }
+        return catalogBytes;
+      },
+      catalog.resolve(candidate.semanticCatalogFile.path): () async =>
+          newSemantic,
+      for (final action in candidate.allActions) ...{
+        action.cover.resolve(base): () =>
+            File(HipPublicMedia.coverAssetFor(_sourceId)!).readAsBytes(),
+        action.thumbnail.resolve(base): () =>
+            File(HipPublicMedia.thumbnailAssetFor(_sourceId)!).readAsBytes(),
+      },
+    });
+    return _NewCatalogFixture(
+      previous: previous,
+      catalogUri: catalog,
+      http: http,
+      started: started,
+      firstDownload: firstDownload,
+    );
+  }
 }
 
 class _CatalogFixtureHttp implements trainer.PoseHubCatalogHttpClient {
