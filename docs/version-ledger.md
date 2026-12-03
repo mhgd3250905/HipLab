@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-03 Android 2088 拍首报数候选
+
+HipLab **1.2.2+88 / 2088**，`com.ugk.hiplab`，arm64-v8a dev。构建源 `a1de6c705caaf255e6453b09717311d53a812d43`，SDK `662fe077fd5d0e467a9e7274bed6f286bf3eb7b1`。内置 r2-v40，启用 `HIP_REP_TIMING_TRACE`。
+
+本机 APK `E:/AII-3D/hiplab-releases/rep-voice-prebeat-20261203/hiplab-1.2.2+88-arm64-rep-voice-prebeat-dev.apk`，59,649,863 字节，SHA-256 `82cd5e5fa820d547a88f97eecbe5ec10bc473cb7c5a97f18573344ffb7ee80ec`。真机由 2087 覆盖到 2088，包管理器回读首次安装时间保持原值。[验证台账](verification.md#2026-12-03-android-2088-拍首报数候选)
+
 ## 2026-12-03 Android 2087 拍首报数候选
 
 HipLab **1.2.2+87 / 2087**，`com.ugk.hiplab`，arm64-v8a dev。构建源 `621d737234b8925e35a32a34ca344b969a339bdf`，SDK `ccab066b11c10c7296f54768c8cf11456f8448eb`，内置 r2-v40，启用 `HIP_REP_TIMING_TRACE`。
