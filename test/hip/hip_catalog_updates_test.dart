@@ -14,7 +14,6 @@ import 'package:hiplab/hip/ui/hip_app.dart';
 import 'package:hiplab/hip/ui/library/action_filter.dart' show ActionCard;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
-import 'package:ugk_coach_ui/ugk_coach_ui.dart' show PoseHubDisplayUpdateDialog;
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 
 import 'hip_domain_test.dart' show loadContent, MemoryStorage;
@@ -127,13 +126,13 @@ void main() {
     final changesSub = first.updater.catalogChanges.listen(changes.add);
     try {
       expect(
-        await first.checkNow(),
+        await first.controller.checkNow(),
         trainer.PoseHubCatalogUpdateOutcome.updated,
       );
     } finally {
       await progressSub.cancel();
       await changesSub.cancel();
-      first.dispose();
+      await first.dispose();
     }
     expect(progress.first.phase, coach.PoseHubDisplayUpdatePhase.downloading);
     expect(progress.last.phase, coach.PoseHubDisplayUpdatePhase.completed);
@@ -169,12 +168,12 @@ void main() {
     final secondProgress = second.updater.displayProgress.listen(progress.add);
     try {
       expect(
-        await second.checkNow(),
+        await second.controller.checkNow(),
         trainer.PoseHubCatalogUpdateOutcome.notModified,
       );
     } finally {
       await secondProgress.cancel();
-      second.dispose();
+      await second.dispose();
     }
     expect(http.requests, [pointer]);
     expect(progress, isEmpty);
@@ -247,15 +246,20 @@ void main() {
       expect(downloadStarted.isCompleted, isTrue);
       await _pumpCatalogUntil(
         tester,
-        () => find.byType(PoseHubDisplayUpdateDialog).evaluate().isNotEmpty,
+        () => find
+            .byType(trainer.PoseHubCatalogUpdateDialog)
+            .evaluate()
+            .isNotEmpty,
       );
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(PoseHubDisplayUpdateDialog), findsOneWidget);
+      expect(find.byType(trainer.PoseHubCatalogUpdateDialog), findsOneWidget);
       expect(find.text('r2-v41'), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       interruptDownload.complete();
-      final failed = await tester.runAsync(situation.updates.checkNow);
+      final failed = await tester.runAsync(
+        situation.updates.controller.checkNow,
+      );
       expect(failed, trainer.PoseHubCatalogUpdateOutcome.failed);
       await tester.pumpAndSettle();
       expect(find.text('动作库更新未生效，仍可使用当前目录。'), findsOneWidget);
@@ -271,14 +275,14 @@ void main() {
 
       hasNewerVersion = false;
       await tester.tap(find.text('重试'));
-      await tester.runAsync(situation.updates.checkNow);
+      await tester.runAsync(situation.updates.controller.checkNow);
       await tester.pumpAndSettle();
-      expect(find.byType(PoseHubDisplayUpdateDialog), findsNothing);
+      expect(find.byType(trainer.PoseHubCatalogUpdateDialog), findsNothing);
       expect(find.byKey(const ValueKey('home-more')), findsOneWidget);
     } finally {
       if (!interruptDownload.isCompleted) interruptDownload.complete();
       await tester.pumpWidget(const SizedBox.shrink());
-      situation.updates.dispose();
+      await tester.runAsync(situation.updates.dispose);
       situation.policy.repository.dispose();
       HipPublicMedia.current = null;
       PoseHubCatalogUpdates.activeStore = null;
@@ -335,7 +339,10 @@ void main() {
       await _pumpCatalogUntil(tester, () => fixture.started.isCompleted);
       await _pumpCatalogUntil(
         tester,
-        () => find.byType(PoseHubDisplayUpdateDialog).evaluate().isNotEmpty,
+        () => find
+            .byType(trainer.PoseHubCatalogUpdateDialog)
+            .evaluate()
+            .isNotEmpty,
       );
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('更新动作库'), findsOneWidget);
@@ -364,7 +371,7 @@ void main() {
       await tester.tap(find.text('重试'));
       await _pumpCatalogUntil(tester, () => summary.evaluate().isNotEmpty);
       await tester.pumpAndSettle();
-      expect(find.byType(PoseHubDisplayUpdateDialog), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(
         trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
         'r2-v44',
@@ -380,6 +387,7 @@ void main() {
 
       await tester.tap(find.text('完成'));
       await tester.pumpAndSettle();
+      expect(find.byType(trainer.PoseHubCatalogUpdateDialog), findsNothing);
       await openPractice(tester);
       await tester.enterText(search, _NewCatalogFixture.name);
       await tester.pumpAndSettle();
@@ -413,7 +421,7 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
-      first.dispose();
+      await tester.runAsync(first.dispose);
       updates.remove(first);
       fixture.http.requests.clear();
       checks.clear();
@@ -426,7 +434,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(checks, [trainer.PoseHubCatalogUpdateOutcome.notModified]);
       expect(fixture.http.requests, [fixture.http.pointer]);
-      expect(find.byType(PoseHubDisplayUpdateDialog), findsNothing);
+      expect(find.byType(trainer.PoseHubCatalogUpdateDialog), findsNothing);
       expect(summary, findsNothing);
       await openPractice(tester);
       await tester.enterText(search, _NewCatalogFixture.name);
@@ -436,7 +444,7 @@ void main() {
       if (!fixture.firstDownload.isCompleted) fixture.firstDownload.complete();
       await tester.pumpWidget(const SizedBox.shrink());
       for (final update in updates) {
-        update.dispose();
+        await tester.runAsync(update.dispose);
       }
       messenger.setMockMethodCallHandler(pathProvider, null);
       HipPublicMedia.current = oldPolicy;
