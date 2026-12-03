@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-03 拍首语音修正
+
+共享 SDK 在拍首播启动词，第二拍起报数字，末拍在时长允许时播末次提示。旧 HipLab 自建训练组在相连的计次组之间补三秒倒数，原动作拍长保留。真机计时日志记录录音的实际起播事件。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42) · [验证台账](verification.md#2026-12-03-android-2087-拍首报数候选)
+
 ## 2026-12-03 动作库更新下沉 SDK
 
 由 SDK 统一展示下载、重试和激活结果。HipLab 用原有规则更新动作库和搜索，在已打开的详情页沿用页面状态。SDK 候选保留 2085 所用拍首报数、倒数和语音行为。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)

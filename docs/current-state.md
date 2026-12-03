@@ -1,5 +1,9 @@
 # 当前状态
 
+## 2026-12-03 拍首报数 Android 2087 候选
+
+SDK 的拍首修正已接入 `codex/catalog-update-sdk`，Android arm64 dev 包 **1.2.2+87 / 2087** 已同签覆盖 2085 并回读版本。语音调度的自动化测试通过，真机听感待验收。[版本台账](version-ledger.md#2026-12-03-android-2087-拍首报数候选) · [验证台账](verification.md#2026-12-03-android-2087-拍首报数候选)
+
 ## 2026-12-03 动作库更新 SDK 候选
 
 HipLab 主线已接收 PR #45，对应合并点 `59cd7c3`。后续 SDK 共用候选在 `codex/catalog-update-sdk`，已构建 Android arm64 dev 包 **1.2.2+86 / 2086**。动作库更新、重试、免重启搜索及冷启动缓存已通过软件验证。真机验收待完成。[版本台账](version-ledger.md#2026-12-03-android-2086-动作库-sdk-候选) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)

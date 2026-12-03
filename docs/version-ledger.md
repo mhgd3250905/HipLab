@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-03 Android 2087 拍首报数候选
+
+HipLab **1.2.2+87 / 2087**，`com.ugk.hiplab`，arm64-v8a dev。构建源 `621d737234b8925e35a32a34ca344b969a339bdf`，SDK `ccab066b11c10c7296f54768c8cf11456f8448eb`，内置 r2-v40，启用 `HIP_REP_TIMING_TRACE`。
+
+本机 APK `E:/AII-3D/hiplab-releases/rep-start-go-last-20261203/hiplab-1.2.2+87-arm64-rep-start-go-last-dev.apk`，59,649,863 字节，SHA-256 `b3cdd26f330628994d4778c6ff711c2a320761c664cef30092d91c4eb4fe49ca`。设备由 2085 覆盖到 2087，包管理器回读首次安装时间保持原值。[验证台账](verification.md#2026-12-03-android-2087-拍首报数候选)
+
 ## 2026-12-03 Android 2086 动作库 SDK 候选
 
 HipLab **1.2.2+86 / 2086**，包名 `com.ugk.hiplab`，Android arm64-v8a dev 测试包。构建源 `87f72ce98a75b8d4e0da25dcba709ed93b2a7332`，四个 SDK 包固定到 `845b4da5d589a6f6f63397f144d7dca62e6aa124`。包内 r2-v40，校验 750 项内置目录及显示资源。
