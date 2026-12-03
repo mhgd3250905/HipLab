@@ -126,8 +126,13 @@ class SessionScript {
   /// 2026-10-19: in English 「Slowly come out of it. Switch to the left
   /// side」 is 2.6 s and the 「three」 at 2 s used to cut its last half
   /// second). Whole seconds, so the ring still counts down evenly.
-  double switchSecondsFor(PlanStep s, HipSide? side) {
-    final need = (_len(switchClips(s, side)) + switchMargin).ceil() + 3;
+  double switchSecondsFor(
+    PlanStep s,
+    HipSide? side, {
+    double countInSeconds = 3,
+  }) {
+    final need =
+        (_len(switchClips(s, side)) + switchMargin).ceil() + countInSeconds;
     return math.max(switchSeconds, need).toDouble();
   }
 
@@ -241,6 +246,10 @@ class SessionScript {
     bool bySkip = false,
     List<VoiceCue>? sdkCountIn,
   }) {
+    final countInStart = sdkCountIn?.firstOrNull?.at;
+    bool fitsBeforeCountIn(VoiceCue cue) =>
+        countInStart == null || cue.at + _len(cue.clips) <= countInStart;
+
     switch (phase.kind) {
       case PhaseKind.prep:
         final s = steps[phase.step];
@@ -251,13 +260,16 @@ class SessionScript {
           'p.total',
           'min.$minutes',
         ];
+        final ready = VoiceCue(phase.seconds - 4, const [
+          'p.ready',
+        ], CuePriority.call);
         return [
-          ..._sequence(0, phase.seconds - 4.2, [
+          ..._sequence(0, countInStart ?? phase.seconds - 4.2, [
             (intro, CuePriority.info),
             (_preview(steps, phase.step, first: true), CuePriority.info),
             (['point.${s.drill.id}'], CuePriority.coach),
-          ]),
-          VoiceCue(phase.seconds - 4, const ['p.ready'], CuePriority.call),
+          ]).where(fitsBeforeCountIn),
+          if (fitsBeforeCountIn(ready)) ready,
           ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.rest:
@@ -271,18 +283,23 @@ class SessionScript {
           'sec.${phase.seconds.round()}',
         ];
         return [
-          ..._sequence(0, phase.seconds - 3.2, [
+          ..._sequence(0, countInStart ?? phase.seconds - 3.2, [
             (head, CuePriority.call),
             (_preview(steps, phase.step, first: false), CuePriority.info),
             (['point.${s.drill.id}'], CuePriority.coach),
             if (tip != null) ([tip], CuePriority.coach),
-          ]),
+          ]).where(fitsBeforeCountIn),
           ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.switchSide:
         final s = steps[phase.step];
+        final switchCue = VoiceCue(
+          0,
+          switchClips(s, phase.side),
+          CuePriority.call,
+        );
         return [
-          VoiceCue(0, switchClips(s, phase.side), CuePriority.call),
+          if (fitsBeforeCountIn(switchCue)) switchCue,
           ...(sdkCountIn ?? _countdown(phase.seconds)),
         ];
       case PhaseKind.done:
@@ -631,7 +648,7 @@ class HipSessionScript extends trainer.SessionScript {
     final localPhase = _fromTrainer(p, steps);
     if (p.startsRepsOnBeat) {
       // Keep the old plan's exercise-specific voice source and use the
-      // SDK's first-beat start call and remaining beat cues.
+      // SDK's numbered beat cues and final-repetition reminder.
       return trainer.SessionScript(
         source: _HipSource(
           lib,
@@ -674,7 +691,7 @@ class HipSessionScript extends trainer.SessionScript {
   }
 }
 
-const _countInSeconds = 3.0;
+const _countInSeconds = trainer.SessionBuilder.minimumCountedLeadInSeconds;
 
 /// App dose/asymmetry adapter. The shared engine consumes these phases.
 class HipSessionBuilder extends trainer.SessionBuilder {
@@ -701,7 +718,24 @@ class HipSessionBuilder extends trainer.SessionBuilder {
     for (final p in s.phases(script.steps)) {
       final item = p.step < items.length ? items[p.step] : null;
       if (!p.isWork) {
-        out.add(_toTrainer(p, script.steps, item: item, kits: script.kits));
+        final phase = _toTrainer(
+          p,
+          script.steps,
+          item: item,
+          kits: script.kits,
+        );
+        out.add(
+          p.kind == PhaseKind.switchSide &&
+                  phase.repCountTiming == trainer.RepCountTiming.beatStart
+              ? phase.withSeconds(
+                  s.switchSecondsFor(
+                    script.steps[p.step],
+                    p.side,
+                    countInSeconds: _countInSeconds,
+                  ),
+                )
+              : phase,
+        );
         continue;
       }
       final step = script.steps[p.step];
