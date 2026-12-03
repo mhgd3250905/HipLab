@@ -1,5 +1,17 @@
 # 开发日志
 
+## 2026-12-03 拍首报数更新
+
+SDK 让「开始」在首拍前播完，每个动作的数字仍落在对应拍首。能放下的末次提醒排在末拍前，准备快进只保留起播词。旧 HipLab 自建训练组给计次阶段预留 SDK 所需的倒数空间，动作拍长保持原值。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42)
+
+## 2026-12-03 拍首语音修正
+
+共享 SDK 在拍首播启动词，第二拍起报数字，末拍在时长允许时播末次提示。旧 HipLab 自建训练组在相连的计次组之间补三秒倒数，原动作拍长保留。真机计时日志记录录音的实际起播事件。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42) · [验证台账](verification.md#2026-12-03-android-2087-拍首报数候选)
+
+## 2026-12-03 动作库更新下沉 SDK
+
+由 SDK 统一展示下载、重试和激活结果。HipLab 用原有规则更新动作库和搜索，在已打开的详情页沿用页面状态。SDK 候选保留 2085 所用拍首报数、倒数和语音行为。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
+
 ## 2026-12-02 Android 84 Alpha 倒数同步
 
 从 `f4d9590` 升锁 SDK `a954381`，接入拍首模式的准备及换边倒数同步，单独提交内置目录断言修正 `260db72`。候选验证和签名构建通过后，合并点 `751f613` 与标签 `v1.2.2+84` 已推送。Google Play 封闭测试 Alpha 84 提交 #9 回读为审核中。[版本台账](version-ledger.md#2026-12-02-android-84-alpha-倒数同步) · [验证台账](verification.md#2026-12-02-android-84-alpha-倒数同步)

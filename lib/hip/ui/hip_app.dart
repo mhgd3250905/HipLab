@@ -5,8 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
-import 'package:ugk_coach_ui/ugk_coach_ui.dart'
-    show PoseHubDisplayUpdateDialogHost, PoseHubDisplayUpdateDialogStrings;
 import 'package:ugk_trainer_runtime/ugk_trainer.dart' as trainer;
 
 import '../coach/hip_coach_chat.dart';
@@ -264,7 +262,14 @@ class _HipAppState extends State<HipApp> {
               _mode(store.theme),
               updates == null
                   ? home
-                  : _DisplayUpdateHome(updates: updates, child: home),
+                  : Builder(
+                      builder: (context) =>
+                          trainer.PoseHubCatalogUpdatePresenter(
+                            controller: updates.controller,
+                            theme: HipSharedLibrary.theme(context),
+                            child: home,
+                          ),
+                    ),
               language: store.language,
             ),
           );
@@ -315,87 +320,6 @@ class _HipAppState extends State<HipApp> {
     },
     home: home,
   );
-}
-
-/// Starts the first check once the SDK host is mounted under the Navigator.
-class _DisplayUpdateHome extends StatefulWidget {
-  const _DisplayUpdateHome({required this.updates, required this.child});
-
-  final PoseHubCatalogUpdates updates;
-  final Widget child;
-
-  @override
-  State<_DisplayUpdateHome> createState() => _DisplayUpdateHomeState();
-}
-
-class _DisplayUpdateHomeState extends State<_DisplayUpdateHome> {
-  late final StreamSubscription<({String version, int count})> _activations;
-
-  @override
-  void initState() {
-    super.initState();
-    _activations = widget.updates.activations.listen((result) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        unawaited(
-          showDialog<void>(
-            context: context,
-            builder: (dialogContext) {
-              final text = HipText.of(dialogContext);
-              return AlertDialog(
-                title: Text(text.pick('动作库已更新', 'Action library updated')),
-                content: Text(
-                  text.pick(
-                    '已更新到 ${result.version}，共 ${result.count} 个动作',
-                    'Updated to ${result.version} with ${result.count} actions.',
-                  ),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(),
-                    child: Text(text.pick('完成', 'Done')),
-                  ),
-                ],
-              );
-            },
-          ),
-        );
-      });
-      WidgetsBinding.instance.ensureVisualUpdate();
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.updates.onAppReady();
-    });
-  }
-
-  @override
-  void dispose() {
-    unawaited(_activations.cancel());
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final sdkStrings = PoseHubDisplayUpdateDialogStrings.of(context);
-    final text = HipText.of(context);
-    return PoseHubDisplayUpdateDialogHost(
-      progress: widget.updates.displayProgress,
-      onRetry: () async {
-        await widget.updates.checkNow();
-      },
-      strings: PoseHubDisplayUpdateDialogStrings(
-        title: text.pick('更新动作库', 'Update action library'),
-        progress: sdkStrings.progress,
-        failure: text.pick(
-          '动作库更新未生效，仍可使用当前目录。',
-          'The update could not be applied. Your current library is still available.',
-        ),
-        retry: sdkStrings.retry,
-        fileCount: sdkStrings.fileCount,
-      ),
-      child: widget.child,
-    );
-  }
 }
 
 /// Points [HipColors] at the palette of the theme in effect and, when it
@@ -1238,7 +1162,7 @@ class _HipHomeState extends State<HipHome> {
 enum HipProgressSection { all, records, settings }
 
 // Keep this Settings label in sync with the trainer package in pubspec.lock.
-const _hipSdkRevision = 'a954381';
+const _hipSdkRevision = '662fe07';
 
 class HipProgressPage extends StatelessWidget {
   const HipProgressPage({

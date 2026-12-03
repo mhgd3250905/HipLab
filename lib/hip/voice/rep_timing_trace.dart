@@ -6,17 +6,33 @@ import 'package:ugk_trainer_runtime/ugk_trainer.dart' as trainer;
 const hipRepTimingTrace = bool.fromEnvironment('HIP_REP_TIMING_TRACE');
 
 class HipRepTimingVoiceOutput extends trainer.JustAudioVoiceOutput {
-  @override
-  Future<void> speakReportingStart(
+  void Function() _traceStart(
     List<String> assets,
-    void Function() onStarted,
-  ) => super.speakReportingStart(assets, () {
+    void Function()? onStarted,
+  ) => () {
     final names = assets.map(
       (asset) => Uri.tryParse(asset)?.pathSegments.lastOrNull ?? 'clip',
     );
     debugPrintSynchronously('HipRepTiming voice=${names.join(",")}');
-    onStarted();
-  });
+    onStarted?.call();
+  };
+
+  @override
+  Future<void> speakReportingStart(
+    List<String> assets,
+    void Function() onStarted,
+  ) => super.speakReportingStart(assets, _traceStart(assets, onStarted));
+
+  @override
+  Future<void> speakBefore(
+    List<String> assets,
+    Duration latestStartDelay, {
+    void Function()? onStarted,
+  }) => super.speakBefore(
+    assets,
+    latestStartDelay,
+    onStarted: _traceStart(assets, onStarted),
+  );
 
   @override
   Future<void> stopSpeech() {

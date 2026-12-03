@@ -1,5 +1,17 @@
 # 当前状态
 
+## 2026-12-03 拍首报数 Android 2088 候选
+
+Android arm64 dev 包 **1.2.2+88 / 2088** 已在真机覆盖安装。首拍报「一」，末拍保留数字，准备快进从「开始」直接进入首拍。语音时序自动化验证通过，真机听感待验收。[版本台账](version-ledger.md#2026-12-03-android-2088-拍首报数候选)
+
+## 2026-12-03 拍首报数 Android 2087 候选
+
+SDK 的拍首修正已接入 `codex/catalog-update-sdk`，Android arm64 dev 包 **1.2.2+87 / 2087** 已同签覆盖 2085 并回读版本。语音调度的自动化测试通过，真机听感待验收。[版本台账](version-ledger.md#2026-12-03-android-2087-拍首报数候选) · [验证台账](verification.md#2026-12-03-android-2087-拍首报数候选)
+
+## 2026-12-03 动作库更新 SDK 候选
+
+HipLab 主线已接收 PR #45，对应合并点 `59cd7c3`。后续 SDK 共用候选在 `codex/catalog-update-sdk`，已构建 Android arm64 dev 包 **1.2.2+86 / 2086**。动作库更新、重试、免重启搜索及冷启动缓存已通过软件验证。真机验收待完成。[版本台账](version-ledger.md#2026-12-03-android-2086-动作库-sdk-候选) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
+
 Git、真机和商店渠道按各条目对应的证据日期登记。12 月 2 日回读了 Google Play 与 iOS 候选 PR。
 
 | 对象 | 版本与状态 | 依据 |

@@ -270,7 +270,7 @@ abstract final class HipSharedLibrary {
         return DefaultAssetBundle(
           bundle: bundle,
           child: trainer.TrainingLibraryDetail(
-            key: ValueKey((action.id, active.catalog)),
+            key: ValueKey(action.id),
             action: action,
             config: localizedConfig,
             mediaPolicy: active,
