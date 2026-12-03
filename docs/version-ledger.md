@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-03 Android 2086 动作库 SDK 候选
+
+HipLab **1.2.2+86 / 2086**，包名 `com.ugk.hiplab`，Android arm64-v8a dev 测试包。构建源 `87f72ce98a75b8d4e0da25dcba709ed93b2a7332`，四个 SDK 包固定到 `845b4da5d589a6f6f63397f144d7dca62e6aa124`。包内 r2-v40，校验 750 项内置目录及显示资源。
+
+本机 APK 为 `E:/AII-3D/hiplab-releases/catalog-update-sdk-20261203/hiplab-1.2.2+86-arm64-catalog-update-sdk-dev.apk`，59,584,327 字节，SHA-256 `7ce9d94cc38d1014f52b089c04594a5266a36c320ed11008668750e8ef3b5faf`。测试证书与 2085 相同，SHA-256 `3761270a4764157f0e389014a9e5b800b05403bfddce0f4f7f8c039f6a53bdc7`。出包时 ADB 无设备，真机覆盖安装待完成。[验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
+
 ## 2026-12-02 Android 84 Alpha 倒数同步
 
 HipLab **1.2.2+84**，包名 `com.ugk.hiplab`，Google Play 版本码 **84**。出包和测试源为 `260db72e12e139ae306843922c9e81b087bfbfb8`，主线合并点为 `751f613b56822a9edb7bdfc32d54ff99af095727`，标签 `v1.2.2+84` 指向该合并点，二者文件树相同。四个 SDK 包固定到 `a95438159157d2a6206201e37a51f46a19341670`，内置 r2-v40，使用 stable 渠道。

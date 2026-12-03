@@ -1,5 +1,9 @@
 # 当前状态
 
+## 2026-12-03 动作库更新 SDK 候选
+
+HipLab 主线已接收 PR #45，对应合并点 `59cd7c3`。后续 SDK 共用候选在 `codex/catalog-update-sdk`，已构建 Android arm64 dev 包 **1.2.2+86 / 2086**。动作库更新、重试、免重启搜索及冷启动缓存已通过软件验证。真机验收待完成。[版本台账](version-ledger.md#2026-12-03-android-2086-动作库-sdk-候选) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
+
 Git、真机和商店渠道按各条目对应的证据日期登记。12 月 2 日回读了 Google Play 与 iOS 候选 PR。
 
 | 对象 | 版本与状态 | 依据 |

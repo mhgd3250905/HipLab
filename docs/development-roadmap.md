@@ -7,6 +7,8 @@
 
 ## 继续跟踪
 
+- Android dev 包 **2086** 已接入共享 SDK 更新，待真机验证下载完成后立即搜索、断网重试和冷启动复用缓存。[验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
+
 - Android **1.2.2 (84)** 已接入准备及换边倒数同步修正。出包时 ADB 无已连接真机，计数动作的画面与口播同步待真机验收。[验证台账](verification.md#2026-12-02-android-84-alpha-倒数同步)
 - Android Play Alpha **1.2.2 (84)** 的提交 #9 回读为审核中。原 Alpha 测试者当前可用 #8 的 81。[Play 提交 #9](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/9/details) · [版本台账](version-ledger.md#2026-12-02-android-84-alpha-倒数同步)
 - 12 月 1 日 Mac 回报 iOS App Store **1.2.2 (80)** 与 HipLab Premium 订阅组等待审核，过审后由开哥手动发布。Apple 警告 **90725** 所列 2027 年 4 月起的新版 SDK 要求待后续构建处理（Mac 回报）。[版本台账](version-ledger.md#2026-12-01-r2-v40-发版)
