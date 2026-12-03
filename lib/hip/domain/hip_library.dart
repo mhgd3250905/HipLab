@@ -39,14 +39,17 @@ bool inLibrary(HipContent c, String id) {
       !assessmentOnlyDrills.contains(id);
 }
 
-/// SDK plans and the library admit only HipLab's authorized public actions.
+Set<String> hipPublicLibraryIds(HipContent content) =>
+    content.publicLibraryActionIds ?? hiplabCoachAuthorizedActionIds;
+
+/// SDK plans and the library share the verified public training scope.
 /// Older pure-data fixtures can still exercise the original local kit path.
 bool inSdkLibrary(HipContent c, String id) {
   if (assessmentOnlyDrills.contains(id)) return false;
   final catalog = c.publicCatalog;
   return catalog == null
       ? inLibrary(c, id)
-      : hiplabCoachAuthorizedActionIds.contains(id) && catalog.contains(id);
+      : hipPublicLibraryIds(c).contains(id) && catalog.contains(id);
 }
 
 /// Display/safety DTO for an admitted SDK action, without inventing HipLab

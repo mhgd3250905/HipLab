@@ -19,6 +19,7 @@ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart'
         PoseHubCatalogUpdater,
         createPoseHubCatalogFileStore,
         createPoseHubCatalogHttpClient,
+        readVerifiedPoseHubCatalog,
         poseHubPackVersionOf;
 
 const hipBundledPoseHubPack = 'r2-v40';
@@ -34,7 +35,17 @@ const hipBundledPoseHubCatalogSha256 =
 /// The channel is fixed at build time: `--dart-define=POSEHUB_CATALOG_CHANNEL=
 /// dev|beta|stable`, defaulting to `stable`.
 class PoseHubCatalogUpdates with WidgetsBindingObserver {
-  PoseHubCatalogUpdates._(this.updater, this._http);
+  PoseHubCatalogUpdates._(this.updater, this._http) {
+    _transferEvents = updater.displayProgress.listen((event) {
+      // The SDK has saved the files. The app still has to publish its view.
+      if (event.phase != coach.PoseHubDisplayUpdatePhase.completed) {
+        _show(event);
+      }
+    });
+    _catalogEvents = updater.catalogChanges.listen((catalog) {
+      if (activateCatalog != null) _pendingCatalog = catalog;
+    });
+  }
 
   static const channelName = String.fromEnvironment(
     'POSEHUB_CATALOG_CHANNEL',
@@ -52,6 +63,21 @@ class PoseHubCatalogUpdates with WidgetsBindingObserver {
 
   final PoseHubCatalogUpdater updater;
   final _DisplayUpdateHttp _http;
+  late final StreamSubscription<coach.PoseHubDisplayUpdateProgress>
+  _transferEvents;
+  late final StreamSubscription<coach.PoseHubAppTestCatalog> _catalogEvents;
+  final _display =
+      StreamController<coach.PoseHubDisplayUpdateProgress>.broadcast();
+  final _activated =
+      StreamController<({String version, int count})>.broadcast();
+  coach.PoseHubDisplayUpdateProgress? _latest;
+  coach.PoseHubAppTestCatalog? _pendingCatalog;
+  PoseHubCatalogUpdateEvent? _failure;
+
+  Future<void> Function(coach.PoseHubAppTestCatalog)? activateCatalog;
+  Stream<coach.PoseHubDisplayUpdateProgress> get displayProgress =>
+      _display.stream;
+  Stream<({String version, int count})> get activations => _activated.stream;
 
   /// The verified cache opened by [start]; null when updates are disabled.
   static PoseHubCatalogStore? activeStore;
@@ -81,14 +107,21 @@ class PoseHubCatalogUpdates with WidgetsBindingObserver {
         http ?? createPoseHubCatalogHttpClient(),
         config.pointerUri,
       );
-      final updates = PoseHubCatalogUpdates._(
+      late final PoseHubCatalogUpdates updates;
+      updates = PoseHubCatalogUpdates._(
         PoseHubCatalogUpdater.withPersistentAssets(
           config: config,
           store: resolved,
           http: client,
           assetRootDirectory: assetRootDirectory,
           loadLocal: loadLocal,
-          onEvent: onEvent,
+          onEvent: (event) {
+            if (event.name == PoseHubCatalogUpdateEvent.failed ||
+                event.name == PoseHubCatalogUpdateEvent.blocked) {
+              updates._failure = event;
+            }
+            onEvent?.call(event);
+          },
         ),
         client,
       );
@@ -121,7 +154,8 @@ class PoseHubCatalogUpdates with WidgetsBindingObserver {
     final pointerBefore = _http.pointerRequests;
     final payloadBefore = _http.payloadRequests;
     final bytesBefore = _http.payloadBytes;
-    final outcome = await check();
+    _failure = null;
+    final outcome = await _checkAndActivate(check);
     if (outcome != PoseHubCatalogUpdateOutcome.throttled) {
       debugPrint(
         'PoseHubDisplayUpdate outcome=${outcome.name} '
@@ -131,11 +165,88 @@ class PoseHubCatalogUpdates with WidgetsBindingObserver {
       );
     }
     if (_disposed) return outcome;
-    if (outcome == PoseHubCatalogUpdateOutcome.updated) {
-      PoseHubActionLibrary.resetForNextSession();
-    }
     _onOutcome?.call(outcome);
     return outcome;
+  }
+
+  Future<PoseHubCatalogUpdateOutcome> _checkAndActivate(
+    Future<PoseHubCatalogUpdateOutcome> Function() check,
+  ) async {
+    try {
+      final activate = activateCatalog;
+      var catalog = _pendingCatalog;
+      final outcome = catalog == null
+          ? await check()
+          : PoseHubCatalogUpdateOutcome.updated;
+      if (_disposed) return outcome;
+      if (outcome == PoseHubCatalogUpdateOutcome.updated) {
+        if (activate != null) {
+          catalog =
+              _pendingCatalog ??
+              await readVerifiedPoseHubCatalog(updater.store);
+          if (catalog == null) {
+            throw StateError('The verified action catalog could not be read.');
+          }
+          _pendingCatalog = catalog;
+          await activate(catalog);
+          if (_disposed) return outcome;
+          _pendingCatalog = null;
+          PoseHubActionLibrary.resetForNextSession();
+          _finishDisplay(coach.PoseHubDisplayUpdatePhase.completed);
+          _activated.add((
+            version: poseHubPackVersionOf(catalog),
+            count: catalog.allActions.length,
+          ));
+        } else {
+          PoseHubActionLibrary.resetForNextSession();
+          _finishDisplay(coach.PoseHubDisplayUpdatePhase.completed);
+        }
+      } else if (outcome == PoseHubCatalogUpdateOutcome.failed ||
+          outcome == PoseHubCatalogUpdateOutcome.blocked) {
+        if (_latest?.phase != coach.PoseHubDisplayUpdatePhase.failed) {
+          _finishDisplay(
+            coach.PoseHubDisplayUpdatePhase.failed,
+            version: _failure?.pack,
+            error: _failure?.reason,
+          );
+        }
+      } else if (outcome != PoseHubCatalogUpdateOutcome.throttled &&
+          _latest != null) {
+        _finishDisplay(coach.PoseHubDisplayUpdatePhase.completed);
+      }
+      return outcome;
+    } catch (error) {
+      debugPrint('PoseHub catalogue could not be applied to HipLab: $error');
+      _finishDisplay(coach.PoseHubDisplayUpdatePhase.failed, error: '$error');
+      return PoseHubCatalogUpdateOutcome.failed;
+    }
+  }
+
+  void _show(coach.PoseHubDisplayUpdateProgress event) {
+    if (_disposed) return;
+    _latest = event;
+    _display.add(event);
+  }
+
+  void _finishDisplay(
+    coach.PoseHubDisplayUpdatePhase phase, {
+    String? version,
+    String? error,
+  }) {
+    final previous = _latest;
+    _show(
+      coach.PoseHubDisplayUpdateProgress(
+        phase: phase,
+        version: version ?? previous?.version ?? '',
+        totalFiles: previous?.totalFiles ?? 0,
+        completedFiles: previous?.completedFiles ?? 0,
+        totalBytes: previous?.totalBytes ?? 0,
+        receivedBytes: previous?.receivedBytes ?? 0,
+        totalsKnown: previous?.totalsKnown ?? false,
+        error: error,
+      ),
+    );
+    if (phase == coach.PoseHubDisplayUpdatePhase.completed) _latest = null;
   }
 
   bool _disposed = false;
@@ -154,6 +265,11 @@ class PoseHubCatalogUpdates with WidgetsBindingObserver {
 
   void dispose() {
     _disposed = true;
+    activateCatalog = null;
+    unawaited(_transferEvents.cancel());
+    unawaited(_catalogEvents.cancel());
+    unawaited(_display.close());
+    unawaited(_activated.close());
     WidgetsBinding.instance.removeObserver(this);
   }
 }

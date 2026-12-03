@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
 import 'package:ugk_coach_ui/ugk_coach_ui.dart'
-    show PoseHubDisplayUpdateDialogHost;
+    show PoseHubDisplayUpdateDialogHost, PoseHubDisplayUpdateDialogStrings;
 import 'package:ugk_trainer_runtime/ugk_trainer.dart' as trainer;
 
 import '../coach/hip_coach_chat.dart';
@@ -18,7 +18,6 @@ import '../data/hip_content_loader.dart';
 import '../data/hip_public_catalog.dart';
 import '../data/hip_public_media.dart';
 import '../data/hip_shared_library.dart';
-import '../data/hip_action_scope.dart';
 import '../data/posehub_catalog_updates.dart';
 import '../domain/hip_models.dart';
 import '../domain/hip_settings.dart';
@@ -96,16 +95,14 @@ class _HipAppState extends State<HipApp> {
   late Future<(HipStore, HipVoice)> _loading = _load();
 
   AppLifecycleListener? _membershipLifecycle;
-  StreamSubscription<coach.PoseHubAppTestCatalog>? _catalogChanges;
+  late final _bundledCatalog = loadHipBundledPublicCatalog();
   final _ownedMedia = <trainer.TrainingMediaPolicy>[];
   HipVoice? _updatedVoice;
 
   @override
   void initState() {
     super.initState();
-    _catalogChanges = widget.catalogUpdates?.updater.catalogChanges.listen(
-      (catalog) => unawaited(_applyCatalogUpdate(catalog)),
-    );
+    widget.catalogUpdates?.activateCatalog = _applyCatalogUpdate;
     if (widget.membership case final membership?) {
       unawaited(membership.refresh());
       _membershipLifecycle = AppLifecycleListener(
@@ -116,7 +113,7 @@ class _HipAppState extends State<HipApp> {
 
   @override
   void dispose() {
-    unawaited(_catalogChanges?.cancel());
+    widget.catalogUpdates?.activateCatalog = null;
     _membershipLifecycle?.dispose();
     widget.membership?.dispose();
     for (final policy in _ownedMedia) {
@@ -142,10 +139,9 @@ class _HipAppState extends State<HipApp> {
         widget.mediaPolicy ?? await HipPublicMedia.load(activeCatalog: catalog);
     if (widget.mediaPolicy == null) _ownedMedia.add(policy);
     HipPublicMedia.current = policy;
-    HipSharedLibrary.current = hipSharedLibraryConfig(
-      hipActionScope(
-        store.content.publicCatalog ?? hipCoachCatalogFromPublic(catalog),
-      ),
+    HipSharedLibrary.current = hipSharedLibraryForCatalog(
+      store.content,
+      catalog,
     );
     HipVoice voice;
     if (widget.voice != null) {
@@ -167,7 +163,6 @@ class _HipAppState extends State<HipApp> {
   }
 
   Future<void> _applyCatalogUpdate(coach.PoseHubAppTestCatalog catalog) async {
-    if (widget.store != null || widget.mediaPolicy != null) return;
     trainer.TrainingMediaPolicy? pending;
     try {
       final (store, initialVoice) = await _loading;
@@ -178,10 +173,12 @@ class _HipAppState extends State<HipApp> {
                   poseHubCatalogRevisionOf(catalog))) {
         return;
       }
-      final content = applyHipPublicTraining(store.content, catalog);
-      final library = hipSharedLibraryConfig(
-        hipActionScope(content.publicCatalog!),
+      final content = applyHipPublicTraining(
+        store.content,
+        catalog,
+        bundledCatalog: await _bundledCatalog,
       );
+      final library = hipSharedLibraryForCatalog(content, catalog);
       final policy = pending = await HipPublicMedia.load(
         activeCatalog: catalog,
       );
@@ -196,8 +193,6 @@ class _HipAppState extends State<HipApp> {
         HipSharedLibrary.current = library;
         store.usePublicTrainingContent(content);
       });
-    } on Object catch (error) {
-      debugPrint('PoseHub catalogue could not be applied to HipLab: $error');
     } finally {
       pending?.repository.dispose();
     }
@@ -334,22 +329,73 @@ class _DisplayUpdateHome extends StatefulWidget {
 }
 
 class _DisplayUpdateHomeState extends State<_DisplayUpdateHome> {
+  late final StreamSubscription<({String version, int count})> _activations;
+
   @override
   void initState() {
     super.initState();
+    _activations = widget.updates.activations.listen((result) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(
+          showDialog<void>(
+            context: context,
+            builder: (dialogContext) {
+              final text = HipText.of(dialogContext);
+              return AlertDialog(
+                title: Text(text.pick('动作库已更新', 'Action library updated')),
+                content: Text(
+                  text.pick(
+                    '已更新到 ${result.version}，共 ${result.count} 个动作',
+                    'Updated to ${result.version} with ${result.count} actions.',
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    child: Text(text.pick('完成', 'Done')),
+                  ),
+                ],
+              );
+            },
+          ),
+        );
+      });
+      WidgetsBinding.instance.ensureVisualUpdate();
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.updates.onAppReady();
     });
   }
 
   @override
-  Widget build(BuildContext context) => PoseHubDisplayUpdateDialogHost(
-    progress: widget.updates.updater.displayProgress,
-    onRetry: () async {
-      await widget.updates.checkNow();
-    },
-    child: widget.child,
-  );
+  void dispose() {
+    unawaited(_activations.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sdkStrings = PoseHubDisplayUpdateDialogStrings.of(context);
+    final text = HipText.of(context);
+    return PoseHubDisplayUpdateDialogHost(
+      progress: widget.updates.displayProgress,
+      onRetry: () async {
+        await widget.updates.checkNow();
+      },
+      strings: PoseHubDisplayUpdateDialogStrings(
+        title: text.pick('更新动作库', 'Update action library'),
+        progress: sdkStrings.progress,
+        failure: text.pick(
+          '动作库更新未生效，仍可使用当前目录。',
+          'The update could not be applied. Your current library is still available.',
+        ),
+        retry: sdkStrings.retry,
+        fileCount: sdkStrings.fileCount,
+      ),
+      child: widget.child,
+    );
+  }
 }
 
 /// Points [HipColors] at the palette of the theme in effect and, when it

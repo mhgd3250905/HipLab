@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 
-import '../../data/hip_action_scope.dart';
 import '../../data/hip_library_poster_bounds.dart';
 import '../../data/hip_public_media.dart';
 import '../../data/hip_shared_library.dart';
@@ -195,8 +194,7 @@ List<HipActionItem> hipActionItems(HipContent c, LibText t) {
     return _cache;
   }
   final scope =
-      HipSharedLibrary.current?.allowedActionIds ??
-      hiplabCoachAuthorizedActionIds;
+      HipSharedLibrary.current?.allowedActionIds ?? hipPublicLibraryIds(c);
   final out = <HipActionItem>[];
   final seen = <String>{};
   // The SDK library's own browse list when it is installed (what the SDK

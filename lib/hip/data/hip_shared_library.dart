@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:ugk_coach/ugk_coach.dart' as coach;
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 import '../domain/hip_library.dart';
+import '../domain/hip_models.dart';
 import '../domain/hip_session.dart';
 import '../trainer/hip_sdk_session_builder.dart';
 import '../ui/hip_theme.dart';
 import '../ui/library/library_actions.dart';
+import 'hip_action_scope.dart';
+import 'hip_public_catalog.dart';
 import 'hip_public_media.dart';
 import 'hip_public_display.dart';
 import 'hip_public_text_en.dart';
@@ -33,6 +36,19 @@ trainer.TrainingLibraryConfig hipSharedLibraryConfig(
           delivery: HipPublicMedia.current?.catalog,
         )
       : null,
+);
+
+/// The action library uses the same verified scope as the active HipContent.
+trainer.TrainingLibraryConfig hipSharedLibraryForCatalog(
+  HipContent content,
+  coach.PoseHubAppTestCatalog pack,
+) => hipSharedLibraryConfig(
+  hipCatalogScope(
+    content.publicCatalog ?? hipCoachCatalogFromPublic(pack),
+    hipPublicLibraryIds(
+      content,
+    ).where((id) => pack.tryGet(id)?.browsable != false),
+  ),
 );
 
 /// Shared by App routes and the Coach profile, which has no BuildContext.
@@ -241,7 +257,9 @@ abstract final class HipSharedLibrary {
       showDragHandle: true,
       builder: (sheetContext) {
         final active = HipPublicMedia.forLibrary(
-          trainer.TrainingMediaPolicyScope.maybeOf(sheetContext) ?? policy,
+          trainer.TrainingMediaPolicyScope.maybeOf(sheetContext) ??
+              HipPublicMedia.current ??
+              policy,
         );
         final localizedConfig = localized(sheetContext);
         final action = localizedConfig
@@ -252,6 +270,7 @@ abstract final class HipSharedLibrary {
         return DefaultAssetBundle(
           bundle: bundle,
           child: trainer.TrainingLibraryDetail(
+            key: ValueKey((action.id, active.catalog)),
             action: action,
             config: localizedConfig,
             mediaPolicy: active,

@@ -256,10 +256,13 @@ const hiplabCoachAuthorizedActionIds = <String>{
 };
 
 coach.CoachActionScopeManifest hipActionScope(coach.Catalog catalog) =>
-    coach.CoachActionScopeManifest.fromCatalogBytes(
-      appId: 'hiplab',
-      catalogBytes: utf8.encode(jsonEncode(catalog.toJson())),
-      allowedActionIds: hiplabCoachAuthorizedActionIds.where(
-        (id) => catalog[id] != null,
-      ),
-    );
+    hipCatalogScope(catalog, hiplabCoachAuthorizedActionIds);
+
+coach.CoachActionScopeManifest hipCatalogScope(
+  coach.Catalog catalog,
+  Iterable<String> actionIds,
+) => coach.CoachActionScopeManifest.fromCatalogBytes(
+  appId: 'hiplab',
+  catalogBytes: utf8.encode(jsonEncode(catalog.toJson())),
+  allowedActionIds: actionIds.where((id) => catalog[id] != null),
+);

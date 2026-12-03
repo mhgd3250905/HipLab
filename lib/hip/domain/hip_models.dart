@@ -446,8 +446,12 @@ class HipContent {
     Map<String, ActionKit> kits = const {},
     this.publicCatalog,
     this.publicRhythms = const {},
+    Set<String>? publicLibraryActionIds,
   }) : drills = {for (final d in drills) d.id: d},
-       kits = Map.unmodifiable(kits);
+       kits = Map.unmodifiable(kits),
+       publicLibraryActionIds = publicLibraryActionIds == null
+           ? null
+           : Set.unmodifiable(publicLibraryActionIds);
 
   final Map<String, HipDrill> drills;
 
@@ -455,6 +459,10 @@ class HipContent {
   /// routines and assessment, which retain their original content and rules.
   final coach.Catalog? publicCatalog;
   final Map<String, trainer.Rhythm> publicRhythms;
+
+  /// Library and training scope from a verified updated pack. Null retains the
+  /// bundled pack's curated scope. Coach applies its own scope separately.
+  final Set<String>? publicLibraryActionIds;
 
   /// Action kits by Pose-Hub action id (assets/action_kits); empty when the
   /// kits are not loaded – the player then falls back to timed holds.
@@ -479,12 +487,14 @@ class HipContent {
     kits: kits,
     publicCatalog: publicCatalog,
     publicRhythms: publicRhythms,
+    publicLibraryActionIds: publicLibraryActionIds,
   );
 
   HipContent withPublicTraining(
     coach.Catalog catalog,
-    Map<String, trainer.Rhythm> rhythms,
-  ) => HipContent(
+    Map<String, trainer.Rhythm> rhythms, {
+    Set<String>? libraryActionIds,
+  }) => HipContent(
     drills: drills.values.toList(),
     routines: routines,
     rules: rules,
@@ -492,6 +502,7 @@ class HipContent {
     kits: kits,
     publicCatalog: catalog,
     publicRhythms: Map.unmodifiable(rhythms),
+    publicLibraryActionIds: libraryActionIds,
   );
   final List<HipRoutine> routines;
   final AssessmentRules rules;
