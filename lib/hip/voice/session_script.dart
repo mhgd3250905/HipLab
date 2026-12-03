@@ -630,8 +630,8 @@ class HipSessionScript extends trainer.SessionScript {
     }
     final localPhase = _fromTrainer(p, steps);
     if (p.startsRepsOnBeat) {
-      // The SDK owns the numbered beats, including the first count of
-      // subsequent sets. Keep the old plan's exercise-specific voice source.
+      // Keep the old plan's exercise-specific voice source and use the
+      // SDK's first-beat start call and remaining beat cues.
       return trainer.SessionScript(
         source: _HipSource(
           lib,
@@ -655,6 +655,7 @@ class HipSessionScript extends trainer.SessionScript {
     if (p.kind == trainer.PhaseKind.rest &&
         p.nextExerciseId == null &&
         p.set > 1) {
+      if (sdkCountIn != null) return sdkCountIn;
       final kit = kits[p.exerciseId];
       return [
         VoiceCue(0, [
@@ -672,6 +673,8 @@ class HipSessionScript extends trainer.SessionScript {
     );
   }
 }
+
+const _countInSeconds = 3.0;
 
 /// App dose/asymmetry adapter. The shared engine consumes these phases.
 class HipSessionBuilder extends trainer.SessionBuilder {
@@ -705,14 +708,14 @@ class HipSessionBuilder extends trainer.SessionBuilder {
       final kit = script.kits[step.drill.id];
       final counted = kit?.kind.counted ?? false;
       var n = counted ? step.countedSetsOn(p.side) : step.holdSetsOn(p.side);
-      final gap = counted ? 0.0 : 5.0;
-      var per = (p.seconds - (n - 1) * gap) / n;
+      final gap = counted ? _countInSeconds : 5.0;
+      var per = counted ? p.seconds / n : (p.seconds - (n - 1) * gap) / n;
       if (!counted && per < 10) {
         n = 1;
         per = p.seconds;
       }
       for (var set = 1; set <= n; set++) {
-        if (set > 1 && gap > 0) {
+        if (set > 1) {
           out.add(
             _toTrainer(
               SessionPhase(
@@ -725,6 +728,7 @@ class HipSessionBuilder extends trainer.SessionBuilder {
               ),
               script.steps,
               item: item,
+              kits: script.kits,
             ),
           );
         }
@@ -806,6 +810,8 @@ trainer.SessionPhase _toTrainer(
     // pacing and D-01 asymmetry, without the one-off per-set lead.
     seconds: beatStart && beatReps != null
         ? beatReps * beatSeconds!
+        : beatStart
+        ? math.max(p.seconds, _countInSeconds)
         : p.seconds,
     exerciseId: exerciseId,
     item: phaseItem,

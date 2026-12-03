@@ -208,10 +208,14 @@ void main() {
       expect(() => script.cues(phase, planSeconds: 300), returnsNormally);
     }
     final hover = phases.firstWhere((p) => p.isWork && p.segmentId == 'hover');
-    expect(
-      script.cues(hover, planSeconds: 300).expand((cue) => cue.clips),
-      contains('n.1'),
-    );
+    final beats = script
+        .cues(hover, planSeconds: 300)
+        .where((cue) => cue.onBeat);
+    expect(beats.map((cue) => cue.voiceClips), [
+      ['p.go'],
+      ['p.last_rep'],
+    ]);
+    expect(beats.map((cue) => cue.at), [0, hover.repBeatSeconds]);
   });
 
   test(

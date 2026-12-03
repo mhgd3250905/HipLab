@@ -16,11 +16,15 @@ List<String> _numbers(List<trainer.FiredCue> fired) => [
       if (clip.startsWith('n.')) clip,
 ];
 
-trainer.SessionRunner _localRunner(HipContent content, TrainingPlan plan) {
+trainer.SessionRunner _localRunner(
+  HipContent content,
+  TrainingPlan plan, {
+  String language = 'zh',
+}) {
   expect(plan.sdkPlan, isNull);
   final script = HipSessionScript(
     lib: loadVoiceLibrary(),
-    lang: 'zh',
+    lang: language,
     steps: plan.steps,
     kits: content.kits,
     restSeconds: plan.transitionSeconds,
@@ -32,36 +36,30 @@ trainer.SessionRunner _localRunner(HipContent content, TrainingPlan plan) {
   return trainer.SessionRunner(trainer.SessionEngine(phases), script);
 }
 
-void _expectCountIn(trainer.SessionRunner runner, double workStart) {
-  final cutoff = runner.update(workStart - 3);
-  expect(_numbers(cutoff), isEmpty);
-  expect(
-    cutoff.where((event) => event.cue.onBeat && event.cue.clips.isEmpty),
-    hasLength(1),
-  );
+List<String> _clips(List<trainer.FiredCue> fired) => [
+  for (final event in fired) ...event.cue.voiceClips,
+];
 
-  final three = runner.update(workStart - 2);
-  final two = runner.update(workStart - 1);
-  expect(_numbers(three), ['n.3']);
-  expect(_numbers(two), ['n.2']);
-  expect(
-    [...three, ...two]
-        .where((event) => event.cue.voiceClips.any((c) => c.startsWith('n.')))
-        .every((event) => event.cue.onBeat),
-    isTrue,
-  );
+void _expectCountIn(trainer.SessionRunner runner, double workStart) {
+  for (var number = 3; number > 0; number--) {
+    final at = workStart - number;
+    final fired = runner.update(at);
+    expect(_numbers(fired), ['n.$number']);
+    final cue = fired.singleWhere(
+      (event) => event.cue.clips.contains('n.$number'),
+    );
+    expect(cue.time, closeTo(at, 1e-8));
+    expect(cue.cue.onBeat, isTrue);
+  }
 }
 
 void _expectFirstBeat(trainer.SessionRunner runner, double at) {
   final fired = runner.update(at);
-  expect(_numbers(fired), ['n.1']);
-  final count = fired.singleWhere((event) => event.cue.clips.contains('n.1'));
-  expect(count.time, closeTo(at, 1e-8));
-  expect(count.cue.onBeat, isTrue);
-  expect(
-    fired.expand((event) => event.cue.voiceClips),
-    isNot(anyElement(anyOf('p.go', 'p.go_right', 'p.again'))),
-  );
+  expect(_numbers(fired), isEmpty);
+  final start = fired.singleWhere((event) => event.cue.clips.contains('p.go'));
+  expect(start.time, closeTo(at, 1e-8));
+  expect(start.cue.onBeat, isTrue);
+  expect(_clips(fired), isNot(anyElement(anyOf('p.go_right', 'p.again'))));
   final engine = runner.engine;
   expect(engine.phase.repAt(engine.elapsedIn(at)), 1);
 }
@@ -71,47 +69,62 @@ void main() {
   final planner = TrainingPlanner(content);
   const profile = TrainingProfile();
 
-  test(
-    'local single practice starts at one and holds the beat across pause',
-    () {
-      final plan = planner.singlePlan(
-        content.drill('h-squat'),
-        const LibraryDose(reps: 4),
-        profile,
-      )!;
-      final runner = _localRunner(content, plan);
-      final engine = runner.engine;
-      final start = engine.phase.seconds;
-      _expectCountIn(runner, start);
-      _expectFirstBeat(runner, start);
+  for (final language in ['zh', 'en']) {
+    test(
+      'local practice uses Go and substitutes the eighth count ($language)',
+      () {
+        final plan = planner.singlePlan(
+          content.drill('h-squat'),
+          const LibraryDose(reps: 8),
+          profile,
+        )!;
+        final runner = _localRunner(content, plan, language: language);
+        final engine = runner.engine;
+        final start = engine.phase.seconds;
+        _expectCountIn(runner, start);
+        _expectFirstBeat(runner, start);
 
-      // The published kit has a 4 s cycle and a separate 1 s lead.
-      const cycle = 4.0;
-      expect(engine.phase.reps, 4);
-      expect(engine.phase.repBeatSeconds, cycle);
-      expect(engine.phase.seconds, 4 * cycle);
+        // The squat kit has a 4 s cycle and a separate 1 s legacy lead.
+        const cycle = 4.0;
+        expect(engine.phase.reps, 8);
+        expect(engine.phase.repBeatSeconds, cycle);
+        expect(engine.phase.seconds, 8 * cycle);
 
-      final pausedAt = start + 1;
-      expect(_numbers(runner.update(pausedAt)), isEmpty);
-      expect(_numbers(runner.update(pausedAt)), isEmpty);
-      expect(engine.phase.repAt(engine.elapsedIn(pausedAt)), 1);
+        final pausedAt = start + 1;
+        expect(_numbers(runner.update(pausedAt)), isEmpty);
+        expect(_numbers(runner.update(pausedAt)), isEmpty);
+        expect(engine.phase.repAt(engine.elapsedIn(pausedAt)), 1);
 
-      for (var rep = 2; rep <= 4; rep++) {
-        final beatAt = start + (rep - 1) * cycle;
-        final before = beatAt - .001;
-        expect(_numbers(runner.update(before)), isEmpty);
-        expect(engine.phase.repAt(engine.elapsedIn(before)), rep - 1);
-        expect(_numbers(runner.update(beatAt)), ['n.$rep']);
-        expect(engine.phase.repAt(engine.elapsedIn(beatAt)), rep);
-      }
+        for (var rep = 2; rep <= 8; rep++) {
+          final beatAt = start + (rep - 1) * cycle;
+          final before = beatAt - .001;
+          expect(_numbers(runner.update(before)), isEmpty);
+          expect(engine.phase.repAt(engine.elapsedIn(before)), rep - 1);
+          final fired = runner.update(beatAt);
+          if (rep == 8) {
+            expect(_numbers(fired), isEmpty);
+            final last = fired.singleWhere(
+              (event) => event.cue.voiceClips.contains('p.last_rep'),
+            );
+            expect(last.time, closeTo(beatAt, 1e-8));
+            expect(last.cue.onBeat, isTrue);
+          } else {
+            expect(_numbers(fired), ['n.$rep']);
+          }
+          expect(engine.phase.repAt(engine.elapsedIn(beatAt)), rep);
+        }
 
-      expect(_numbers(runner.update(start + 4 * cycle - .001)), isEmpty);
-      expect(engine.phase.isWork, isTrue);
-      expect(_numbers(runner.update(start + 4 * cycle)), isEmpty);
-      expect(engine.done, isTrue);
-      expect(engine.visits.last.seconds, 4 * cycle);
-    },
-  );
+        final justBeforeEnd = runner.update(start + 8 * cycle - .001);
+        expect(_clips(justBeforeEnd), isNot(contains('p.last_rep')));
+        expect(engine.phase.isWork, isTrue);
+        final end = runner.update(start + 8 * cycle);
+        expect(_numbers(end), isEmpty);
+        expect(_clips(end), isNot(contains('p.last_rep')));
+        expect(engine.done, isTrue);
+        expect(engine.visits.last.seconds, 8 * cycle);
+      },
+    );
+  }
 
   test(
     'saved local plan counts each set and counts in after side and rest',
@@ -136,8 +149,12 @@ void main() {
       expect(engine.phase.side, trainer.Side.right);
       expect(engine.phase.set, 1);
 
-      // This old plan uses contiguous sets on a side.
-      final rightSecond = start + engine.phase.seconds;
+      // These saved sets previously had no rest. The three-second count-in
+      // adds time between sets while preserving time on each rep.
+      final rightSecond = start + engine.phase.seconds + 3;
+      _expectCountIn(runner, rightSecond);
+      expect(engine.phase.kind, trainer.PhaseKind.rest);
+      expect(engine.phase.seconds, 3);
       _expectFirstBeat(runner, rightSecond);
       expect(engine.phase.side, trainer.Side.right);
       expect(engine.phase.set, 2);
@@ -151,7 +168,8 @@ void main() {
       expect(engine.phase.side, trainer.Side.left);
       expect(engine.phase.set, 1);
 
-      final leftSecond = leftStart + engine.phase.seconds;
+      final leftSecond = leftStart + engine.phase.seconds + 3;
+      _expectCountIn(runner, leftSecond);
       _expectFirstBeat(runner, leftSecond);
       expect(engine.phase.side, trainer.Side.left);
       expect(engine.phase.set, 2);
