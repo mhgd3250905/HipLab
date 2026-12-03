@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-04 Android 88 正式候选
+
+从 `main@4a877a6` 开 `release/sdk-catalog`。SDK 四包锁定到主线 `3c45988`，文件树与 dev 候选所用 `662fe07` 一致。按既有 Play 上传证书构建 stable AAB。实际版本码为 88，包内 r2-v40。[版本台账](version-ledger.md#2026-12-04-android-88-正式候选)
+
 ## 2026-12-03 拍首报数更新
 
 SDK 让「开始」在首拍前播完，每个动作的数字仍落在对应拍首。能放下的末次提醒排在末拍前，准备快进只保留起播词。旧 HipLab 自建训练组给计次阶段预留 SDK 所需的倒数空间，动作拍长保持原值。[SDK Draft PR #42](https://github.com/mhgd3250905/ugk-3d-pose-sdk/pull/42)

@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-04 Android 88 正式候选
+
+HipLab **1.2.2（88）**，`com.ugk.hiplab`，stable 渠道。Play「所有 app bundle」最高已上传版本码为 84。构建源 `3a9835198dea17d3de8a06904fa6174e3c46ad9e`，SDK 主线 `3c45988a46af66d4233d26aee7ca97dac644980c`。
+
+本机 AAB `E:/AII-3D/hiplab-releases/release-sdk-catalog-20261204/hiplab-1.2.2+88-stable-play.aab`，103,142,328 字节，SHA-256 `1cfc3fe444c02ccf87e1367a5dcc4faa7f596b70d735d0849f06d43f775d334e`。签名与 84 的 Play 上传证书一致，包内 r2-v40，包含 arm64-v8a、armeabi-v7a 和 x86_64。本机交付待排期提交。[验证台账](verification.md#2026-12-04-android-88-正式候选)
+
 ## 2026-12-03 Android 2088 拍首报数候选
 
 HipLab **1.2.2+88 / 2088**，`com.ugk.hiplab`，arm64-v8a dev。构建源 `a1de6c705caaf255e6453b09717311d53a812d43`，SDK `662fe077fd5d0e467a9e7274bed6f286bf3eb7b1`。内置 r2-v40，启用 `HIP_REP_TIMING_TRACE`。
