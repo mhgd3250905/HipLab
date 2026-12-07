@@ -8,6 +8,7 @@ import 'hip_app.dart' show HipProgressPage, HipProgressSection, HipSettingsPage;
 import 'hip_calm.dart';
 import 'hip_glass.dart';
 import 'hip_icons.dart';
+import 'hip_membership_invite.dart';
 import 'hip_membership_scope.dart';
 import 'hip_page_kit.dart';
 import 'hip_routes.dart';
@@ -118,6 +119,10 @@ class HipMorePage extends StatelessWidget {
               key: const ValueKey('more-membership'),
               glyph: HipGlyph.bolt,
               title: t.pick('HipLab 会员', 'HipLab Premium'),
+              subtitle: switch (membership.inviteExpiresAt) {
+                final end? => hipInviteTrialStatus(context, end),
+                null => null,
+              },
               meta: membership.isPremium ? t.pick('已开通', 'Active') : null,
               onTap: () =>
                   openHipMembership(context, membership, actions: actions),

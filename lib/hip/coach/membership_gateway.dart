@@ -25,8 +25,10 @@ class MembershipGateway extends http.BaseClient {
   final void Function(GatewayNotice) onNotice;
   final http.Client _client;
 
-  static String? get baseUrl {
-    final uri = Uri.tryParse(configuredUrl.trim());
+  static String? get baseUrl => normalizeBaseUrl(configuredUrl);
+
+  static String? normalizeBaseUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
     if (uri == null ||
         uri.scheme != 'https' ||
         uri.host.isEmpty ||
