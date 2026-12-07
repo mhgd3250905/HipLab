@@ -223,9 +223,20 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
     final at = _indexOf(key);
     if (at < 0 || _deleting.contains(key)) return;
     final step = _steps[at].$2;
-    if (isSdkGroupStep(content, step.kitId)) return _showSdkDose(step);
-    final kit = content.kit(step.kitId)!;
-    var dose = step.dose(kit);
+    final sdk = isSdkGroupStep(content, step.kitId);
+    final kit = sdk ? null : content.kit(step.kitId)!;
+    final base = kit == null
+        ? sdkDefaultDose(content, step.kitId)!
+        : DoseRules.kitDefault(kit);
+    if (sdk && base.seconds == null) return _showSdkDose(step);
+    final drill = sdk
+        ? hipSdkDrill(content, step.kitId)!
+        : content.drill(step.kitId);
+    final initial = kit == null ? step.sdkDose(content)! : step.dose(kit);
+    var dose = initial;
+    CustomStep toStep(LibraryDose value) => kit == null
+        ? CustomStep.sdk(content, step.kitId, value)!
+        : CustomStep.fromDose(kit, value);
     final result = await showLibSheet<LibraryDose>(
       context,
       builder: (context) => StatefulBuilder(
@@ -234,11 +245,11 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             sheetTitle(
-              drillName(content, content.drill(step.kitId), t.lang),
+              drillName(content, drill, t.lang),
               trailing: HipPressable(
                 key: const ValueKey('dose-reset'),
                 semanticLabel: t.resetDose,
-                onTap: () => setSheet(() => dose = DoseRules.kitDefault(kit)),
+                onTap: () => setSheet(() => dose = base),
                 child: Padding(
                   padding: const EdgeInsets.all(6),
                   child: Text(
@@ -253,12 +264,20 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
               ),
             ),
             const SizedBox(height: 12),
-            LibDosePanel(
-              kit: kit,
-              dose: dose,
-              single: false,
-              onChanged: (v) => setSheet(() => dose = v),
-            ),
+            if (kit == null)
+              LibTimedGroupDosePanel(
+                dose: dose,
+                defaultSeconds: base.seconds!,
+                sided: step.planItem(content)!.perSide,
+                onChanged: (v) => setSheet(() => dose = v),
+              )
+            else
+              LibDosePanel(
+                kit: kit,
+                dose: dose,
+                single: false,
+                onChanged: (v) => setSheet(() => dose = v),
+              ),
             const SizedBox(height: 14),
             HipPrimaryButton(
               key: const ValueKey('dose-done'),
@@ -269,15 +288,14 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
         ),
       ),
     );
-    if (result == null || !mounted) return;
+    if (result == null || result == initial || !mounted) return;
     // Re-find the step by key: it may have moved or been deleted meanwhile.
     final now = _indexOf(key);
     if (now < 0 || _deleting.contains(key)) return;
-    setState(() => _steps[now] = (key, CustomStep.fromDose(kit, result)));
+    setState(() => _steps[now] = (key, toStep(result)));
   }
 
-  /// SDK actions (M6) train at the SDK library's default dose; shown
-  /// read-only.
+  /// Counted catalog actions retain their existing read-only dose sheet.
   Future<void> _showSdkDose(CustomStep step) async {
     final t = LibText.of(context);
     final d = hipSdkDrill(content, step.kitId);

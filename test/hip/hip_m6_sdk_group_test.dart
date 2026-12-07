@@ -15,6 +15,7 @@ import 'package:hiplab/hip/domain/hip_pain.dart';
 import 'package:hiplab/hip/domain/hip_session.dart';
 import 'package:hiplab/hip/trainer/hip_sdk_session_builder.dart';
 import 'package:hiplab/hip/ui/hip_app.dart';
+import 'package:hiplab/hip/ui/hip_widgets.dart';
 import 'package:hiplab/hip/ui/library/group_editor_page.dart';
 import 'package:ugk_trainer_runtime/ugk_trainer.dart' as trainer;
 
@@ -280,6 +281,112 @@ void main() {
     expect(d.sets, 10);
   });
 
+  testWidgets(
+    'catalog timed editor saves an explicit single set on both sides',
+    (tester) async {
+      const id = 'o-stand-quad';
+      const group = CustomRoutine(
+        id: 'timed-group',
+        name: '扶椅拉伸',
+        steps: [CustomStep(id)],
+      );
+      expect(isSdkGroupStep(content, id), isTrue);
+      expect(sdkStepDoseText(content, group.steps.single), '2 组 × 每侧 30 秒');
+      final oneSet = CustomStep.sdk(
+        content,
+        id,
+        const LibraryDose(seconds: 30, sets: 1),
+      )!;
+      expect(oneSet, isNot(group.steps.single));
+      expect(oneSet.toJson(), {'kitId': id, 'sets': 1});
+
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final previous = HipSharedLibrary.current;
+      final fixture = installPublicMediaFixture(sharedLibrary: true);
+      addTearDown(() => HipSharedLibrary.current = previous);
+      final storage = MemoryStorage();
+      final store = HipStore(content: content, storage: storage);
+      await store.initialize();
+      store
+        ..safety = {'pregnancy': false, 'surgery': false, 'acute': false}
+        ..identity = HipIdentity.office;
+      await store.saveCustomRoutine(group);
+      await tester.pumpWidget(
+        HipApp(store: store, videoEnabled: false, mediaPolicy: fixture.policy),
+      );
+      await tester.pumpAndSettle();
+      await openGroups(tester);
+      await tester.tap(find.byKey(const ValueKey('group-card-timed-group')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('editor-row-0')));
+      await tester.pumpAndSettle();
+
+      Finder byKey(String key) => find.byKey(ValueKey(key));
+      String? value(String key) => tester.widget<Text>(byKey(key)).data;
+      VoidCallback? handler(String key) =>
+          tester.widget<HipCircleButton>(byKey(key)).onPressed;
+      Future<void> tap(String key, {int count = 1}) async {
+        for (var i = 0; i < count; i++) {
+          await tester.tap(byKey(key));
+          await tester.pump();
+        }
+      }
+
+      expect(find.text('扶椅站姿大腿前侧拉伸'), findsWidgets);
+      expect(find.text('每组每侧时长'), findsOneWidget);
+      expect(find.text('默认 30 · 10–180 秒'), findsOneWidget);
+      expect(find.text('1–6 组'), findsOneWidget);
+      expect(value('dose-value'), '30 秒');
+      expect(value('dose-sets'), '2 组');
+      await tap('dose-value-down', count: 4);
+      await tap('dose-sets-down');
+      expect(value('dose-value'), '10 秒');
+      expect(value('dose-sets'), '1 组');
+      expect(handler('dose-value-down'), isNull);
+      expect(handler('dose-sets-down'), isNull);
+
+      await tap('dose-reset');
+      expect(value('dose-value'), '30 秒');
+      expect(value('dose-sets'), '2 组');
+      await tap('dose-value-up');
+      await tap('dose-sets-down');
+      expect(value('dose-value'), '35 秒');
+      expect(value('dose-sets'), '1 组');
+      await tap('dose-done');
+      await tester.pumpAndSettle();
+      await tap('editor-save');
+      await tester.pumpAndSettle();
+
+      final reloaded = HipStore(content: content, storage: storage);
+      await reloaded.initialize();
+      final saved = reloaded.customRoutines.single;
+      expect(saved.steps.single.toJson(), {
+        'kitId': id,
+        'seconds': 35,
+        'sets': 1,
+      });
+      expect(sdkStepDoseText(content, saved.steps.single), '每侧 35 秒');
+      final session = TrainingPlanner(
+        content,
+      ).customPlan(saved, reloaded.profile)!;
+      final work = hipSdkSessionBuilder(
+        content,
+      ).phases(session.sdkPlan!).where((phase) => phase.isWork);
+      expect(work.map((phase) => phase.side), [
+        trainer.Side.right,
+        trainer.Side.left,
+      ]);
+      expect(work.map((phase) => phase.set), [1, 1]);
+      expect(work.map((phase) => phase.seconds), [35, 35]);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      reloaded.dispose();
+      store.dispose();
+    },
+  );
+
   testWidgets('picker adds an SDK action and the editor shows it', (
     tester,
   ) async {
@@ -313,6 +420,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('editor-row-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('sdk-dose')), findsOneWidget);
+    expect(find.byKey(const ValueKey('dose-value-up')), findsNothing);
+    expect(find.byKey(const ValueKey('dose-sets-up')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('dose-done')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('editor-save')));

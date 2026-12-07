@@ -520,7 +520,7 @@ void main() {
       expect(find.byKey(ValueKey('group-card-${g.id}')), findsOneWidget);
     });
 
-    testWidgets('editor: dose sheet within kit range; discard asks first', (
+    testWidgets('editor: timed dose bounds; discard asks first', (
       tester,
     ) async {
       final store = await pumpApp(
@@ -540,11 +540,16 @@ void main() {
       await tester.pumpAndSettle();
       Text text(String k) => tester.widget<Text>(find.byKey(ValueKey(k)));
       expect(text('dose-value').data, '35 秒');
-      for (var i = 0; i < 10; i++) {
+      for (var i = 0; i < 30; i++) {
         await tester.tap(find.byKey(const ValueKey('dose-value-up')));
         await tester.pump();
       }
-      expect(text('dose-value').data, '70 秒'); // 2× default
+      for (var i = 0; i < 6; i++) {
+        await tester.tap(find.byKey(const ValueKey('dose-sets-up')));
+        await tester.pump();
+      }
+      expect(text('dose-value').data, '180 秒');
+      expect(text('dose-sets').data, '6 组');
       await tester.tap(find.byKey(const ValueKey('dose-done')));
       await tester.pumpAndSettle();
       expect(find.textContaining('已调整'), findsOneWidget);

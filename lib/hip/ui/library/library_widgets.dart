@@ -477,7 +477,6 @@ class LibDosePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = LibText.of(context);
     final unit = DoseRules.unit(kit, single: single);
     final r = DoseRules.range(kit, single: single);
     final v = DoseRules.value(kit, dose, single: single);
@@ -485,20 +484,87 @@ class LibDosePanel extends StatelessWidget {
     // Shown estimate includes the 5 s side switch (not in TrainingPlan time).
     final total =
         DoseRules.stepSeconds(kit, dose, single: single) + (kit.sided ? 5 : 0);
-    void set(int nv) {
-      final c = r.clamp(nv);
-      onChanged(
+    return _DosePanel(
+      sided: kit.sided,
+      timed: timed,
+      group: !single,
+      valueRange: r,
+      value: v,
+      setsRange: DoseRules.setsRange(kit, single: single),
+      sets: dose.sets,
+      total: showTotal ? total : null,
+      onValueChanged: (value) => onChanged(
         timed
-            ? LibraryDose(seconds: c, sets: dose.sets)
+            ? LibraryDose(seconds: value, sets: dose.sets)
             // Keeps a copied step's hold; its pace was for the old reps.
             : LibraryDose(
-                reps: c,
+                reps: value,
                 sets: dose.sets,
                 holdSeconds: dose.holdSeconds,
               ),
-      );
-    }
+      ),
+      onSetsChanged: (sets) => onChanged(dose.copyWith(sets: sets)),
+    );
+  }
+}
 
+/// The same dose controls for a catalogue hold, which has no local action kit.
+class LibTimedGroupDosePanel extends StatelessWidget {
+  const LibTimedGroupDosePanel({
+    super.key,
+    required this.dose,
+    required this.defaultSeconds,
+    required this.sided,
+    required this.onChanged,
+  });
+  final LibraryDose dose;
+  final int defaultSeconds;
+  final bool sided;
+  final ValueChanged<LibraryDose> onChanged;
+
+  @override
+  Widget build(BuildContext context) => _DosePanel(
+    sided: sided,
+    timed: true,
+    group: true,
+    valueRange: DoseRules.timedGroupSeconds(defaultSeconds),
+    value: dose.seconds ?? defaultSeconds,
+    setsRange: DoseRules.timedGroupSets,
+    sets: dose.sets,
+    total: null,
+    onValueChanged: (seconds) => onChanged(dose.copyWith(seconds: seconds)),
+    onSetsChanged: (sets) => onChanged(dose.copyWith(sets: sets)),
+  );
+}
+
+class _DosePanel extends StatelessWidget {
+  const _DosePanel({
+    required this.sided,
+    required this.timed,
+    required this.group,
+    required this.valueRange,
+    required this.value,
+    required this.setsRange,
+    required this.sets,
+    required this.total,
+    required this.onValueChanged,
+    required this.onSetsChanged,
+  });
+  final bool sided;
+  final bool timed;
+  final bool group;
+  final DoseRange valueRange;
+  final int value;
+  final DoseRange setsRange;
+  final int sets;
+  final int? total;
+  final ValueChanged<int> onValueChanged;
+  final ValueChanged<int> onSetsChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = LibText.of(context);
+    final total = this.total;
     return HipPanel(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
@@ -514,12 +580,12 @@ class LibDosePanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              if (kit.sided) tintTag(t.bothSides),
+              if (sided) tintTag(t.bothSides),
               const SizedBox(width: 8),
               // Wraps under large text instead of overflowing (390 ×1.5,
               // sided drills: 5 px, found by the PR #22 F3 test).
               Expanded(
-                child: showTotal
+                child: total != null
                     ? Text(
                         t.about(t.duration(total)),
                         key: const ValueKey('dose-total'),
@@ -534,24 +600,37 @@ class LibDosePanel extends StatelessWidget {
           _stepper(
             context,
             id: 'value',
-            label: timed ? t.secondsLabel(kit.sided) : t.repsLabel(kit.sided),
-            value: timed ? t.secondsValue(v) : t.repsValue(v),
-            hint: t.rangeHint(r.base, r.min, r.max, seconds: timed),
-            onDown: v > r.min ? () => set(v - r.step) : null,
-            onUp: v < r.max ? () => set(v + r.step) : null,
+            label: timed
+                ? (group ? t.groupSecondsLabel(sided) : t.secondsLabel(sided))
+                : t.repsLabel(sided),
+            value: timed ? t.secondsValue(value) : t.repsValue(value),
+            hint: t.rangeHint(
+              valueRange.base,
+              valueRange.min,
+              valueRange.max,
+              seconds: timed,
+            ),
+            onDown: value > valueRange.min
+                ? () =>
+                      onValueChanged(valueRange.clamp(value - valueRange.step))
+                : null,
+            onUp: value < valueRange.max
+                ? () =>
+                      onValueChanged(valueRange.clamp(value + valueRange.step))
+                : null,
           ),
           Divider(height: 20, color: HipColors.line),
           _stepper(
             context,
             id: 'sets',
             label: t.setsLabel,
-            value: t.setsValue(dose.sets),
-            hint: t.setsHint,
-            onDown: dose.sets > 1
-                ? () => onChanged(dose.copyWith(sets: dose.sets - 1))
+            value: t.setsValue(sets),
+            hint: t.setsHint(setsRange.max),
+            onDown: sets > setsRange.min
+                ? () => onSetsChanged(setsRange.clamp(sets - setsRange.step))
                 : null,
-            onUp: dose.sets < DoseRules.maxSets
-                ? () => onChanged(dose.copyWith(sets: dose.sets + 1))
+            onUp: sets < setsRange.max
+                ? () => onSetsChanged(setsRange.clamp(sets + setsRange.step))
                 : null,
           ),
         ],

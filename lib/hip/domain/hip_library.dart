@@ -242,8 +242,8 @@ class DoseRange {
 ///   unsided), counted 10 reps per side; 保持 / 呼吸 / 带停留 rhythms are
 ///   timed. Sets default 1, 1–3.
 /// * Custom group steps start from the action kit's `training.defaults`;
-///   reps 1…2× default, seconds ½…2× default in 5 s steps (min 10 s),
-///   sets 1–3.
+///   counted steps keep reps 1…2× default and sets 1–3. Timed steps accept
+///   10–180 s in 5 s steps and 1–6 sets.
 /// * The single-practice steppers use the same rule around their own
 ///   default (reps 1–20, seconds 30–120).
 ///
@@ -287,14 +287,19 @@ abstract final class DoseRules {
     base,
   );
 
+  static DoseRange timedGroupSeconds(int base) => DoseRange(10, 180, 5, base);
+  static const timedGroupSets = DoseRange(1, 6, 1, 1);
+
   static DoseRange range(ActionKit k, {required bool single}) {
     final d = single ? singleDefault(k) : kitDefault(k);
-    return unit(k, single: single) == DoseUnit.reps
-        ? repRange(d.reps!)
-        : secondRange(d.seconds!);
+    if (unit(k, single: single) == DoseUnit.reps) return repRange(d.reps!);
+    return single ? secondRange(d.seconds!) : timedGroupSeconds(d.seconds!);
   }
 
   static const setRange = DoseRange(1, maxSets, 1, 1);
+
+  static DoseRange setsRange(ActionKit k, {required bool single}) =>
+      !single && !k.kind.counted ? timedGroupSets : setRange;
 
   /// The one value the stepper shows for [d].
   static int value(ActionKit k, LibraryDose d, {required bool single}) {
@@ -308,7 +313,7 @@ abstract final class DoseRules {
   static LibraryDose clamp(ActionKit k, LibraryDose d, {required bool single}) {
     final r = range(k, single: single);
     final v = r.clamp(value(k, d, single: single));
-    final sets = setRange.clamp(d.sets);
+    final sets = setsRange(k, single: single).clamp(d.sets);
     int? within(int? x, int max) =>
         x == null || x < 1 ? null : math.min(x, max);
     return unit(k, single: single) == DoseUnit.reps
@@ -426,6 +431,8 @@ class CustomStep {
   final String kitId;
   final int? reps;
   final int? seconds;
+
+  /// Null uses the action's default. One can override a multi-set default.
   final int? sets;
 
   /// Hold of a 带停留 rep when it differs from the kit (copied routine
@@ -439,7 +446,7 @@ class CustomStep {
   bool get adjusted =>
       reps != null ||
       seconds != null ||
-      (sets ?? 1) != 1 ||
+      sets != null ||
       holdSeconds != null ||
       paceSeconds != null;
 
@@ -534,7 +541,7 @@ class CustomStep {
     'kitId': kitId,
     'reps': ?reps,
     'seconds': ?seconds,
-    if (sets != null && sets != 1) 'sets': sets,
+    'sets': ?sets,
     'holdSeconds': ?holdSeconds,
     'paceSeconds': ?paceSeconds,
   };
@@ -545,13 +552,13 @@ class CustomStep {
       other.kitId == kitId &&
       other.reps == reps &&
       other.seconds == seconds &&
-      (other.sets ?? 1) == (sets ?? 1) &&
+      other.sets == sets &&
       other.holdSeconds == holdSeconds &&
       other.paceSeconds == paceSeconds;
 
   @override
   int get hashCode =>
-      Object.hash(kitId, reps, seconds, sets ?? 1, holdSeconds, paceSeconds);
+      Object.hash(kitId, reps, seconds, sets, holdSeconds, paceSeconds);
 }
 
 class CustomRoutine {

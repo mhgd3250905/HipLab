@@ -103,6 +103,9 @@ class LibText {
       sided ? _('每侧次数', 'Reps each side') : _('次数', 'Reps');
   String secondsLabel(bool sided) =>
       sided ? _('每侧时长', 'Time each side') : _('时长', 'Time');
+  String groupSecondsLabel(bool sided) => sided
+      ? _('每组每侧时长', 'Time per set, each side')
+      : _('每组时长', 'Time per set');
   String get setsLabel => _('组数', 'Sets');
   String repsValue(int v) => _('$v 次', '$v');
   String secondsValue(int v) => _('$v 秒', '${v}s');
@@ -111,7 +114,7 @@ class LibText {
     '默认 $base · $min–$max${seconds ? ' 秒' : ''}',
     'default $base · $min–$max${seconds ? ' s' : ''}',
   );
-  String get setsHint => _('1–3 组', '1–3 sets');
+  String setsHint(int max) => _('1–$max 组', '1–$max sets');
   String get less => _('减少', 'Less');
   String get more => _('增加', 'More');
   String get addToGroup => _('加入训练组', 'Add to group');

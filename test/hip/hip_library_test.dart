@@ -124,16 +124,16 @@ void main() {
     });
 
     test(
-      'group steps: kit defaults, reps 1–2×, seconds ½–2× by 5 s, min 10',
+      'group steps: timed 10–180 s in 5 s steps and 1–6 sets; counted rules stay',
       () {
         expect(
           DoseRules.kitDefault(kit('s-pigeon')),
           const LibraryDose(seconds: 35),
         );
         final s = DoseRules.range(kit('s-pigeon'), single: false);
-        expect([s.min, s.max, s.step], [20, 70, 5]);
+        expect([s.min, s.max, s.step], [10, 180, 5]);
         final fig4 = DoseRules.range(kit('o-seated-fig4'), single: false); // 25
-        expect([fig4.min, fig4.max], [15, 50]);
+        expect([fig4.min, fig4.max], [10, 180]);
         final reps = DoseRules.range(kit('glute-max-A'), single: false); // 6
         expect([reps.min, reps.max], [1, 12]);
         // Out of range → clamped; off-grid seconds snap to 5 s.
@@ -143,7 +143,7 @@ void main() {
             const LibraryDose(seconds: 7, sets: 9),
             single: false,
           ),
-          const LibraryDose(seconds: 20, sets: 3),
+          const LibraryDose(seconds: 10, sets: 6),
         );
         expect(
           DoseRules.clamp(
@@ -156,10 +156,10 @@ void main() {
         expect(
           DoseRules.clamp(
             kit('glute-max-A'),
-            const LibraryDose(reps: 40),
+            const LibraryDose(reps: 40, sets: 9),
             single: false,
           ),
-          const LibraryDose(reps: 12),
+          const LibraryDose(reps: 12, sets: 3),
         );
         for (final k in libraryDrills(content).map((d) => kit(d.id))) {
           final r = DoseRules.range(k, single: false);
@@ -170,8 +170,7 @@ void main() {
             reason: '${k.id} default in range',
           );
           if (DoseRules.unit(k, single: false) == DoseUnit.seconds) {
-            expect(r.min, greaterThanOrEqualTo(10), reason: k.id);
-            expect(r.min % 5, 0, reason: k.id);
+            expect([r.min, r.max, r.step], [10, 180, 5], reason: k.id);
           }
         }
       },
@@ -272,7 +271,7 @@ void main() {
         expect(g.name.runes.length, CustomRoutine.maxName);
         expect(g.restSeconds, 15);
         expect(g.steps.length, CustomRoutine.maxSteps);
-        expect(g.steps[0], const CustomStep('s-pigeon', seconds: 70, sets: 3));
+        expect(g.steps[0], const CustomStep('s-pigeon', seconds: 180, sets: 6));
         expect(g.steps[1], const CustomStep('glute-max-A', reps: 1));
         expect(
           CustomRoutinesCodec.decode({'v': 2, 'items': []}, content),
