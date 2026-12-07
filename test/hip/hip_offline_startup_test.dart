@@ -8,6 +8,7 @@ import 'package:hiplab/hip/coach/coach_config.dart';
 import 'package:hiplab/hip/coach/hip_coach_chat.dart';
 import 'package:hiplab/hip/coach/hip_coach_profile.dart';
 import 'package:hiplab/hip/control/hip_store.dart';
+import 'package:hiplab/hip/data/hip_action_scope.dart';
 import 'package:hiplab/hip/data/hip_content_loader.dart';
 import 'package:hiplab/hip/data/hip_public_media.dart';
 import 'package:hiplab/hip/data/hip_shared_library.dart';

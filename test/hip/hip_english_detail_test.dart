@@ -218,7 +218,7 @@ void main() {
         await capture(tester, '${language.id}-group-editor');
         await tester.tap(find.byKey(const ValueKey('editor-row-0')));
         await tester.pumpAndSettle();
-        expect(find.text(t.secondsLabel(true)), findsOneWidget);
+        expect(find.text(t.groupSecondsLabel(true)), findsOneWidget);
         expect(find.byKey(const ValueKey('dose-value-up')), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('dose-value-up')));
         await tester.pump();

@@ -70,6 +70,14 @@ String hipFacetLabel(LibText t, String value) => t.isEn
             '门框': 'Doorframe',
             '训练凳': 'Bench',
             '杠铃': 'Barbell',
+            '门锚': 'Door anchor',
+            '脚踝绑带': 'Ankle strap',
+            '稳固台面': 'Sturdy countertop',
+            '健腹轮': 'Ab wheel',
+            '稳固桌子': 'Sturdy table',
+            '稳固沙发或床的固定点': 'Anchor point on a sturdy sofa or bed',
+            '台阶': 'Steps',
+            '桌子/台面': 'Table or countertop',
             '其他器械': 'Other equipment',
           }[value] ??
           value

@@ -185,12 +185,12 @@ void main() {
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
     final downloadStarted = Completer<void>();
     final interruptDownload = Completer<void>();
+    const nextPack = 'r2-v45';
     var hasNewerVersion = true;
     final situation = (await tester.runAsync(() async {
       final root = await Directory('.dart_tool').createTemp('posehub-dialog-');
       final bytes = await File(hipPublicCatalogAsset).readAsBytes();
       final baseline = await loadHipBundledPublicCatalog();
-      const nextPack = 'r2-v41';
       final nextCatalog = pointer.resolve('../$nextPack/catalog.json');
       final http = _CatalogFixtureHttp(pointer, {
         pointer: () async {
@@ -253,7 +253,7 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(trainer.PoseHubCatalogUpdateDialog), findsOneWidget);
-      expect(find.text('r2-v41'), findsOneWidget);
+      expect(find.text(nextPack), findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
       interruptDownload.complete();
