@@ -2,6 +2,14 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-07 Android 90 正式版送审
+
+**1.2.2 (90)**，正式轨道、stable、`com.ugk.hiplab`。构建源 `7e01f300e8b300becfcfc8172de4891364c6e781`，SDK `3a4318a9ed6a03e98374a3b39554646814989e48`，内置 r2-v44。签名 AAB 为 `E:/AII-3D/hiplab-releases/timed-dose-production-20261207/hiplab-1.2.2+90-stable-play.aab`，111,256,068 字节，SHA-256 `5e78286a3e336d0008855e6d755c9278003ff608830a903d1844286ab2b20bc9`。
+
+Play 正式轨道第 12 号提交回读为审核中，第 11 号（89）已取消。178 个国家和地区逐项对齐 Flare 正式轨道。自管式发布关闭，过审后自动全面发布。[Play 提交 #12](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/12/details)
+
+同一运行源码另出 **1.2.2 (2090)** arm64 测试 APK，包名 `com.ugk.hiplab.voicetest`。本机文件 `E:/AII-3D/hiplab-releases/voice-countdown-test-20261207/HipLab-Voice-Test-7e01f300-3a4318a9-stable-arm64-debug.apk`，142,534,287 字节，SHA-256 `6a462340cf856a97d4b7a7f05884d2a3013219dda3254354b397884752192021`。ADB 未识别到真机，尚未安装。[验证台账](verification.md#2026-12-07-android-90-正式版与-2090-测试包)
+
 ## 2026-12-03 Android 2088 拍首报数候选
 
 HipLab **1.2.2+88 / 2088**，`com.ugk.hiplab`，arm64-v8a dev。构建源 `a1de6c705caaf255e6453b09717311d53a812d43`，SDK `662fe077fd5d0e467a9e7274bed6f286bf3eb7b1`。内置 r2-v40，启用 `HIP_REP_TIMING_TRACE`。

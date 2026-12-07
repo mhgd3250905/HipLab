@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-07 Android 正式版 90
+
+Android 主线 **1.2.2+90** 已推送。正式 AAB 从 `7e01f30` 构建，固定 SDK `3a4318a9`，内置 r2-v44，使用 stable 更新渠道。Google Play 正式轨道提交 #12 为**审核中**，替换已取消的 #11（89）。正式轨道的 178 个国家和地区与 Flare 逐项相同，过审后自动全面发布。[Play 提交 #12](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/12/details) · [版本台账](version-ledger.md#2026-12-07-android-90-正式版送审)
+
+同源码另出 Android arm64 语音测试包 **2090**。ADB 未识别到真机，覆盖安装和真机听验仍待完成。[验证台账](verification.md#2026-12-07-android-90-正式版与-2090-测试包)
+
 ## 2026-12-03 拍首报数 Android 2088 候选
 
 Android arm64 dev 包 **1.2.2+88 / 2088** 已在真机覆盖安装。首拍报「一」，末拍保留数字，准备快进从「开始」直接进入首拍。语音时序自动化验证通过，真机听感待验收。[版本台账](version-ledger.md#2026-12-03-android-2088-拍首报数候选)
@@ -12,7 +18,7 @@ SDK 的拍首修正已接入 `codex/catalog-update-sdk`，Android arm64 dev 包 
 
 HipLab 主线已接收 PR #45，对应合并点 `59cd7c3`。后续 SDK 共用候选在 `codex/catalog-update-sdk`，已构建 Android arm64 dev 包 **1.2.2+86 / 2086**。动作库更新、重试、免重启搜索及冷启动缓存已通过软件验证。真机验收待完成。[版本台账](version-ledger.md#2026-12-03-android-2086-动作库-sdk-候选) · [验证台账](verification.md#2026-12-03-android-2086-动作库-sdk-候选)
 
-Git、真机和商店渠道按各条目对应的证据日期登记。12 月 2 日回读了 Google Play 与 iOS 候选 PR。
+以下为 12 月 2 日的历史快照，最新 Android 正式轨道和构建以本页顶部为准。
 
 | 对象 | 版本与状态 | 依据 |
 | --- | --- | --- |
