@@ -606,8 +606,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
-      resolved-ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
+      ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
+      resolved-ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
       url: "https://github.com/mhgd3250905/ugk-3d-pose-sdk.git"
     source: git
     version: "1.0.3"
@@ -615,8 +615,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/ugk_coach_chat"
-      ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
-      resolved-ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
+      ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
+      resolved-ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
       url: "https://github.com/mhgd3250905/ugk-3d-pose-sdk.git"
     source: git
     version: "1.0.3"
@@ -624,8 +624,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/ugk_coach_ui"
-      ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
-      resolved-ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
+      ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
+      resolved-ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
       url: "https://github.com/mhgd3250905/ugk-3d-pose-sdk.git"
     source: git
     version: "1.0.3"
@@ -633,8 +633,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/ugk_trainer_runtime"
-      ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
-      resolved-ref: "662fe077fd5d0e467a9e7274bed6f286bf3eb7b1"
+      ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
+      resolved-ref: "1776c55f1b064552e78e938cd5f9d7c323977524"
       url: "https://github.com/mhgd3250905/ugk-3d-pose-sdk.git"
     source: git
     version: "1.0.3"
