@@ -17,9 +17,9 @@ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart'
         createPoseHubCatalogHttpClient,
         poseHubPackVersionOf;
 
-const hipBundledPoseHubPack = 'r2-v40';
+const hipBundledPoseHubPack = 'r2-v44';
 const hipBundledPoseHubCatalogSha256 =
-    '46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172';
+    'aebb8ff664054fe9e0247d76cdb070ab7dcfa9866be0f8be6b1bb843284a8317';
 
 /// Opens HipLab's existing verified catalog cache and configures the SDK for
 /// the catalog channel selected when building this app.

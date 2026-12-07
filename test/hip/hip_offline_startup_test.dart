@@ -8,6 +8,7 @@ import 'package:hiplab/hip/coach/coach_config.dart';
 import 'package:hiplab/hip/coach/hip_coach_chat.dart';
 import 'package:hiplab/hip/coach/hip_coach_profile.dart';
 import 'package:hiplab/hip/control/hip_store.dart';
+import 'package:hiplab/hip/data/hip_content_loader.dart';
 import 'package:hiplab/hip/data/hip_public_media.dart';
 import 'package:hiplab/hip/data/hip_shared_library.dart';
 import 'package:hiplab/hip/domain/hip_models.dart';
@@ -16,7 +17,7 @@ import 'package:hiplab/hip/ui/library/action_filter.dart';
 import 'package:hiplab/hip/ui/library/lib_text.dart';
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 
-import 'hip_domain_test.dart' show MemoryStorage, loadContent;
+import 'hip_domain_test.dart' show MemoryStorage;
 import 'home_nav.dart' show openPractice;
 
 class _NetworkDown extends HttpOverrides {
@@ -57,7 +58,7 @@ Future<void> _decodeBundledImage(String asset) async {
 }
 
 void main() {
-  testWidgets('offline cold startup opens all 248 moves with bundled art', (
+  testWidgets('offline cold startup opens all 288 moves with bundled art', (
     tester,
   ) async {
     final network = _NetworkDown();
@@ -87,7 +88,8 @@ void main() {
       });
       final oldPolicy = HipPublicMedia.current;
       final oldLibrary = HipSharedLibrary.current;
-      final store = HipStore(content: loadContent(), storage: MemoryStorage());
+      final content = (await tester.runAsync(loadHipContent))!;
+      final store = HipStore(content: content, storage: MemoryStorage());
       await store.initialize();
       store.safety = {'pregnancy': false, 'surgery': false, 'acute': false};
       store.identity = HipIdentity.office;
@@ -124,17 +126,21 @@ void main() {
 
         await openPractice(tester);
         final count = find.byKey(const ValueKey('actions-count'));
-        expect(tester.widget<Text>(count).data, '248 个动作');
+        expect(tester.widget<Text>(count).data, '288 个动作');
         final items = hipActionItems(
           store.content,
           LibText.of(tester.element(count)),
         );
-        expect(items, hasLength(248));
+        expect(items, hasLength(288));
         expect(
           items.map((item) => item.id).toSet(),
-          hiplabCoachAuthorizedActionIds,
+          hiplabBundledLibraryActionIds,
         );
         expect(items.map((item) => item.id), isNot(contains('n-thomas-test')));
+        expect(
+          items.map((item) => item.id),
+          contains('h-supported-dumbbell-wrist-ulnar-deviation'),
+        );
 
         // The grid is lazy. Decode the asset selected for every row, including
         // the rows below the fold, inside the same offline zone.

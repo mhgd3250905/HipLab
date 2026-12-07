@@ -22,7 +22,7 @@ import 'home_nav.dart' show openPractice;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('r2-v40 updates display assets once and relaunch reuses them', () async {
+  test('r2-v44 updates display assets once and relaunch reuses them', () async {
     final directory = await Directory('.dart_tool').createTemp('posehub-test-');
     addTearDown(() async {
       trainer.PoseHubActionLibrary.useVerifiedCache(null);
@@ -38,7 +38,7 @@ void main() {
       bundledBytes,
       semanticCatalogBytes: semanticsBytes,
     );
-    const pack = 'r2-v40';
+    const pack = 'r2-v44';
     expect(trainer.poseHubPackVersionOf(bundled), pack);
     expect(hipBundledPoseHubPack, pack);
     expect(hipBundledPoseHubPack, trainer.PoseHubActionLibrary.packVersion);
@@ -73,7 +73,7 @@ void main() {
       semanticCatalogBytes: semanticsBytes,
     );
     final previous = coach.PoseHubAppTestCatalog.fromBytes(
-      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v39'})),
+      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v43'})),
       semanticCatalogBytes: semanticsBytes,
     );
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
@@ -136,13 +136,13 @@ void main() {
     }
     expect(progress.first.phase, coach.PoseHubDisplayUpdatePhase.downloading);
     expect(progress.last.phase, coach.PoseHubDisplayUpdatePhase.completed);
-    expect(progress.last.completedFiles, 500);
+    expect(progress.last.completedFiles, artwork.length + 2);
     expect(progress.last.receivedBytes, progress.last.totalBytes);
     expect(changes.map(trainer.poseHubPackVersionOf), [pack]);
 
     final firstRequests = http.requests.toList();
     expect(firstRequests, containsAll([pointer, catalog, ...artwork.keys]));
-    expect(firstRequests, hasLength(501));
+    expect(firstRequests, hasLength(artwork.length + 3));
     expect(firstRequests.where((uri) => uri.path.endsWith('.mp4')), isEmpty);
     expect(firstRequests.where((uri) => uri.path.endsWith('.m4a')), isEmpty);
 
@@ -325,7 +325,7 @@ void main() {
       return update;
     }
 
-    final summary = find.text('已更新到 r2-v44，共 2 个动作');
+    final summary = find.text('已更新到 r2-v45，共 2 个动作');
     final action = find.byKey(
       const ValueKey('drill-card-${_NewCatalogFixture.id}'),
     );
@@ -349,7 +349,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       expect(
         trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
-        'r2-v40',
+        hipBundledPoseHubPack,
       );
       expect(
         HipSharedLibrary.current!.allowedActionIds,
@@ -374,7 +374,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(
         trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
-        'r2-v44',
+        'r2-v45',
       );
       expect(
         HipSharedLibrary.current!.allowedActionIds,
@@ -479,8 +479,8 @@ final class _NewCatalogFixture {
     required this.firstDownload,
   });
 
-  static const id = 'h-supported-dumbbell-wrist-ulnar-deviation';
-  static const name = '手腕哑铃下摆';
+  static const id = 'h-hiplab-catalog-update-fixture';
+  static const name = '测试腕部动作';
   static const _sourceId = 's-pigeon';
 
   final coach.PoseHubAppTestCatalog previous;
@@ -550,24 +550,24 @@ final class _NewCatalogFixture {
       },
     };
     final previous = coach.PoseHubAppTestCatalog.fromBytes(
-      utf8.encode(jsonEncode(record('r2-v40', extra: false))),
+      utf8.encode(jsonEncode(record(hipBundledPoseHubPack, extra: false))),
       semanticCatalogBytes: semanticBytes,
     );
-    final catalogBytes = utf8.encode(jsonEncode(record('r2-v44', extra: true)));
+    final catalogBytes = utf8.encode(jsonEncode(record('r2-v45', extra: true)));
     final candidate = coach.PoseHubAppTestCatalog.fromBytes(
       catalogBytes,
       semanticCatalogBytes: newSemantic,
     );
     final base = trainer.PoseHubActionLibrary.mediaBaseUriFor(candidate);
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
-    final catalog = pointer.resolve('../r2-v44/catalog.json');
+    final catalog = pointer.resolve('../r2-v45/catalog.json');
     final started = Completer<void>();
     final firstDownload = Completer<void>();
     final http = _CatalogFixtureHttp(pointer, {
       pointer: () async => utf8.encode(
         jsonEncode({
           'schema': 1,
-          'pack': 'r2-v44',
+          'pack': 'r2-v45',
           'catalog': catalog.toString(),
           'catalog_bytes': catalogBytes.length,
           'catalog_sha256': coach.sha256Hex(catalogBytes),

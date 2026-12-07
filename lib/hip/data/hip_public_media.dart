@@ -13,7 +13,7 @@ abstract final class HipPublicMedia {
   static trainer.TrainingMediaPolicy? current;
 
   static bool _hasBundledArtwork(String id) =>
-      id == 'n-thomas-test' || hiplabCoachAuthorizedActionIds.contains(id);
+      id == 'n-thomas-test' || hiplabBundledLibraryActionIds.contains(id);
 
   static String? coverAssetFor(String id) =>
       _hasBundledArtwork(id) ? '${artworkRoot}cover/$id.webp' : null;

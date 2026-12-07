@@ -255,6 +255,52 @@ const hiplabCoachAuthorizedActionIds = <String>{
   'w-wall-sit',
 };
 
+/// The offline library also keeps the 40 actions first opened by catalog
+/// updates through r2-v44. The Coach scope above is unchanged.
+const hiplabBundledLibraryActionIds = <String>{
+  ...hiplabCoachAuthorizedActionIds,
+  'h-anchored-nordic-eccentric-pause',
+  'h-breaking-six-step-slow',
+  'h-countertop-wrist-weight-shift',
+  'h-doorframe-assisted-pistol-squat',
+  'h-doorway-bar-foot-assisted-full-pull-up',
+  'h-doorway-bar-full-chin-up',
+  'h-doorway-bar-negative-pull-up',
+  'h-feet-elevated-pike-pushup',
+  'h-full-bridge-controlled-hold',
+  'h-half-kneeling-single-arm-band-pulldown',
+  'h-hands-free-active-9090-transfer',
+  'h-kneeling-ab-wheel-rollout',
+  'h-long-lever-copenhagen-hold',
+  'h-low-foot-assisted-elbow-support-shift',
+  'h-prone-hand-behind-back-lift-off',
+  'h-prone-lat-pulldown',
+  'h-prone-y-back-extension-hold',
+  'h-quadruped-palm-lift',
+  'h-seated-band-ankle-eversion',
+  'h-seated-band-hip-external-rotation',
+  'h-shoulder-height-band-external-rotation',
+  'h-single-leg-towel-slider-curl',
+  'h-split-stance-single-arm-band-row',
+  'h-stair-single-leg-full-range-calf-raise',
+  'h-standing-band-hip-adduction',
+  'h-standing-single-arm-band-curl',
+  'h-straight-leg-table-inverted-row',
+  'h-supine-active-straight-leg-raise',
+  'h-supine-straddle-upper-back-shift',
+  'h-supported-dumbbell-wrist-ulnar-deviation',
+  'h-wall-forearm-slide-lift-off',
+  'h-wall-half-kneeling-thoracic-sweep',
+  'h-wall-single-leg-tibialis-long-hold',
+  'h-wall-supported-bent-knee-single-leg-calf-raise',
+  'n-seated-straddle-active-fold',
+  't-hollow-flutter-kick',
+  't-hollow-rock',
+  't-lsit-tuck-planche-switch',
+  't-standing-neck-isometric',
+  't-wall-handstand-straddle-lower',
+};
+
 coach.CoachActionScopeManifest hipActionScope(coach.Catalog catalog) =>
     hipCatalogScope(catalog, hiplabCoachAuthorizedActionIds);
 

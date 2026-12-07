@@ -56,9 +56,9 @@ HipContent applyHipPublicTraining(
   // Keep the historical exclusions in the bundled pack. A verified update
   // can add new playable actions without expanding the Coach allowlist.
   final libraryIds = bundledCatalog == null
-      ? null
+      ? hiplabBundledLibraryActionIds
       : {
-          ...hiplabCoachAuthorizedActionIds,
+          ...hiplabBundledLibraryActionIds,
           for (final action in pack.semanticCompleteActions)
             if (action.availableForApp &&
                 action.availableForTraining &&

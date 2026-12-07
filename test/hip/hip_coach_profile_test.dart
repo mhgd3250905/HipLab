@@ -76,7 +76,7 @@ void main() {
   tearDownAll(() => HipPublicMedia.current?.repository.dispose());
 
   test('one fixed list admits the 248 training actions to Coach', () {
-    expect(pack.allActions, hasLength(300));
+    expect(pack.allActions, hasLength(340));
     expect(pack.pendingActions.map((action) => action.id), [
       'breaking-airflare',
     ]);
@@ -90,7 +90,7 @@ void main() {
         .toSet();
     expect(complete.containsAll(hiplabCoachAuthorizedActionIds), isTrue);
     final outside = complete.difference(hiplabCoachAuthorizedActionIds);
-    expect(outside, hasLength(51));
+    expect(outside, hasLength(91));
     expect(outside, contains('n-thomas-test'));
     expect(catalog.ids.toSet(), complete);
     expect(catalog.problems, isEmpty);

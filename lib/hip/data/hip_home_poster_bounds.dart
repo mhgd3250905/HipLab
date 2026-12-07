@@ -32,6 +32,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.621875,
     0.935937,
   ),
+  'assets/public_posters/r2-v44/cover/h-breaking-six-step-slow.webp':
+      Rect.fromLTRB(0.282813, 0.475000, 0.579688, 0.750000),
   'assets/public_posters/h-bridge-overhead.webp': Rect.fromLTRB(
     0.065625,
     0.365625,
@@ -52,6 +54,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.710938,
     0.898438,
   ),
+  'assets/public_posters/r2-v44/cover/h-full-bridge-controlled-hold.webp':
+      Rect.fromLTRB(0.179688, 0.256250, 0.862500, 0.725000),
   'assets/public_posters/h-good-morning.webp': Rect.fromLTRB(
     0.376563,
     0.065625,
@@ -64,6 +68,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.845313,
     0.934375,
   ),
+  'assets/public_posters/r2-v44/cover/h-hands-free-active-9090-transfer.webp':
+      Rect.fromLTRB(0.259375, 0.218750, 0.584375, 0.790625),
   'assets/public_posters/h-inner-thigh.webp': Rect.fromLTRB(
     0.064062,
     0.310937,
@@ -76,6 +82,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.651563,
     0.912500,
   ),
+  'assets/public_posters/r2-v44/cover/h-low-foot-assisted-elbow-support-shift.webp':
+      Rect.fromLTRB(0.092188, 0.356250, 0.903125, 0.640625),
   'assets/public_posters/h-mountain-climber.webp': Rect.fromLTRB(
     0.065625,
     0.320312,
@@ -94,6 +102,14 @@ const homeContactShadowBounds = <String, Rect>{
     0.934375,
     0.782813,
   ),
+  'assets/public_posters/r2-v44/cover/h-prone-lat-pulldown.webp': Rect.fromLTRB(
+    0.245312,
+    0.267188,
+    0.754687,
+    0.764062,
+  ),
+  'assets/public_posters/r2-v44/cover/h-prone-y-back-extension-hold.webp':
+      Rect.fromLTRB(0.157812, 0.412500, 0.903125, 0.701562),
   'assets/public_posters/h-reverse-lunge.webp': Rect.fromLTRB(
     0.260937,
     0.064062,
@@ -148,12 +164,16 @@ const homeContactShadowBounds = <String, Rect>{
     0.759375,
     0.934375,
   ),
+  'assets/public_posters/r2-v44/cover/h-supine-active-straight-leg-raise.webp':
+      Rect.fromLTRB(0.164062, 0.282813, 0.825000, 0.748437),
   'assets/public_posters/h-supine-cactus-chest.webp': Rect.fromLTRB(
     0.137500,
     0.315625,
     0.934375,
     0.685937,
   ),
+  'assets/public_posters/r2-v44/cover/h-supine-straddle-upper-back-shift.webp':
+      Rect.fromLTRB(0.343750, 0.248438, 0.759375, 0.870313),
   'assets/public_posters/h-unsupported-star-reach-native.webp': Rect.fromLTRB(
     0.298438,
     0.065625,
@@ -172,6 +192,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.645312,
     0.934375,
   ),
+  'assets/public_posters/r2-v44/cover/n-seated-straddle-active-fold.webp':
+      Rect.fromLTRB(0.137500, 0.317188, 0.801562, 0.817187),
   'assets/public_posters/n-squat-shift.webp': Rect.fromLTRB(
     0.187500,
     0.064062,
@@ -220,6 +242,8 @@ const homeContactShadowBounds = <String, Rect>{
     0.931250,
     0.767188,
   ),
+  'assets/public_posters/r2-v44/cover/t-standing-neck-isometric.webp':
+      Rect.fromLTRB(0.362500, 0.178125, 0.623437, 0.865625),
   'assets/public_posters/t-straddle-hold.webp': Rect.fromLTRB(
     0.125000,
     0.259375,

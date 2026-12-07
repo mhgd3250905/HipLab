@@ -53,28 +53,29 @@ void main() {
     expect(pubspec, isNot(contains('- assets/drill_media/')));
     expect(pubspec, contains('- assets/public_media/'));
     expect(pubspec, contains('- assets/public_posters/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v40/cover/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v40/thumbnail/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v44/cover/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v44/thumbnail/'));
   });
 
-  test('r2-v40 artwork covers the 248-action library and assessment demo', () {
-    final expected = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
-    expect(publicCatalog['pack'], 'r2-v40');
-    expect(actions, hasLength(300));
+  test('r2-v44 artwork covers the 288-action library and assessment demo', () {
+    final expected = {...hiplabBundledLibraryActionIds, 'n-thomas-test'};
+    expect(publicCatalog['pack'], 'r2-v44');
+    expect(actions, hasLength(340));
+    expect(hiplabBundledLibraryActionIds, hasLength(288));
     expect(hiplabCoachAuthorizedActionIds, hasLength(248));
     for (final id in expected) {
       expect(actions[id]?['trainingDefinitionComplete'], isTrue, reason: id);
     }
-    expect(hiplabCoachAuthorizedActionIds, isNot(contains('n-thomas-test')));
+    expect(hiplabBundledLibraryActionIds, isNot(contains('n-thomas-test')));
     for (final kind in ['cover', 'thumbnail']) {
-      final bundled = Directory('assets/public_posters/r2-v40/$kind')
+      final bundled = Directory('assets/public_posters/r2-v44/$kind')
           .listSync()
           .whereType<File>()
           .map((file) => file.uri.pathSegments.last)
           .toSet();
       expect(bundled, {for (final id in expected) '$id.webp'}, reason: kind);
     }
-    for (final id in hiplabCoachAuthorizedActionIds) {
+    for (final id in hiplabBundledLibraryActionIds) {
       final files = actions[id]!['files'] as Map;
       final video = files['video'] as Map;
       expect(video['bytes'], greaterThan(0), reason: id);

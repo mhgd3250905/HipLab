@@ -10,7 +10,8 @@ import 'package:hiplab/hip/domain/hip_action_media.dart';
 import 'package:hiplab/hip/ui/hip_theme.dart';
 
 void main() {
-  final bundledIds = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
+  final bundledIds = {...hiplabBundledLibraryActionIds, 'n-thomas-test'};
+  final standingIds = {...hiplabCoachAuthorizedActionIds, 'n-thomas-test'};
   final manifest =
       jsonDecode(File(HipActionMedia.assetPath).readAsStringSync())
           as Map<String, dynamic>;
@@ -43,13 +44,13 @@ void main() {
     }
   });
 
-  test('r2-v40 covers and thumbnails match the pinned public catalog', () {
+  test('r2-v44 covers and thumbnails match the pinned public catalog', () {
     final catalogBytes = File(
       'assets/public_media/catalog.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(catalogBytes),
-      '46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172',
+      'aebb8ff664054fe9e0247d76cdb070ab7dcfa9866be0f8be6b1bb843284a8317',
     );
     final catalog = jsonDecode(utf8.decode(catalogBytes)) as Map;
     final semantics = catalog['semanticCatalog'] as Map;
@@ -65,7 +66,7 @@ void main() {
       final files = actions[id]['files'] as Map;
       for (final kind in ['cover', 'thumbnail']) {
         final entry = files[kind] as Map;
-        final path = 'assets/public_posters/r2-v40/$kind/$id.webp';
+        final path = 'assets/public_posters/r2-v44/$kind/$id.webp';
         final bytes = File(path).readAsBytesSync();
         expect(bytes.length, entry['bytes'], reason: path);
         expect(_sha256Hex(bytes), entry['sha256'], reason: path);
@@ -99,8 +100,8 @@ void main() {
         .where((name) => name.endsWith('.webp'))
         .toSet();
     expect(index['pack'], 'r2-v40');
-    expect(standing.keys.toSet(), bundledIds);
-    expect(bundled, {for (final id in bundledIds) '$id.webp'});
+    expect(standing.keys.toSet(), standingIds);
+    expect(bundled, {for (final id in standingIds) '$id.webp'});
     for (final entry in standing.entries) {
       final id = entry.key;
       final image = entry.value;
