@@ -69,19 +69,25 @@ class HipRevenueCatStore implements MembershipStore {
       throw const MembershipStoreUnavailable();
     }
     final entitlement = info.entitlements.active['premium'];
-    if (entitlement == null ||
-        !entitlement.isActive ||
-        entitlement.store !=
-            (_usesAppStore ? rc.Store.appStore : rc.Store.playStore) ||
-        (entitlement.verification != rc.VerificationResult.verified &&
-            entitlement.verification !=
-                rc.VerificationResult.verifiedOnDevice)) {
+    if (entitlement == null || !entitlement.isActive) {
       return MembershipSnapshot(uid, null);
     }
     final expiry = entitlement.expirationDate;
+    final end = expiry == null ? null : DateTime.tryParse(expiry);
+    if (entitlement.store == rc.Store.promotional) {
+      // The membership controller checks this candidate against the
+      // gateway's invite record before publishing access for this RC ID.
+      return _paidSubscription(uid, info) ??
+          MembershipSnapshot(uid, end, promotional: true);
+    }
+    if (entitlement.store !=
+            (_usesAppStore ? rc.Store.appStore : rc.Store.playStore) ||
+        !_verified(entitlement.verification)) {
+      return MembershipSnapshot(uid, null);
+    }
     return MembershipSnapshot(
       uid,
-      expiry == null ? null : DateTime.tryParse(expiry),
+      end,
       latestPurchaseAt: DateTime.tryParse(entitlement.latestPurchaseDate),
       term: _usesAppStore
           ? switch (entitlement.productIdentifier) {
@@ -97,6 +103,63 @@ class HipRevenueCatStore implements MembershipStore {
       willRenew: entitlement.willRenew,
       isTrial: entitlement.periodType == rc.PeriodType.trial,
     );
+  }
+
+  static bool _verified(rc.VerificationResult result) =>
+      result == rc.VerificationResult.verified ||
+      result == rc.VerificationResult.verifiedOnDevice;
+
+  MembershipSnapshot? _paidSubscription(String uid, rc.CustomerInfo info) {
+    if (!_verified(info.entitlements.verification)) return null;
+    // RevenueCat can select the promotion as the active entitlement when a
+    // store subscription is also present. Keep a verified HipLab plan first.
+    MembershipSnapshot? paid;
+    for (final purchase in info.subscriptionsByProductIdentifier.values) {
+      if (!purchase.isActive ||
+          purchase.refundedAt != null ||
+          purchase.store !=
+              (_usesAppStore ? rc.Store.appStore : rc.Store.playStore)) {
+        continue;
+      }
+      final term = _usesAppStore
+          ? switch (purchase.productIdentifier) {
+              _iosMonthlyProduct => MembershipTerm.monthly,
+              _iosAnnualProduct => MembershipTerm.annual,
+              _ => null,
+            }
+          : switch ((
+              purchase.productIdentifier,
+              purchase.productPlanIdentifier,
+            )) {
+              (_playProduct, 'monthly') ||
+              (
+                'hip_premium:monthly',
+                'monthly' || null,
+              ) => MembershipTerm.monthly,
+              (_playProduct, 'annual') ||
+              ('hip_premium:annual', 'annual' || null) => MembershipTerm.annual,
+              _ => null,
+            };
+      final expiry = DateTime.tryParse(purchase.expiresDate ?? '');
+      final grace = DateTime.tryParse(purchase.gracePeriodExpiresDate ?? '');
+      final end = grace != null && (expiry == null || grace.isAfter(expiry))
+          ? grace
+          : expiry;
+      if (term == null ||
+          end == null ||
+          (paid != null && !end.isAfter(paid.expiresAt!))) {
+        continue;
+      }
+      paid = MembershipSnapshot(
+        uid,
+        end,
+        latestPurchaseAt: DateTime.tryParse(purchase.purchaseDate),
+        term: term,
+        willRenew: purchase.willRenew,
+        isTrial: purchase.periodType == rc.PeriodType.trial,
+      );
+    }
+    return paid;
   }
 
   @override

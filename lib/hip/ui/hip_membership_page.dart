@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../control/hip_membership.dart';
 import '../data/hip_shared_library.dart';
 import 'hip_icons.dart';
+import 'hip_membership_invite.dart';
 import 'hip_page_kit.dart';
 import 'hip_privacy_page.dart';
 import 'hip_routes.dart';
@@ -285,6 +286,10 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _MemberCard(text: text),
+          if (widget.membership.canRedeemInvite) ...[
+            const SizedBox(height: 16),
+            HipInviteEntry(membership: widget.membership),
+          ],
           const SizedBox(height: 18),
           _BenefitsCard(text: text),
           const SizedBox(height: 26),
@@ -439,23 +444,24 @@ class _HipMembershipPageState extends State<HipMembershipPage> {
         ],
       ),
       footer: [
-        HipCard(
-          radius: 14,
-          child: TextButton(
-            key: const ValueKey('membership-manage'),
-            onPressed: widget.membership.busy ? null : _manage,
-            style: TextButton.styleFrom(
-              foregroundColor: _ink,
-              minimumSize: const Size.fromHeight(48),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+        if (active.inviteExpiresAt == null)
+          HipCard(
+            radius: 14,
+            child: TextButton(
+              key: const ValueKey('membership-manage'),
+              onPressed: widget.membership.busy ? null : _manage,
+              style: TextButton.styleFrom(
+                foregroundColor: _ink,
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                textStyle: _style(15, _ink, weight: FontWeight.w700),
               ),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              textStyle: _style(15, _ink, weight: FontWeight.w700),
+              child: Text(text.pick('管理订阅', 'Manage subscription')),
             ),
-            child: Text(text.pick('管理订阅', 'Manage subscription')),
           ),
-        ),
       ],
     );
   }
@@ -1061,7 +1067,10 @@ class _MemberCard extends StatelessWidget {
   final MembershipSnapshot? active;
   final HipText text;
 
-  String _subtitle(MembershipSnapshot active) {
+  String _subtitle(BuildContext context, MembershipSnapshot active) {
+    if (active.inviteExpiresAt case final end?) {
+      return hipInviteTrialStatus(context, end);
+    }
     final expiry = active.expiresAt!
         .toLocal()
         .toIso8601String()
@@ -1109,7 +1118,7 @@ class _MemberCard extends StatelessWidget {
                   )
                 else
                   _GoldPill(
-                    snapshot.isTrial
+                    snapshot.isTrial || snapshot.inviteExpiresAt != null
                         ? text.pick('试用中', 'In trial')
                         : text.pick('生效中', 'Active'),
                   ),
@@ -1142,7 +1151,7 @@ class _MemberCard extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      _subtitle(snapshot),
+                      _subtitle(context, snapshot),
                       maxLines: 1,
                       softWrap: false,
                       style: _style(13.5, const Color(0xCCFFFFFF), height: 1.2),

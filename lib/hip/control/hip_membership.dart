@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 import '../../core/storage/local_state_storage.dart';
+import 'hip_invites.dart';
 
 enum MembershipTerm {
   monthly,
@@ -89,6 +90,8 @@ class MembershipSnapshot {
     this.term,
     this.willRenew,
     this.isTrial = false,
+    this.promotional = false,
+    this.inviteExpiresAt,
   });
 
   final String appUserId;
@@ -97,9 +100,22 @@ class MembershipSnapshot {
   final MembershipTerm? term;
   final bool? willRenew;
   final bool isTrial;
+  final bool promotional;
+  final DateTime? inviteExpiresAt;
 
   bool isActiveAt(DateTime time) =>
       appUserId.trim().isNotEmpty && (expiresAt?.isAfter(time) ?? false);
+
+  MembershipSnapshot withInviteExpiry(DateTime end) {
+    final current = expiresAt;
+    final expiry = current != null && current.isBefore(end) ? current : end;
+    return MembershipSnapshot(
+      appUserId,
+      expiry,
+      promotional: true,
+      inviteExpiresAt: expiry,
+    );
+  }
 }
 
 abstract interface class MembershipStore {
@@ -116,6 +132,7 @@ class HipMembership extends ChangeNotifier {
     DateTime Function()? now,
     this.playOfflineQuotes = false,
     LocalStateStorage? offerStorage,
+    this._invites,
   }) : _now = now ?? DateTime.now,
        _offerStorage = offerStorage ?? SharedPreferencesLocalStateStorage();
 
@@ -123,6 +140,7 @@ class HipMembership extends ChangeNotifier {
   final MembershipStore _store;
   final DateTime Function() _now;
   final LocalStateStorage _offerStorage;
+  final MembershipInvites? _invites;
   final bool playOfflineQuotes;
   final Map<MembershipTerm, MembershipOffer> _cachedPlayPrices = {};
   Future<void>? _readPlayPrices;
@@ -137,6 +155,8 @@ class HipMembership extends ChangeNotifier {
   bool get isPremium => !_disposed && (_snapshot?.isActiveAt(_now()) ?? false);
   String? get activeAppUserId => isPremium ? _snapshot?.appUserId : null;
   MembershipSnapshot? get activeSnapshot => isPremium ? _snapshot : null;
+  bool get canRedeemInvite => _invites != null;
+  DateTime? get inviteExpiresAt => activeSnapshot?.inviteExpiresAt;
 
   List<MembershipOffer> get defaultPlayOffers =>
       playOfflineQuotes ? _defaultPlayOffers : const [];
@@ -209,7 +229,7 @@ class HipMembership extends ChangeNotifier {
   Future<bool> _load() async {
     final generation = _generation;
     try {
-      final snapshot = await _store.refresh();
+      final snapshot = await _withInviteStatus(await _store.refresh());
       if (generation == _generation) _publish(snapshot);
     } on Exception {
       if (generation == _generation) _publish(null);
@@ -222,6 +242,79 @@ class HipMembership extends ChangeNotifier {
 
   Future<bool> restore() => _transact(_store.restore);
 
+  Future<InviteResult> redeemInvite(String code) async {
+    final invites = _invites;
+    if (invites == null || _disposed || _busy) return InviteResult.unavailable;
+    final input = normalizeInviteCode(code);
+    if (!isValidInviteCode(input)) return InviteResult.invalid;
+
+    var outcome = InviteResult.unavailable;
+    try {
+      final active = await _transact(() async {
+        final before = await _store.refresh();
+        if (before.isActiveAt(_now()) && !before.promotional) {
+          outcome = InviteResult.alreadyMember;
+          return before;
+        }
+        if (before.appUserId.trim().isEmpty) return before;
+        final reply = await invites.redeem(before.appUserId, input);
+        outcome = reply.result;
+        if (outcome == InviteResult.alreadyMember ||
+            outcome == InviteResult.activeInvite) {
+          return _store.refresh();
+        }
+        if (outcome != InviteResult.active) return before;
+        final end = reply.expiresAt;
+        if (end == null || !end.isAfter(_now())) {
+          outcome = InviteResult.unavailable;
+          return before;
+        }
+
+        outcome = InviteResult.pending;
+        final after = await _store.refresh();
+        if (after.appUserId != before.appUserId) return null;
+        if (!after.isActiveAt(_now())) return after;
+        outcome = InviteResult.active;
+        return after.promotional ? after.withInviteExpiry(end) : after;
+      });
+      if (outcome == InviteResult.active && !active) {
+        return InviteResult.pending;
+      }
+    } on Exception {
+      // The server grant can precede RevenueCat's client refresh.
+    }
+    return outcome;
+  }
+
+  Future<MembershipSnapshot> _withInviteStatus(
+    MembershipSnapshot snapshot,
+  ) async {
+    if (!snapshot.promotional || snapshot.inviteExpiresAt != null) {
+      return snapshot;
+    }
+    final invites = _invites;
+    final now = _now();
+    if (invites == null || !snapshot.isActiveAt(now)) {
+      return MembershipSnapshot(snapshot.appUserId, null);
+    }
+    final status = await invites.status(snapshot.appUserId);
+    final end = status.expiresAt;
+    if (status.result == InviteResult.active &&
+        end != null &&
+        end.isAfter(_now())) {
+      return snapshot.withInviteExpiry(end);
+    }
+    final previous = _snapshot;
+    final previousEnd = previous?.inviteExpiresAt;
+    if (status.result == InviteResult.unavailable &&
+        previous?.appUserId == snapshot.appUserId &&
+        previousEnd != null &&
+        previousEnd.isAfter(_now())) {
+      return snapshot.withInviteExpiry(previousEnd);
+    }
+    return MembershipSnapshot(snapshot.appUserId, null);
+  }
+
   Future<bool> _transact(Future<MembershipSnapshot?> Function() action) async {
     if (_busy || _disposed) return false;
     _busy = true;
@@ -231,7 +324,9 @@ class HipMembership extends ChangeNotifier {
     try {
       final snapshot = await action();
       if (generation != _generation || snapshot == null) return false;
-      _publish(snapshot);
+      final resolved = await _withInviteStatus(snapshot);
+      if (generation != _generation) return false;
+      _publish(resolved);
       return isPremium;
     } finally {
       _busy = false;
@@ -272,6 +367,7 @@ class HipMembership extends ChangeNotifier {
     _disposed = true;
     _generation++;
     _expiryTimer?.cancel();
+    _invites?.close();
     super.dispose();
   }
 }
