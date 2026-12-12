@@ -48,9 +48,17 @@ class HipStore extends ChangeNotifier {
 
   /// Refreshes public definitions while retaining the live user state.
   void usePublicTrainingContent(HipContent content) {
-    _content = content;
-    _planner = TrainingPlanner(content);
+    _setContentForSavedGroups(content);
     notifyListeners();
+  }
+
+  void _setContentForSavedGroups(HipContent content) {
+    _content = content.withSavedPublicActions([
+      for (final routine in customRoutines)
+        if (routine.coachPlan == null)
+          for (final step in routine.steps) step.kitId,
+    ]);
+    _planner = TrainingPlanner(_content);
   }
 
   DateTime now() => _clock();
@@ -354,9 +362,14 @@ class HipStore extends ChangeNotifier {
         Map<String, dynamic>.from(j['voice'] as Map),
       );
     }
+    final savedGroups = j['customRoutines'];
+    final decodingContent = content.withSavedPublicActions(
+      CustomRoutinesCodec.savedGroupActionIds(savedGroups),
+    );
     customRoutines
       ..clear()
-      ..addAll(CustomRoutinesCodec.decode(j['customRoutines'], content));
+      ..addAll(CustomRoutinesCodec.decode(savedGroups, decodingContent));
+    _setContentForSavedGroups(content);
     celebratedMilestone = (j['celebratedMilestone'] as num?)?.toInt() ?? 0;
     sessions
       ..clear()

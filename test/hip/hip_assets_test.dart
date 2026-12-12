@@ -53,14 +53,18 @@ void main() {
     expect(pubspec, isNot(contains('- assets/drill_media/')));
     expect(pubspec, contains('- assets/public_media/'));
     expect(pubspec, contains('- assets/public_posters/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v44/cover/'));
-    expect(pubspec, contains('- assets/public_posters/r2-v44/thumbnail/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v46/cover/'));
+    expect(pubspec, contains('- assets/public_posters/r2-v46/thumbnail/'));
   });
 
-  test('r2-v44 artwork covers the 288-action library and assessment demo', () {
+  test('r2-v46 artwork covers the 288-action library and assessment demo', () {
     final expected = {...hiplabBundledLibraryActionIds, 'n-thomas-test'};
-    expect(publicCatalog['pack'], 'r2-v44');
-    expect(actions, hasLength(340));
+    expect(publicCatalog['pack'], 'r2-v46');
+    expect(actions, hasLength(588));
+    expect(
+      actions.values.where((row) => row['availableForTraining'] == true),
+      hasLength(587),
+    );
     expect(hiplabBundledLibraryActionIds, hasLength(288));
     expect(hiplabCoachAuthorizedActionIds, hasLength(248));
     for (final id in expected) {
@@ -68,7 +72,7 @@ void main() {
     }
     expect(hiplabBundledLibraryActionIds, isNot(contains('n-thomas-test')));
     for (final kind in ['cover', 'thumbnail']) {
-      final bundled = Directory('assets/public_posters/r2-v44/$kind')
+      final bundled = Directory('assets/public_posters/r2-v46/$kind')
           .listSync()
           .whereType<File>()
           .map((file) => file.uri.pathSegments.last)

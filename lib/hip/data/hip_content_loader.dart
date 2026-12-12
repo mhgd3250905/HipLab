@@ -66,10 +66,25 @@ HipContent applyHipPublicTraining(
                 !assessmentOnlyDrills.contains(action.id))
               action.id,
         };
+  // r2-v44 let users train these additions once stable pointed at r2-v46.
+  // Use the bundled delivery to remember the cohort across later downloads.
+  // The SDK hides retired actions from browse but permits stored plans to
+  // use them until the delivery explicitly revokes training availability.
+  final priorStableActionIds = {
+    for (final action in (bundledCatalog ?? pack).semanticCompleteActions)
+      if (action.raw['packRevision'] == 'r2-v45' &&
+          !libraryIds.contains(action.id) &&
+          !assessmentOnlyDrills.contains(action.id))
+        if (pack.tryGet(action.id) case final active?
+            when active.availableForApp && active.availableForTraining)
+          action.id,
+  };
   return authored.withPublicTraining(
     hipCoachCatalogFromPublic(pack, rhythms: rhythms),
     rhythms,
     libraryActionIds: libraryIds,
+    delivery: pack,
+    priorStableActionIds: priorStableActionIds,
   );
 }
 

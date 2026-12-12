@@ -177,21 +177,22 @@ abstract final class HipSharedLibrary {
           ),
         ],
       );
-      final builder = hipSdkSessionBuilder(store.content);
+      final builder = hipSdkSessionBuilder(store.content, singleActionId: id);
       final plan = original.copyWith(
         targetMinutes: (builder.executionTiming(original).totalSeconds / 60)
             .ceil()
             .clamp(1, 10000),
       );
-      final result = store.planner.customPlan(
-        CustomRoutine(
-          id: 'practice-$id',
-          name: source.name.of('zh'),
-          steps: const [],
-          coachPlan: plan.toJson(),
-        ),
-        store.profile,
-      );
+      final result = TrainingPlanner(store.content, sdkBuilder: builder)
+          .customPlan(
+            CustomRoutine(
+              id: 'practice-$id',
+              name: source.name.of('zh'),
+              steps: const [],
+              coachPlan: plan.toJson(),
+            ),
+            store.profile,
+          );
       if (result == null) return null;
       return TrainingPlan(
         routines: result.routines,

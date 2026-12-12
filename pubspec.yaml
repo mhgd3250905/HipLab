@@ -38,39 +38,39 @@ dependencies:
   ugk_coach:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
   ugk_trainer_runtime:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
       path: packages/ugk_trainer_runtime
   ugk_coach_ui:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
       path: packages/ugk_coach_ui
   ugk_coach_chat:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
       path: packages/ugk_coach_chat
 
 # Pub resolves sibling paths inside a Git checkout to the commit SHA.
-# Use the same release tag for those packages in the host dependency graph.
+# Use the same immutable commit for those packages in the host dependency graph.
 dependency_overrides:
   ugk_coach:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
   ugk_trainer_runtime:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
       path: packages/ugk_trainer_runtime
   ugk_coach_ui:
     git:
       url: https://github.com/mhgd3250905/ugk-3d-pose-sdk.git
-      ref: 3a4318a9ed6a03e98374a3b39554646814989e48
+      ref: 6c668594ad82ff585eff705628cdc956dbf290ba
       path: packages/ugk_coach_ui
 
 dev_dependencies:
@@ -91,8 +91,8 @@ flutter:
     - assets/public_media/
     - assets/public_media/catalog/
     - assets/public_posters/
-    - assets/public_posters/r2-v44/cover/
-    - assets/public_posters/r2-v44/thumbnail/
+    - assets/public_posters/r2-v46/cover/
+    - assets/public_posters/r2-v46/thumbnail/
     - assets/voice/
     - assets/voice/zh/
     - assets/voice/en/

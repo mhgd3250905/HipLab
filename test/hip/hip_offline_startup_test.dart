@@ -16,6 +16,7 @@ import 'package:hiplab/hip/domain/hip_models.dart';
 import 'package:hiplab/hip/ui/hip_app.dart';
 import 'package:hiplab/hip/ui/library/action_filter.dart';
 import 'package:hiplab/hip/ui/library/lib_text.dart';
+import 'package:hiplab/hip/voice/voice_library.dart';
 import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart' as trainer;
 
 import 'hip_domain_test.dart' show MemoryStorage;
@@ -165,6 +166,29 @@ void main() {
           artwork.thumbnailFile.sha256,
           policy.actionFor(firstItem.id)!.thumbnail.sha256,
         );
+        await tester.runAsync(() async {
+          final voices = await trainer.withPoseHubCatalogVoice(
+            await VoiceLibrary.load(),
+            catalog: policy.catalog,
+            assetRootDirectory: root!.path,
+          );
+          for (final item in items) {
+            final name = voices.drill(item.id, trainer.DrillLine.name)!;
+            for (final language in ['en', 'zh']) {
+              expect(
+                voices.has(name, lang: language),
+                isTrue,
+                reason: '${item.id} $language',
+              );
+              final asset = voices.asset(name, lang: language);
+              expect(
+                (await rootBundle.load(asset)).lengthInBytes,
+                greaterThan(0),
+                reason: asset,
+              );
+            }
+          }
+        });
         expect(tester.takeException(), isNull);
         // Startup and browsing stay offline with a configured coach and
         // prefetch enabled.

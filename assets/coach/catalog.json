@@ -30,7 +30,7 @@
   },
   "hiplabDoseSource": {
    "path": "assets/action_kits/index.json",
-   "sha256": "be4c05c66e86e32152a30b523553d654e2c1820b722b7fffce1a32174e060396",
+   "sha256": "c9ede8946e822114cc817ea71b3374ab3d455996dc7749c66381f77132cb330f",
    "rules": "HipLab action-kit training defaults including holdSeconds; first video repSeconds is the complete kit cycle; no motion IDs added",
    "alignedCatalog": {
     "sdkCommit": "0a6c3aaea9e3890d938799703f97819d5986ee7d",
@@ -4901,7 +4901,7 @@
     "chair"
    ],
    "position": "seated",
-   "unilateral": false,
+   "unilateral": true,
    "level": 1,
    "scenes": [
     "home",
@@ -4910,7 +4910,7 @@
    "defaultDose": {
     "mode": "reps",
     "sets": 1,
-    "reps": 6,
+    "reps": 3,
     "restSeconds": 15
    },
    "doseRange": {
@@ -4920,7 +4920,7 @@
     ],
     "reps": [
      1,
-     12
+     6
     ],
     "restSeconds": [
      0,
@@ -7704,7 +7704,7 @@
    ],
    "equipment": [],
    "position": "standing",
-   "unilateral": false,
+   "unilateral": true,
    "level": 3,
    "scenes": [
     "home"
@@ -7712,7 +7712,7 @@
    "defaultDose": {
     "mode": "reps",
     "sets": 1,
-    "reps": 8,
+    "reps": 4,
     "restSeconds": 15
    },
    "doseRange": {
@@ -7722,7 +7722,7 @@
     ],
     "reps": [
      1,
-     16
+     8
     ],
     "restSeconds": [
      0,
@@ -8823,7 +8823,7 @@
     "mat"
    ],
    "position": "supine",
-   "unilateral": false,
+   "unilateral": true,
    "level": 1,
    "scenes": [
     "home"
@@ -8831,7 +8831,7 @@
    "defaultDose": {
     "mode": "reps",
     "sets": 1,
-    "reps": 8,
+    "reps": 4,
     "restSeconds": 15
    },
    "doseRange": {
@@ -8841,7 +8841,7 @@
     ],
     "reps": [
      1,
-     16
+     8
     ],
     "restSeconds": [
      0,

@@ -71,7 +71,7 @@ void main() {
   test(
     'all 248 public training actions survive durable restore and execution',
     () {
-      expect(catalog.length, 339);
+      expect(catalog.length, 587);
       expect(builder.rhythms.keys.toSet(), catalog.ids.toSet());
       final trainingActions = catalog.drills
           .where((action) => inSdkLibrary(content, action.id))

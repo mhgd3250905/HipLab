@@ -1,4 +1,29 @@
 {
+  "appPack": {
+    "version": "r2-v46",
+    "catalogRoot": "assets/public_media",
+    "catalog": {
+      "bytes": 13334858,
+      "sha256": "0ad8e2bf9147cdd1acb0fb97ddfcc511124e038d835427a4deb7f159fc0606a3"
+    },
+    "semanticCatalog": {
+      "path": "catalog/catalog.json",
+      "bytes": 814072,
+      "sha256": "57127179fb4014b4c2a03a26cc1a7bc4bd9129d7cea46ad4732d593c48ea2815"
+    },
+    "actions": 588,
+    "trainableActions": 587,
+    "artworkRoot": "assets/public_posters",
+    "artwork": {
+      "count": 289,
+      "idsSha256": "a5c2a91bf3927b85e215fe4cf4815e939d4653ebeed7db355fa62e67b2c77451"
+    },
+    "standingIndex": {
+      "sourcePack": "r2-v40",
+      "count": 249,
+      "sha256": "ea255074ce826b156be13e149aeb669a155084bfa8e965b272f6364a51573e92"
+    }
+  },
   "poseHub": {
     "repo": "mhgd3250905/3D-Pose-Hub",
     "version": "0.2.0"

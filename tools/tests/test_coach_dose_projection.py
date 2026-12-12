@@ -41,7 +41,7 @@ class CoachDoseProjectionTest(unittest.TestCase):
                     self.assertEqual(dose.get('holdSeconds'), defaults['holdSeconds'])
                     self.assertNotIn('seconds', dose)
 
-    def test_eight_upstream_unit_corrections_include_rep_holds(self):
+    def test_actions_with_historical_unit_corrections_use_current_doses(self):
         expected = {
             'h-adductor-rock': ('reps', 5, None),
             'h-knee-hug': ('reps', 6, None),
@@ -50,7 +50,7 @@ class CoachDoseProjectionTest(unittest.TestCase):
             'n-seated-ir-drop': ('time', 30, None),
             'n-seated-knee-lift': ('reps', 3, 5),
             'n-seated-squeeze': ('reps', 8, None),
-            'n-squat-shift': ('reps', 8, None),
+            'n-squat-shift': ('reps', 4, None),  # Four per side.
         }
         self.assertEqual(set(SYNC.UNIT_CORRECTIONS), set(expected))
         for action_id, (mode, amount, hold) in expected.items():

@@ -2,6 +2,10 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-12 训练 SDK 与 r2-v46 源码升级
+
+App 版本字段维持 `1.2.2+90`。SDK `6c668594ad82ff585eff705628cdc956dbf290ba`，随包目录 r2-v46，stable 渠道。本条为源码和资源记录。目录及语义 SHA-256 见[素材锁](../pose-hub.lock.json)，训练行为与待验见[升级报告](training-sdk-r2-v46-2026-12-12.md)。
+
 ## 2026-12-07 Android 90 正式版送审
 
 **1.2.2 (90)**，正式轨道、stable、`com.ugk.hiplab`。构建源 `7e01f300e8b300becfcfc8172de4891364c6e781`，SDK `3a4318a9ed6a03e98374a3b39554646814989e48`，内置 r2-v44。签名 AAB 为 `E:/AII-3D/hiplab-releases/timed-dose-production-20261207/hiplab-1.2.2+90-stable-play.aab`，111,256,068 字节，SHA-256 `5e78286a3e336d0008855e6d755c9278003ff608830a903d1844286ab2b20bc9`。

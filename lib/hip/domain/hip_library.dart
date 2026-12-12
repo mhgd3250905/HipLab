@@ -44,19 +44,21 @@ Set<String> hipPublicLibraryIds(HipContent content) =>
 
 /// SDK plans and the library share the verified public training scope.
 /// Older pure-data fixtures can still exercise the original local kit path.
-bool inSdkLibrary(HipContent c, String id) {
+bool inSdkLibrary(HipContent c, String id, {bool includeSaved = false}) {
   if (assessmentOnlyDrills.contains(id)) return false;
   final catalog = c.publicCatalog;
   return catalog == null
       ? inLibrary(c, id)
-      : hipPublicLibraryIds(c).contains(id) && catalog.contains(id);
+      : catalog.contains(id) &&
+            (hipPublicLibraryIds(c).contains(id) ||
+                (includeSaved && c.savedPublicActionIds.contains(id)));
 }
 
 /// Display/safety DTO for an admitted SDK action, without inventing HipLab
 /// direction, method or scene metadata for public actions outside the old pack.
 /// Training doses, rhythm and the complete plan remain SDK-owned.
-HipDrill? hipSdkDrill(HipContent c, String id) {
-  if (!inSdkLibrary(c, id)) return null;
+HipDrill? hipSdkDrill(HipContent c, String id, {bool includeSaved = true}) {
+  if (!inSdkLibrary(c, id, includeSaved: includeSaved)) return null;
   if (c.drills[id] case final local?) return local;
   final source = c.publicCatalog?[id];
   if (source == null) return null;
@@ -88,17 +90,17 @@ HipDrill? hipSdkDrill(HipContent c, String id) {
 /// fields override the SDK catalog's default dose) and the group then plays
 /// through one host-built SDK plan.
 bool isSdkGroupStep(HipContent c, String id) =>
-    !inLibrary(c, id) && inSdkLibrary(c, id);
+    !inLibrary(c, id) && inSdkLibrary(c, id, includeSaved: true);
 
 /// Whether [id] can be put into a training group: a local kit drill or any
 /// public SDK action.
 bool canJoinGroup(HipContent c, String id) =>
-    inLibrary(c, id) || isSdkGroupStep(c, id);
+    inLibrary(c, id) || inSdkLibrary(c, id);
 
 /// The catalog default dose of an SDK group step as a [LibraryDose]
 /// (reps or seconds, sets).
 LibraryDose? sdkDefaultDose(HipContent c, String id) {
-  if (!inSdkLibrary(c, id)) return null;
+  if (!inSdkLibrary(c, id, includeSaved: true)) return null;
   final d = c.publicCatalog?[id]?.defaultDose;
   if (d == null) return null;
   final reps = d.mode == coach.DoseMode.reps;
@@ -491,7 +493,7 @@ class CustomStep {
   /// This step as an SDK plan item (M6 mixed groups). A local kit drill keeps
   /// the user's reps/seconds/sets when its unit matches the catalog dose.
   coach.PlanItem? planItem(HipContent c) {
-    if (!inSdkLibrary(c, kitId)) return null;
+    if (!inSdkLibrary(c, kitId, includeSaved: true)) return null;
     final source = c.publicCatalog?[kitId];
     if (source == null) return null;
     final dd = source.defaultDose;
@@ -737,7 +739,7 @@ class CustomRoutine {
       // the complete stored plan, including every segment, before playback.
       if (kitId is! String ||
           !(coachPlan == null
-              ? canJoinGroup(c, kitId)
+              ? inLibrary(c, kitId) || isSdkGroupStep(c, kitId)
               : (c.publicCatalog?.contains(kitId) ?? inLibrary(c, kitId)))) {
         removed++;
         continue;
@@ -808,11 +810,27 @@ abstract final class CustomRoutinesCodec {
     'items': [for (final r in items) r.toJson()],
   };
 
+  static Iterable<String> savedGroupActionIds(Object? j) sync* {
+    for (final item in _items(j)) {
+      if (item is! Map || item['coachPlan'] is Map || item['steps'] is! List) {
+        continue;
+      }
+      for (final step in (item['steps'] as List).take(CustomRoutine.maxSteps)) {
+        if (step is Map && step['kitId'] is String) {
+          yield step['kitId'] as String;
+        }
+      }
+    }
+  }
+
+  static List<dynamic> _items(Object? j) =>
+      j is Map && j['v'] == version && j['items'] is List
+      ? j['items'] as List
+      : const [];
+
   /// Unknown versions and unreadable items are skipped, never thrown.
   static List<CustomRoutine> decode(Object? j, HipContent c) {
-    if (j is! Map || j['v'] != version) return [];
-    final items = j['items'];
-    if (items is! List) return [];
+    final items = _items(j);
     final out = <CustomRoutine>[];
     final ids = <String>{};
     for (final it in items) {

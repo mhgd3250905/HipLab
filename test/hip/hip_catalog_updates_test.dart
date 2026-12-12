@@ -22,7 +22,60 @@ import 'home_nav.dart' show openPractice;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('r2-v44 updates display assets once and relaunch reuses them', () async {
+  test(
+    'r2-v46 wins over a verified r2-v44 cache and a corrupt newer cache',
+    () async {
+      final bundled = await loadHipBundledPublicCatalog();
+      final semantics = await File(hipPublicSemanticsAsset).readAsBytes();
+      final store = trainer.MemoryPoseHubCatalogStore();
+      Future<void> seed(String pack, {bool corrupt = false}) async {
+        final bytes = utf8.encode(jsonEncode({...bundled.raw, 'pack': pack}));
+        await store.writeAtomic(
+          'current.json',
+          utf8.encode(
+            jsonEncode({
+              'pack': pack,
+              'catalog_bytes': bytes.length,
+              'catalog_sha256': coach.sha256Hex(bytes),
+            }),
+          ),
+        );
+        await store.writeAtomic(
+          'packs/$pack/catalog.json',
+          corrupt ? [0] : bytes,
+        );
+        await store.writeAtomic('packs/$pack/semantic.json', semantics);
+      }
+
+      expect(
+        PoseHubCatalogUpdates.buildConfig.channel,
+        trainer.PoseHubCatalogChannel.stable,
+      );
+      await seed('r2-v44');
+      expect(
+        trainer.poseHubPackVersionOf(
+          (await trainer.readVerifiedPoseHubCatalog(store))!,
+        ),
+        'r2-v44',
+      );
+      expect(
+        trainer.poseHubPackVersionOf(
+          await loadHipPublicCatalog(verifiedCache: store),
+        ),
+        'r2-v46',
+      );
+      await seed('r2-v47', corrupt: true);
+      expect(await trainer.readVerifiedPoseHubCatalog(store), isNull);
+      expect(
+        trainer.poseHubPackVersionOf(
+          await loadHipPublicCatalog(verifiedCache: store),
+        ),
+        'r2-v46',
+      );
+    },
+  );
+
+  test('r2-v46 updates display assets once and relaunch reuses them', () async {
     final directory = await Directory('.dart_tool').createTemp('posehub-test-');
     addTearDown(() async {
       trainer.PoseHubActionLibrary.useVerifiedCache(null);
@@ -38,7 +91,7 @@ void main() {
       bundledBytes,
       semanticCatalogBytes: semanticsBytes,
     );
-    const pack = 'r2-v44';
+    const pack = 'r2-v46';
     expect(trainer.poseHubPackVersionOf(bundled), pack);
     expect(hipBundledPoseHubPack, pack);
     expect(hipBundledPoseHubPack, trainer.PoseHubActionLibrary.packVersion);
@@ -73,7 +126,7 @@ void main() {
       semanticCatalogBytes: semanticsBytes,
     );
     final previous = coach.PoseHubAppTestCatalog.fromBytes(
-      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v43'})),
+      utf8.encode(jsonEncode({...fixture, 'pack': 'r2-v44'})),
       semanticCatalogBytes: semanticsBytes,
     );
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
@@ -185,7 +238,7 @@ void main() {
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
     final downloadStarted = Completer<void>();
     final interruptDownload = Completer<void>();
-    const nextPack = 'r2-v45';
+    const nextPack = 'r2-v47';
     var hasNewerVersion = true;
     final situation = (await tester.runAsync(() async {
       final root = await Directory('.dart_tool').createTemp('posehub-dialog-');
@@ -325,7 +378,7 @@ void main() {
       return update;
     }
 
-    final summary = find.text('已更新到 r2-v45，共 2 个动作');
+    final summary = find.text('已更新到 r2-v47，共 2 个动作');
     final action = find.byKey(
       const ValueKey('drill-card-${_NewCatalogFixture.id}'),
     );
@@ -374,7 +427,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(
         trainer.poseHubPackVersionOf(HipPublicMedia.current!.catalog),
-        'r2-v45',
+        'r2-v47',
       );
       expect(
         HipSharedLibrary.current!.allowedActionIds,
@@ -553,21 +606,21 @@ final class _NewCatalogFixture {
       utf8.encode(jsonEncode(record(hipBundledPoseHubPack, extra: false))),
       semanticCatalogBytes: semanticBytes,
     );
-    final catalogBytes = utf8.encode(jsonEncode(record('r2-v45', extra: true)));
+    final catalogBytes = utf8.encode(jsonEncode(record('r2-v47', extra: true)));
     final candidate = coach.PoseHubAppTestCatalog.fromBytes(
       catalogBytes,
       semanticCatalogBytes: newSemantic,
     );
     final base = trainer.PoseHubActionLibrary.mediaBaseUriFor(candidate);
     final pointer = PoseHubCatalogUpdates.buildConfig.pointerUri;
-    final catalog = pointer.resolve('../r2-v45/catalog.json');
+    final catalog = pointer.resolve('../r2-v47/catalog.json');
     final started = Completer<void>();
     final firstDownload = Completer<void>();
     final http = _CatalogFixtureHttp(pointer, {
       pointer: () async => utf8.encode(
         jsonEncode({
           'schema': 1,
-          'pack': 'r2-v45',
+          'pack': 'r2-v47',
           'catalog': catalog.toString(),
           'catalog_bytes': catalogBytes.length,
           'catalog_sha256': coach.sha256Hex(catalogBytes),

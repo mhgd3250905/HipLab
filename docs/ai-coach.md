@@ -1,5 +1,9 @@
 # AI 定制训练（AI 训练助理第二个试验田）
 
+## 当前接入（2026-12-12）
+
+Coach 使用与动作库相同的 r2-v46 目录和训练定义，候选固定在 HipLab 的 248 个动作范围内。继续通过 SDK 对话控制器、范围校验和训练播放器接入。下方是 2026 年 10 月的历史接入记录。[训练 SDK 升级报告](training-sdk-r2-v46-2026-12-12.md)
+
 **2026-10-24 Controller 已集成：** 候选448f109已获开哥同意，快进合入并普通推送main，远端回读一致；coach0.5.0/trainer0.2.3@d7e0b8f、UI0.1.1保持，分析0、454通过/1条件跳过、专项44通过。以下待审与旧接口描述保留历史。[主线集成回执](sdk-conversation-controller-2026-10-24.md#主线集成回执)。
 
 **2026-10-24 controller 待审候选：** coach0.5.0/trainer0.2.3正式tag@d7e0b8f，UI0.1.1不变；SDK controller接管会话/问题生命周期，App旧状态机删除。分支基线main64daf6a，验证与删除范围见[本轮接入](sdk-conversation-controller-2026-10-24.md)，合main等待开哥本轮同意。以下main0.4.2及旧接口段落保留历史。

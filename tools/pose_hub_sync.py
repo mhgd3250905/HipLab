@@ -11,6 +11,14 @@ Usage with a lock file (recommended, committed in the App repo):
     python tools/pose_hub_sync.py --lock pose-hub.lock.json
     python tools/pose_hub_sync.py --lock pose-hub.lock.json --check      # verify only, exit 1 on drift
 
+For the checked-in app catalogue and scoped artwork:
+    python tools/pose_hub_sync.py --lock pose-hub.lock.json --app-pack --from-dir /path/to/app-pack
+    python tools/pose_hub_sync.py --lock pose-hub.lock.json --app-pack --check
+
+The app-pack source contains catalog.json and its canonical semantic catalogue.
+Install or move the scoped artwork before syncing the catalogues. The app-pack
+command verifies that the artwork matches the release before copying any file.
+
 Ad-hoc:
     python sync.py --version 0.1.0 --ids h-frog,s-9090 --variant dark --dest assets/videos --name "{id}.mp4"
 
@@ -181,9 +189,86 @@ def run_target(rel, version, t, base_dir, base_url, source_dir, check, dry, log,
     return stats, done
 
 
+def verify_pin(path, pin):
+    if not path.is_file():
+        raise SystemExit(f'missing pinned app-pack asset: {path}')
+    if ('bytes' in pin and path.stat().st_size != pin['bytes']) or _sha(path) != pin['sha256']:
+        raise SystemExit(f'app-pack asset does not match pinned bytes and SHA-256: {path}')
+
+
+def verify_app_artwork(root, lock, actions):
+    artwork_root = _within(root, lock['artworkRoot'], 'app artwork root')
+    release_root = _within(artwork_root, lock['version'], 'app artwork pack')
+    artwork = lock['artwork']
+    for role in ('cover', 'thumbnail'):
+        images = sorted((release_root / role).glob('*.webp'), key=lambda image: image.stem)
+        scope = ''.join(f'{image.stem}\n' for image in images)
+        if len(images) != artwork['count'] or hashlib.sha256(scope.encode()).hexdigest() != artwork['idsSha256']:
+            raise SystemExit(f'app-pack {role} names do not match the pinned HipLab scope')
+        for image in images:
+            asset = actions[image.stem]['files'][role]
+            if not asset.get('alpha'):
+                raise SystemExit(f'app-pack {role} has no alpha channel: {image}')
+            verify_pin(image, asset)
+
+    index_path = artwork_root / 'standing-index.json'
+    standing_pin = lock['standingIndex']
+    verify_pin(index_path, standing_pin)
+    index = json.loads(index_path.read_bytes())
+    standing = index['actions']
+    local_ids = {image.stem for image in artwork_root.glob('*.webp')}
+    if (index['pack'] != standing_pin['sourcePack'] or len(standing) != standing_pin['count']
+            or standing.keys() != local_ids):
+        raise SystemExit('app-pack standing images do not match the pinned frame index')
+    for action_id, item in standing.items():
+        video = actions[action_id]['files']['video']
+        if item['videoPath'] != video['path'] or item['videoSha256'] != video['sha256']:
+            raise SystemExit(f'app-pack standing frame source no longer matches: {action_id}')
+        verify_pin(artwork_root / f'{action_id}.webp', {
+            'bytes': item['imageBytes'], 'sha256': item['imageSha256'],
+        })
+
+
+def sync_app_pack(root, lock, from_dir, check, dry):
+    destination = _within(root, lock['catalogRoot'], 'app catalogue root')
+    source = Path(from_dir) if from_dir else destination
+    catalog_path = source / 'catalog.json'
+    semantic = lock['semanticCatalog']
+    semantic_path = _within(source, semantic['path'], 'canonical catalogue')
+    verify_pin(catalog_path, lock['catalog'])
+    verify_pin(semantic_path, semantic)
+    delivery = json.loads(catalog_path.read_bytes())
+    canonical = json.loads(semantic_path.read_bytes())
+    descriptor = delivery['semanticCatalog']
+    if any(descriptor[k] != semantic[k] for k in ('path', 'bytes', 'sha256')):
+        raise SystemExit('app-pack canonical catalogue does not match the public catalogue descriptor')
+    actions = {row['id']: row for row in delivery['actions']}
+    trainable = {row['id'] for row in actions.values() if row.get('availableForTraining') is True}
+    semantic_ids = {row['id'] for row in canonical['drills']}
+    if (delivery['pack'] != lock['version'] or len(delivery['actions']) != lock['actions']
+            or len(actions) != lock['actions'] or len(trainable) != lock['trainableActions']
+            or len(canonical['drills']) != len(trainable) or semantic_ids != trainable):
+        raise SystemExit('app-pack action counts or canonical trainable IDs do not match the lock')
+    verify_app_artwork(root, lock, actions)
+
+    if from_dir and not check:
+        for relative, pin in (('catalog.json', lock['catalog']), (semantic['path'], semantic)):
+            output = _within(destination, relative, 'app catalogue destination')
+            if output.is_file() and output.stat().st_size == pin['bytes'] and _sha(output) == pin['sha256']:
+                continue
+            if dry:
+                print(f'  would sync {relative} -> {output}')
+            else:
+                fetch({**pin, 'file': relative, 'id': relative}, output, lock['version'], '', None, from_dir)
+    print(f"Pose-Hub {lock['version']}: {len(actions)} public actions, {len(trainable)} trainable, "
+          f"{lock['artwork']['count']} covers and thumbnails, {lock['standingIndex']['count']} standing images verified")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--lock', help='pose-hub.lock.json')
+    ap.add_argument('--app-pack', action='store_true', help='sync or check the checked-in app catalogue and artwork')
     ap.add_argument('--version'); ap.add_argument('--ids', help='comma-separated ids'); ap.add_argument('--ids-file')
     ap.add_argument('--variant', default='dark'); ap.add_argument('--role', default='video'); ap.add_argument('--width', type=int)
     ap.add_argument('--dest'); ap.add_argument('--name', default='{file}')
@@ -196,6 +281,14 @@ def main(argv=None):
     ap.add_argument('--check', action='store_true', help='verify only; exit 1 if anything is missing or differs')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
+    if a.app_pack:
+        if not a.lock or (not a.check and not a.from_dir) or (a.check and a.from_dir):
+            ap.error('--app-pack needs --lock and either --check or --from-dir')
+        if a.source_dir:
+            ap.error('--app-pack does not use the legacy --source-dir mirror')
+        lock_path = Path(a.lock).resolve()
+        lock = json.loads(lock_path.read_bytes())
+        return sync_app_pack(lock_path.parent, lock['appPack'], a.from_dir, a.check, a.dry_run)
     if a.lock:
         lock_path = Path(a.lock); lock = json.loads(lock_path.read_text(encoding='utf-8')); base_dir = lock_path.resolve().parent
         version = lock['poseHub']['version']; targets = lock['targets']

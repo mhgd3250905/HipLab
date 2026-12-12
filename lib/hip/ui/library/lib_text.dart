@@ -201,6 +201,8 @@ class LibText {
       _('从动作库挑动作，最多 20 个', 'Pick from the moves, up to 20');
   String myGroups(int n) => _('我的训练组 · $n', 'My groups · $n');
   String fromRoutine(String name) => _('改自套路「$name」', 'From routine "$name"');
+  String get unavailableMove =>
+      _('动作已下架，可左滑移除', 'Move unavailable. Swipe left to remove it.');
   String delisted(int n) => _('$n 个动作已下架', '$n moves were removed');
   String get emptyTitle => _('还没有训练组', 'No groups yet');
   String get emptyBody => _(

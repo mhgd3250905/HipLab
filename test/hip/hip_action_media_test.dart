@@ -44,13 +44,13 @@ void main() {
     }
   });
 
-  test('r2-v44 covers and thumbnails match the pinned public catalog', () {
+  test('r2-v46 covers and thumbnails match the pinned public catalog', () {
     final catalogBytes = File(
       'assets/public_media/catalog.json',
     ).readAsBytesSync();
     expect(
       _sha256Hex(catalogBytes),
-      'aebb8ff664054fe9e0247d76cdb070ab7dcfa9866be0f8be6b1bb843284a8317',
+      '0ad8e2bf9147cdd1acb0fb97ddfcc511124e038d835427a4deb7f159fc0606a3',
     );
     final catalog = jsonDecode(utf8.decode(catalogBytes)) as Map;
     final semantics = catalog['semanticCatalog'] as Map;
@@ -66,7 +66,7 @@ void main() {
       final files = actions[id]['files'] as Map;
       for (final kind in ['cover', 'thumbnail']) {
         final entry = files[kind] as Map;
-        final path = 'assets/public_posters/r2-v44/$kind/$id.webp';
+        final path = 'assets/public_posters/r2-v46/$kind/$id.webp';
         final bytes = File(path).readAsBytesSync();
         expect(bytes.length, entry['bytes'], reason: path);
         expect(_sha256Hex(bytes), entry['sha256'], reason: path);

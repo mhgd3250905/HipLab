@@ -1,5 +1,9 @@
 # 当前状态
 
+## 2026-12-12 训练 SDK 与 r2-v46
+
+HipLab 源码固定 SDK `6c668594`，内置 r2-v46，stable 渠道。目录 588 条、587 个可训练，HipLab 动作库展示 288 个，Coach 248 个。训练时序、疼痛反馈的系统按键防护和已保存计划的兼容性见[升级报告](training-sdk-r2-v46-2026-12-12.md)。真机通知栏、锁屏与耳机待验。下方 90 号条目是现有商店构建的历史记录。
+
 ## 2026-12-07 Android 正式版 90
 
 Android 主线 **1.2.2+90** 已推送。正式 AAB 从 `7e01f30` 构建，固定 SDK `3a4318a9`，内置 r2-v44，使用 stable 更新渠道。Google Play 正式轨道提交 #12 为**审核中**，替换已取消的 #11（89）。正式轨道的 178 个国家和地区与 Flare 逐项相同，过审后自动全面发布。[Play 提交 #12](https://play.google.com/console/u/0/developers/4872134440776463225/app/4976120800604322549/publishing/submission-activity/12/details) · [版本台账](version-ledger.md#2026-12-07-android-90-正式版送审)
