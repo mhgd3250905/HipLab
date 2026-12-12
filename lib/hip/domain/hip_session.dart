@@ -378,7 +378,7 @@ class TrainingPlanner {
       final plan = const coach.PlanCodec().decodeStrict(json).plan;
       if (plan == null) return r.steps;
       bool skipped(String id) {
-        final drill = hipSdkDrill(content, id);
+        final drill = hipSdkDrill(content, id, includeSaved: false);
         return drill == null || lockedOut(drill, profile);
       }
 
@@ -469,7 +469,6 @@ class TrainingPlanner {
   bool _sdkStepPlayable(CustomStep s, TrainingProfile profile) {
     final drill = hipSdkDrill(content, s.kitId);
     return drill != null &&
-        canJoinGroup(content, s.kitId) &&
         content.publicCatalog?[s.kitId] != null &&
         !lockedOut(drill, profile);
   }
@@ -484,7 +483,7 @@ class TrainingPlanner {
           item.exerciseId,
           for (final segment in item.segments) segment.exerciseId,
         ].every((id) {
-          final drill = hipSdkDrill(content, id);
+          final drill = hipSdkDrill(content, id, includeSaved: false);
           return drill != null && !lockedOut(drill, profile);
         });
     // Reject an incompatible stored plan in full. The host never filters,

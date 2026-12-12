@@ -224,7 +224,10 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
     if (at < 0 || _deleting.contains(key)) return;
     final step = _steps[at].$2;
     final sdk = isSdkGroupStep(content, step.kitId);
+    if (!sdk && !inLibrary(content, step.kitId)) return;
     final kit = sdk ? null : content.kit(step.kitId)!;
+    // A catalogue refresh can retire the action while the sheet is open.
+    final sided = sdk && step.planItem(content)!.perSide;
     final base = kit == null
         ? sdkDefaultDose(content, step.kitId)!
         : DoseRules.kitDefault(kit);
@@ -268,7 +271,7 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
               LibTimedGroupDosePanel(
                 dose: dose,
                 defaultSeconds: base.seconds!,
-                sided: step.planItem(content)!.perSide,
+                sided: sided,
                 onChanged: (v) => setSheet(() => dose = v),
               )
             else
@@ -292,6 +295,7 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
     // Re-find the step by key: it may have moved or been deleted meanwhile.
     final now = _indexOf(key);
     if (now < 0 || _deleting.contains(key)) return;
+    if (sdk && !isSdkGroupStep(content, step.kitId)) return;
     setState(() => _steps[now] = (key, toStep(result)));
   }
 
@@ -332,7 +336,12 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.actions.store,
+    builder: (context, _) => _editor(context),
+  );
+
+  Widget _editor(BuildContext context) {
     final t = LibText.of(context);
     final store = widget.actions.store;
     final secs = _current.seconds(content);
@@ -600,6 +609,19 @@ class _GroupEditorPageState extends State<GroupEditorPage> {
   Widget _row(int i, int key, CustomStep s, TrainingProfile profile) {
     final t = LibText.of(context);
     final sdk = isSdkGroupStep(content, s.kitId);
+    if (!sdk && !inLibrary(content, s.kitId)) {
+      return Container(
+        key: ValueKey('editor-unavailable-$i'),
+        constraints: const BoxConstraints(minHeight: 68),
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        color: HipColors.surface,
+        child: Text(
+          t.unavailableMove,
+          style: TextStyle(color: HipColors.muted),
+        ),
+      );
+    }
     final k = sdk ? null : content.kit(s.kitId)!;
     final d = sdk ? hipSdkDrill(content, s.kitId)! : content.drill(s.kitId);
     final dose = k == null ? null : s.dose(k);

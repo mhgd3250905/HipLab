@@ -169,6 +169,9 @@ class _HipPlayerPageState extends State<HipPlayerPage> {
       ? widget.sdkBuilder ??
             hipSdkSessionBuilder(
               _content,
+              singleActionId: widget.plan.source == PlanSource.single
+                  ? widget.plan.refId
+                  : null,
               switchSecondsFor: script.switchSecondsFor,
               prepSecondsFor: _voice.settings.voice
                   ? script.prepSecondsFor

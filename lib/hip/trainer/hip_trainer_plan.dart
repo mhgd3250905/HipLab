@@ -85,7 +85,9 @@ List<trainer.SessionPhase> sdkSafetyPhases(
       skipped.add(phase.itemIndex);
     }
   }
-  return [
+  // Recompute the displayed set size and spoken count after a pain dose
+  // changes the number of reps in any of its contiguous segments.
+  return trainer.SessionBuilder.reconcileCountedSets([
     for (final phase in phases)
       if (phase.kind == trainer.PhaseKind.done ||
           !skipped.contains(phase.itemIndex))
@@ -93,7 +95,7 @@ List<trainer.SessionPhase> sdkSafetyPhases(
           _shortenSdkWork(phase, workScale[phase.itemIndex]!)
         else
           phase,
-  ];
+  ]);
 }
 
 trainer.SessionPhase _shortenSdkWork(trainer.SessionPhase phase, double scale) {
@@ -128,6 +130,10 @@ trainer.SessionPhase _shortenSdkWork(trainer.SessionPhase phase, double scale) {
     voiceGuideSetExit: phase.voiceGuideSetExit,
     afterGuidedSet: phase.afterGuidedSet,
     repCountTiming: phase.repCountTiming,
+    repCountOffset: phase.repCountOffset,
+    countedSetReps: phase.countedSetReps,
+    endsCountedSet: phase.endsCountedSet,
+    precedesFinalCountedRep: phase.precedesFinalCountedRep,
   );
 }
 

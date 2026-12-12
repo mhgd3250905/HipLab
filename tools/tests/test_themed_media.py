@@ -13,6 +13,10 @@ SPEC = importlib.util.spec_from_file_location(
     'build_themed_media', ROOT / 'tools/media/build_themed_media.py')
 tm = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tm)
+SYNC_SPEC = importlib.util.spec_from_file_location(
+    'pose_hub_sync', ROOT / 'tools/pose_hub_sync.py')
+sync = importlib.util.module_from_spec(SYNC_SPEC)
+SYNC_SPEC.loader.exec_module(sync)
 
 
 class ThemedMediaTest(unittest.TestCase):
@@ -36,23 +40,9 @@ class ThemedMediaTest(unittest.TestCase):
         self.assertIn(f'color=0x{tm.STAGE["light"]}', g)
 
     def test_public_posters_and_retained_stills_match_their_manifests(self):
-        poster_root = ROOT / 'assets/public_posters'
-        index = tm.load_json(poster_root / 'standing-index.json')
-        delivery = tm.load_json(ROOT / 'assets/public_media/catalog.json')
-        videos = {action['id']: action['files']['video']
-                  for action in delivery['actions']}
-        posters = list(poster_root.glob('*.webp'))
-        self.assertEqual(index['pack'], delivery['pack'])
-        self.assertEqual(index['actions'].keys(), videos.keys())
-        self.assertEqual({poster.stem for poster in posters}, videos.keys())
-        for poster in posters:
-            entry = index['actions'][poster.stem]
-            video = videos[poster.stem]
-            data = poster.read_bytes()
-            self.assertEqual(len(data), entry['imageBytes'], poster.name)
-            self.assertEqual(hashlib.sha256(data).hexdigest(), entry['imageSha256'], poster.name)
-            self.assertEqual(entry['videoPath'], video['path'], poster.name)
-            self.assertEqual(entry['videoSha256'], video['sha256'], poster.name)
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = sync.main(['--lock', str(ROOT / 'pose-hub.lock.json'), '--app-pack', '--check'])
+        self.assertEqual(result, 0)
         manifest = tm.load_json(tm.MANIFEST)
         still_count = 0
         for still_set in manifest['stills'].values():

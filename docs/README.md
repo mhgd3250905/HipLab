@@ -20,7 +20,7 @@
 
 从 Git 获取 `pubspec.lock`、随包目录 `assets/public_media/`、静态图 `assets/public_posters/` 和 AI 标签 `assets/coach/ai-tags/`。当前随包基线、动作开放范围和最近包身份从[当前状态](current-state.md)进入。精确目录指纹、构建和渠道记录见[版本交付台账](version-ledger.md)。
 
-App 启动后检查渠道指针。发现新版时，SDK 先校验目录和展示图，再激活整批素材并保存在应用支持目录。失败时继续使用现有素材，弹窗可重试。已有文件按 SHA-256 复用。打开动作后才准备其视频或动作语音，离线可用范围取决于本机已有素材。
+App 启动后检查渠道指针。发现新版时，SDK 先校验目录和展示图，再激活整批素材并保存在应用支持目录。失败时继续使用现有素材，弹窗可重试。已有文件按 SHA-256 复用。打开动作后才准备其视频和完整语音。开放动作的中英文名称随 App 或 SDK 提供，离线也可读出。用 `python tools/pose_hub_sync.py --lock pose-hub.lock.json --app-pack --check` 核对随包目录和图片。
 
 两端使用 Flutter **3.44.7 / Dart 3.12.2**。执行 `flutter pub get --enforce-lockfile`，保持锁文件的 `pub.dev` 源。已有依赖解析时可用 `--no-pub`。以 [pubspec.yaml](../pubspec.yaml) 与 [pubspec.lock](../pubspec.lock) 核对 SDK 引用和解析提交。交付对应的 SDK、素材和渠道身份见[版本交付台账](version-ledger.md)。
 

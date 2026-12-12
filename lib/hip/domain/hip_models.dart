@@ -445,24 +445,35 @@ class HipContent {
     required this.safetyCards,
     Map<String, ActionKit> kits = const {},
     this.publicCatalog,
+    this.publicDelivery,
     this.publicRhythms = const {},
     Set<String>? publicLibraryActionIds,
+    Set<String> priorStableActionIds = const {},
+    Set<String> savedPublicActionIds = const {},
   }) : drills = {for (final d in drills) d.id: d},
        kits = Map.unmodifiable(kits),
        publicLibraryActionIds = publicLibraryActionIds == null
            ? null
-           : Set.unmodifiable(publicLibraryActionIds);
+           : Set.unmodifiable(publicLibraryActionIds),
+       priorStableActionIds = Set.unmodifiable(priorStableActionIds),
+       savedPublicActionIds = Set.unmodifiable(savedPublicActionIds);
 
   final Map<String, HipDrill> drills;
 
   /// SDK-owned complete definitions. Kept separate from the authored hip
   /// routines and assessment, which retain their original content and rules.
   final coach.Catalog? publicCatalog;
+  final coach.PoseHubAppTestCatalog? publicDelivery;
   final Map<String, trainer.Rhythm> publicRhythms;
 
   /// Library and training scope from a verified updated pack. Null retains the
   /// bundled pack's curated scope. Coach applies its own scope separately.
   final Set<String>? publicLibraryActionIds;
+
+  /// Actions available through the old stable download and retained only for
+  /// the local groups that already reference them. They stay out of browse.
+  final Set<String> priorStableActionIds;
+  final Set<String> savedPublicActionIds;
 
   /// Action kits by Pose-Hub action id (assets/action_kits); empty when the
   /// kits are not loaded – the player then falls back to timed holds.
@@ -486,14 +497,40 @@ class HipContent {
     safetyCards: safetyCards,
     kits: kits,
     publicCatalog: publicCatalog,
+    publicDelivery: publicDelivery,
     publicRhythms: publicRhythms,
     publicLibraryActionIds: publicLibraryActionIds,
+    priorStableActionIds: priorStableActionIds,
+    savedPublicActionIds: savedPublicActionIds,
   );
+
+  HipContent withSavedPublicActions(Iterable<String> saved) {
+    final retained = saved.toSet().intersection(priorStableActionIds);
+    if (retained.length == savedPublicActionIds.length &&
+        savedPublicActionIds.containsAll(retained)) {
+      return this;
+    }
+    return HipContent(
+      drills: drills.values.toList(),
+      routines: routines,
+      rules: rules,
+      safetyCards: safetyCards,
+      kits: kits,
+      publicCatalog: publicCatalog,
+      publicDelivery: publicDelivery,
+      publicRhythms: publicRhythms,
+      publicLibraryActionIds: publicLibraryActionIds,
+      priorStableActionIds: priorStableActionIds,
+      savedPublicActionIds: retained,
+    );
+  }
 
   HipContent withPublicTraining(
     coach.Catalog catalog,
     Map<String, trainer.Rhythm> rhythms, {
     Set<String>? libraryActionIds,
+    coach.PoseHubAppTestCatalog? delivery,
+    Set<String> priorStableActionIds = const {},
   }) => HipContent(
     drills: drills.values.toList(),
     routines: routines,
@@ -501,8 +538,10 @@ class HipContent {
     safetyCards: safetyCards,
     kits: kits,
     publicCatalog: catalog,
+    publicDelivery: delivery,
     publicRhythms: Map.unmodifiable(rhythms),
     publicLibraryActionIds: libraryActionIds,
+    priorStableActionIds: priorStableActionIds,
   );
   final List<HipRoutine> routines;
   final AssessmentRules rules;
