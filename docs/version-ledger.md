@@ -2,6 +2,12 @@
 
 当前开发基线和渠道摘要见[当前状态](current-state.md)。本页按证据日期记录源码、制品和交付事件。
 
+## 2026-12-14 Android 2091 测试包
+
+构建源 8e159f45602f04dcfd367ed34596df1ca52cf705，1.2.3+91，com.ugk.hiplab，arm64-v8a 2091，正式上传证书。ugk_trainer-v1.0.7 解析至 6c668594ad82ff585eff705628cdc956dbf290ba，r2-v46 stable。
+
+本机 E:/AII-3D/hiplab-releases/training-sdk-91-20261214/hiplab-1.2.3+91-stable-arm64-release.apk，75,778,040 字节，SHA-256 32694d589cec259881464e1d674a2ead79b6b46b9b38803b7dd137f84aa50815。未构建 AAB、安装或上传。
+
 ## 2026-12-12 训练 SDK 与 r2-v46 源码升级
 
 App 版本字段维持 `1.2.2+90`。SDK `6c668594ad82ff585eff705628cdc956dbf290ba`，随包目录 r2-v46，stable 渠道。本条为源码和资源记录。目录及语义 SHA-256 见[素材锁](../pose-hub.lock.json)，训练行为与待验见[升级报告](training-sdk-r2-v46-2026-12-12.md)。
